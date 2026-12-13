@@ -1,0 +1,41 @@
+[
+ {
+  "gpu": "gpu3",
+  "name": "chunk2048",
+  "essay_tok_s": 77.2,
+  "essay_ttft_ms": 340,
+  "essay_acc": "267/1687",
+  "code_tok_s": 110.1,
+  "code_ttft_ms": 462,
+  "pp4k_tok_s": 2805.9,
+  "pp4k_ttft_ms": 1522,
+  "pp16k_tok_s": 2718.5,
+  "pp16k_ttft_ms": 5701
+ },
+ {
+  "gpu": "gpu3",
+  "name": "host8192",
+  "essay_tok_s": 77.5,
+  "essay_ttft_ms": 349,
+  "essay_acc": "267/1687",
+  "code_tok_s": 108.1,
+  "code_ttft_ms": 353,
+  "pp4k_tok_s": 3027.6,
+  "pp4k_ttft_ms": 1432,
+  "pp16k_tok_s": 2938.9,
+  "pp16k_ttft_ms": 5260
+ },
+ {
+  "gpu": "gpu3",
+  "name": "int8",
+  "essay_tok_s": 75.1,
+  "essay_ttft_ms": 357,
+  "essay_acc": "259/1760",
+  "code_tok_s": 120.0,
+  "code_ttft_ms": 356,
+  "pp4k_tok_s": 3039.6,
+  "pp4k_ttft_ms": 1420,
+  "pp16k_tok_s": 2969.5,
+  "pp16k_ttft_ms": 5211
+ }
+]

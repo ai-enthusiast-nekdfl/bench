@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/measure.py", line 303, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 269, in main
+    run["load_to_health_s"] = wait_health(args.base_url, args.health_timeout)
+                              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 246, in wait_health
+    raise TimeoutError(f"движок не ответил на /health за {timeout_s} с")
+TimeoutError: движок не ответил на /health за 900 с
+
+===== 2026-10-22 09:11:27 vllm-jev-27b-vl-3gpu
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/measure.py", line 310, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 282, in main
+    warmup = stream_request(args.base_url, args.model, build_prompt(512, salt + "-warm"), 16)
+  File "/home/nek/projects/bench/scripts/measure.py", line 128, in stream_request
+    with urllib.request.urlopen(request, timeout=1800) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+
+===== 2026-10-22 09:43:37 vllm-jev-27b-vl-3gpu
+
+===== 2026-10-22 10:07:59 vllm-jev-27b-vl-3gpu

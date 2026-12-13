@@ -1,0 +1,1 @@
+/home/nek/.cache/prism-llama/src/build/bin/llama-server -m /data/eva-brain/llm-launcher/models/huggingface/prism-ml/Ternary-Bonsai-2-27B-gguf/Ternary-Bonsai-2-27B-PQ2_0.gguf -c 262144 -np 4 -kvu -ngl 99 -fa on --jinja -a prism-bonsai-256k-2gpu --host 127.0.0.1 --port 25210

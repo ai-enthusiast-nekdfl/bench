@@ -1,0 +1,258 @@
+
+===== 2026-10-26 14:58:49 qwen38-vllm-ultramax: /opt/eva/llm-engine/vllm-club3090/venv/bin/vllm serve /data/eva-brain/llm-launcher/models/huggingface/Qwen/Qwen3.8-27B-FP8 --host 0.0.0.0 --port 20025 --served-model-name qwen38-vllm-ultramax --tensor-parallel-size 2 --enable-force-include-usage --chat-template /opt/eva/llm-engine/vllm-club3090/club3090/qwen38-chat_template.jinja --dtype bfloat16 --max-model-len 262144 --trust-remote-code --enable-prefix-caching --enable-chunked-prefill --enable-prompt-tokens-details --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --default-chat-template-kwargs {"enable_thinking": true, "reasoning_effort": "low"} --mamba-ssm-cache-dtype bfloat16 --disable-custom-all-reduce --override-generation-config {"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.0,"presence_penalty":0.0,"repetition_penalty":1.0} --quantization fp8 --kv-cache-memory-bytes 6335076762 --max-num-seqs 1 --max-num-batched-tokens 2048 --long-prefill-token-threshold 0 --kv-cache-dtype fp8_e4m3 --attention-backend FLASH_ATTN --limit-mm-per-prompt {"image":1,"video":0} --mm-processor-kwargs {"size":{"longest_edge":4194304,"shortest_edge":65536}} --compilation-config {"cudagraph_capture_sizes":[1,2,4,8],"max_cudagraph_capture_size":8} --speculative-config {"method":"dflash","model":"/data/eva-brain/llm-launcher/models/huggingface/syvai/Qwen3.8-27B-DFlash2-W4A16","num_speculative_tokens":7,"draft_sample_method":"probabilistic"}
+
+Loading safetensors checkpoint shards:  38% Completed | 25/66 [00:43<01:07,  1.65s/it]
+
+Loading safetensors checkpoint shards:  39% Completed | 26/66 [00:44<01:03,  1.60s/it]
+
+Loading safetensors checkpoint shards:  41% Completed | 27/66 [00:46<01:00,  1.56s/it]
+
+Loading safetensors checkpoint shards:  42% Completed | 28/66 [00:47<00:57,  1.52s/it]
+
+Loading safetensors checkpoint shards:  44% Completed | 29/66 [00:48<00:55,  1.50s/it]
+
+Loading safetensors checkpoint shards:  45% Completed | 30/66 [00:50<00:54,  1.50s/it]
+
+Loading safetensors checkpoint shards:  47% Completed | 31/66 [00:51<00:52,  1.49s/it]
+
+Loading safetensors checkpoint shards:  48% Completed | 32/66 [00:53<00:50,  1.47s/it]
+
+Loading safetensors checkpoint shards:  50% Completed | 33/66 [00:54<00:48,  1.47s/it]
+
+Loading safetensors checkpoint shards:  52% Completed | 34/66 [00:56<00:47,  1.49s/it]
+
+Loading safetensors checkpoint shards:  53% Completed | 35/66 [00:57<00:45,  1.48s/it]
+
+Loading safetensors checkpoint shards:  55% Completed | 36/66 [00:59<00:44,  1.47s/it]
+
+Loading safetensors checkpoint shards:  56% Completed | 37/66 [01:00<00:42,  1.47s/it]
+
+Loading safetensors checkpoint shards:  58% Completed | 38/66 [01:02<00:41,  1.48s/it]
+
+Loading safetensors checkpoint shards:  59% Completed | 39/66 [01:03<00:39,  1.48s/it]
+
+Loading safetensors checkpoint shards:  61% Completed | 40/66 [01:05<00:37,  1.46s/it]
+
+Loading safetensors checkpoint shards:  62% Completed | 41/66 [01:06<00:36,  1.47s/it]
+
+Loading safetensors checkpoint shards:  64% Completed | 42/66 [01:08<00:35,  1.47s/it]
+
+Loading safetensors checkpoint shards:  65% Completed | 43/66 [01:09<00:33,  1.47s/it]
+
+Loading safetensors checkpoint shards:  67% Completed | 44/66 [01:11<00:32,  1.47s/it]
+
+Loading safetensors checkpoint shards:  68% Completed | 45/66 [01:12<00:30,  1.47s/it]
+
+Loading safetensors checkpoint shards:  70% Completed | 46/66 [01:13<00:29,  1.48s/it]
+
+Loading safetensors checkpoint shards:  71% Completed | 47/66 [01:15<00:27,  1.47s/it]
+
+Loading safetensors checkpoint shards:  73% Completed | 48/66 [01:16<00:26,  1.47s/it]
+
+Loading safetensors checkpoint shards:  74% Completed | 49/66 [01:18<00:25,  1.47s/it]
+
+Loading safetensors checkpoint shards:  76% Completed | 50/66 [01:19<00:23,  1.47s/it]
+
+Loading safetensors checkpoint shards:  77% Completed | 51/66 [01:21<00:22,  1.47s/it]
+
+Loading safetensors checkpoint shards:  79% Completed | 52/66 [01:22<00:20,  1.45s/it]
+
+Loading safetensors checkpoint shards:  80% Completed | 53/66 [01:24<00:18,  1.46s/it]
+
+Loading safetensors checkpoint shards:  82% Completed | 54/66 [01:25<00:17,  1.45s/it]
+
+Loading safetensors checkpoint shards:  83% Completed | 55/66 [01:27<00:16,  1.46s/it]
+
+Loading safetensors checkpoint shards:  85% Completed | 56/66 [01:28<00:14,  1.45s/it]
+
+Loading safetensors checkpoint shards:  86% Completed | 57/66 [01:30<00:13,  1.46s/it]
+
+Loading safetensors checkpoint shards:  88% Completed | 58/66 [01:31<00:11,  1.46s/it]
+
+Loading safetensors checkpoint shards:  89% Completed | 59/66 [01:32<00:10,  1.47s/it]
+
+Loading safetensors checkpoint shards:  91% Completed | 60/66 [01:34<00:08,  1.49s/it]
+
+Loading safetensors checkpoint shards:  92% Completed | 61/66 [01:36<00:07,  1.48s/it]
+
+Loading safetensors checkpoint shards:  94% Completed | 62/66 [01:37<00:05,  1.48s/it]
+
+Loading safetensors checkpoint shards:  95% Completed | 63/66 [01:38<00:04,  1.48s/it]
+
+Loading safetensors checkpoint shards:  97% Completed | 64/66 [01:40<00:02,  1.46s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 66/66 [02:03<00:00,  6.13s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 66/66 [02:03<00:00,  1.87s/it]
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:49 [default_loader.py:501] Loading weights took 123.56 seconds
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:50 [marlin_utils_fp8.py:108] Your GPU does not have native support for FP8 computation but FP8 quantization is being used. Weight-only FP8 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:50 [kv_cache.py:146] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for FP8 Attention backends (flash-attn or flashinfer).
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:50 [kv_cache.py:163] Using KV cache scaling factor 1.0 for fp8_e4m3. If this is unintended, verify that k/v_scale scaling factors are properly set in the checkpoint.
+[rank1]:[W1026 14:57:50.918494408 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 1 while trying to map 20971520 bytes (free: 15794176, total: 25298141184).
+[rank0]:[W1026 14:57:50.923978287 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 19005440, total: 25288769536).
+(Worker_TP1 pid=1118188) INFO 10-26 14:57:51 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (6, 20, 34, 48, 62)
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:51 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (6, 20, 34, 48, 62)
+(Worker_TP1 pid=1118188) INFO 10-26 14:57:51 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:51 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:51 [vllm.py:2276] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:51 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:51 [__init__.py:923] Using MarlinLinearKernel for mixed-precision linear
+(Worker_TP1 pid=1118188) INFO 10-26 14:57:51 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:51 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:51 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN'].
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:52 [base_loader.py:82] Initializing model took 0.360984 seconds
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:52 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 1.19 GiB. Available RAM: 11.38 GiB.
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:52 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  8.36it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  8.34it/s]
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:53 [utils.py:333] Attempted to load weight fc.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:53 [utils.py:333] Attempted to load weight fc.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:53 [utils.py:333] Attempted to load weight layers.0.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:53 [utils.py:333] Attempted to load weight layers.0.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:54 [utils.py:333] Attempted to load weight layers.0.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:54 [utils.py:333] Attempted to load weight layers.0.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:54 [utils.py:333] Attempted to load weight layers.1.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:54 [utils.py:333] Attempted to load weight layers.1.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:54 [utils.py:333] Attempted to load weight layers.1.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:54 [utils.py:333] Attempted to load weight layers.1.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:55 [utils.py:333] Attempted to load weight layers.2.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:55 [utils.py:333] Attempted to load weight layers.2.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:55 [utils.py:333] Attempted to load weight layers.2.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:55 [utils.py:333] Attempted to load weight layers.2.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:55 [utils.py:333] Attempted to load weight layers.3.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:55 [utils.py:333] Attempted to load weight layers.3.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:56 [utils.py:333] Attempted to load weight layers.3.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:56 [utils.py:333] Attempted to load weight layers.3.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:56 [utils.py:333] Attempted to load weight layers.4.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:56 [utils.py:333] Attempted to load weight layers.4.mlp.down_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=1118188) WARNING 10-26 14:57:57 [utils.py:333] Attempted to load weight layers.4.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:57 [utils.py:333] Attempted to load weight layers.4.self_attn.o_proj.weight_scale with dtype torch.float16 into parameter with dtype torch.bfloat16
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:57 [default_loader.py:501] Loading weights took 5.02 seconds
+(Worker_TP0 pid=1118184) WARNING 10-26 14:57:57 [speculator.py:243] Draft model DFlash2Qwen3ForCausalLM does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:58 [model_runner.py:424] Model loading took 15.23 GiB memory and 134.810219 seconds
+(Worker_TP1 pid=1118188) INFO 10-26 14:57:58 [model_runner.py:424] Model loading took 15.23 GiB memory and 134.836227 seconds
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:58 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:58 [interface.py:1096] Setting attention block size to 880 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=1118188) INFO 10-26 14:57:58 [interface.py:1096] Setting attention block size to 880 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=1118184) INFO 10-26 14:57:58 [interface.py:1120] Padding mamba page size by 1.38% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1 pid=1118188) INFO 10-26 14:57:58 [interface.py:1120] Padding mamba page size by 1.38% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=1117823) INFO 10-26 14:57:59 [utils.py:347] Using LBNHC KV cache layout.
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:07 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 4096 tokens, and profiled with 1 image items of the maximum feature size.
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:12 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=23 num_submods=65
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:12 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=23 num_submods=65
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:12 [decorators.py:319] [backbone] Directly load AOT compilation from path /home/nek/.cache/vllm/torch_compile_cache/torch_aot_compile/28dc367728073386dc58aa45716c2afc233880d6669c8f282addd4294200b093/rank_0_0/model
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:12 [monitor.py:62] [backbone] torch.compile took 1.54 s in total
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:12 [decorators.py:319] [backbone] Directly load AOT compilation from path /home/nek/.cache/vllm/torch_compile_cache/torch_aot_compile/28dc367728073386dc58aa45716c2afc233880d6669c8f282addd4294200b093/rank_1_0/model
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:12 [monitor.py:62] [backbone] torch.compile took 1.57 s in total
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:14 [monitor.py:91] [backbone] Initial profiling/warmup run took 1.67 s
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:14 [monitor.py:91] [backbone] Initial profiling/warmup run took 1.65 s
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:14 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=6
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:14 [decorators.py:319] [dflash_head] Directly load AOT compilation from path /home/nek/.cache/vllm/torch_compile_cache/torch_aot_compile/5017b281bafb6d6b89175bd1413a473acdd1ef4f3a2c64462c0bdc25a3dc9bd6/rank_0_0/model
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:14 [monitor.py:62] [dflash_head] torch.compile took 0.23 s in total
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:14 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=6
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:14 [decorators.py:319] [dflash_head] Directly load AOT compilation from path /home/nek/.cache/vllm/torch_compile_cache/torch_aot_compile/5017b281bafb6d6b89175bd1413a473acdd1ef4f3a2c64462c0bdc25a3dc9bd6/rank_1_0/model
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:14 [monitor.py:62] [dflash_head] torch.compile took 0.27 s in total
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:14 [monitor.py:91] [dflash_head] Initial profiling/warmup run took 0.06 s
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:14 [monitor.py:91] [dflash_head] Initial profiling/warmup run took 0.04 s
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=1 num_submods=1
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [decorators.py:319] [dflash2_candidate_selector] Directly load AOT compilation from path /home/nek/.cache/vllm/torch_compile_cache/torch_aot_compile/04fccaf70cde4552c2f2ad3061b258bed817c961c459a7d87f35f03889f69ef7/rank_1_0/model
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [monitor.py:62] [dflash2_candidate_selector] torch.compile took 0.03 s in total
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [monitor.py:91] [dflash2_candidate_selector] Initial profiling/warmup run took 0.00 s
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=1 num_submods=1
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [decorators.py:319] [dflash2_candidate_selector] Directly load AOT compilation from path /home/nek/.cache/vllm/torch_compile_cache/torch_aot_compile/04fccaf70cde4552c2f2ad3061b258bed817c961c459a7d87f35f03889f69ef7/rank_0_0/model
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [monitor.py:62] [dflash2_candidate_selector] torch.compile took 0.03 s in total
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [monitor.py:91] [dflash2_candidate_selector] Initial profiling/warmup run took 0.00 s
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [gpu_worker.py:669] Initial free memory 23.15 GiB, reserved 5.9 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [gpu_worker.py:669] Initial free memory 23.13 GiB, reserved 5.9 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=1117823) WARNING 10-26 14:58:15 [kv_cache_utils.py:1483] Add 2 padding layers, may waste at most 4.17% KV cache memory
+(EngineCore pid=1117823) WARNING 10-26 14:58:15 [kv_cache_utils.py:1483] Add 4 padding layers, may waste at most 25.00% KV cache memory
+(EngineCore pid=1117823) WARNING 10-26 14:58:15 [kv_cache_utils.py:2113] Speculative decoding (method=dflash) is enabled but no KV cache group could be identified as the draft model's.
+(EngineCore pid=1117823) INFO 10-26 14:58:15 [kv_cache_utils.py:2327] GPU KV cache size: 285,716 tokens, Maximum concurrency for 262,144 tokens per request: 1.09x
+(EngineCore pid=1117823) INFO 10-26 14:58:15 [kv_cache_utils.py:853] kv cache group sizes (880, 880, 880, 880, 880, 880, 880, 880, 880, 880, 880, 880, 880, 880, 880)
+(EngineCore pid=1117823) INFO 10-26 14:58:15 [kv_cache_utils.py:854] kv lcm block sizes 880
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [kernel_warmup.py:176] JIT kernel warmup starting.
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [kernel_warmup.py:176] JIT kernel warmup starting.
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:15 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:15 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:16 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:16 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:16 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:16 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/4 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 1/4 [00:00<00:00,  4.95it/s]
+Capturing CUDA graphs (PIECEWISE):  50%|█████     | 2/4 [00:00<00:00,  5.41it/s]
+Capturing CUDA graphs (PIECEWISE):  75%|███████▌  | 3/4 [00:00<00:00,  5.60it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 4/4 [00:00<00:00,  5.71it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 4/4 [00:00<00:00,  5.58it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00,  6.57it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00,  6.56it/s]
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:18 [speculator.py:153] Capturing model for DFlash2 speculator...
+
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:18 [speculator.py:153] Capturing model for DFlash2 speculator...
+
+Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 37.36it/s]
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:18 [model_runner.py:1127] Graph capturing finished in 2 secs, took 0.16 GiB
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:18 [model_runner.py:1127] Graph capturing finished in 2 secs, took 0.16 GiB
+(Worker_TP0 pid=1118184) INFO 10-26 14:58:20 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=1118188) INFO 10-26 14:58:20 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1117823) INFO 10-26 14:58:21 [core.py:395] init engine (profile, create kv cache, warmup model) took 22.06 s (compilation: 1.87 s)
+(EngineCore pid=1117823) INFO 10-26 14:58:31 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=1117823) WARNING 10-26 14:58:31 [vllm.py:2276] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=1117823) INFO 10-26 14:58:31 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1116726) INFO 10-26 14:58:32 [entry.py:136] Supported tasks: ['generate']
+(APIServer pid=1116726) INFO 10-26 14:58:37 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1116726) INFO 10-26 14:58:37 [parser_manager.py:38] "auto" tool choice has been enabled.
+(APIServer pid=1116726) INFO 10-26 14:58:37 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1116726) WARNING 10-26 14:58:38 [model.py:1893] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.0, 'presence_penalty': 0.0, 'temperature': 1.0, 'top_k': 20, 'top_p': 0.95, 'min_p': 0.0}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1116726) INFO 10-26 14:58:38 [entry.py:140] Starting vLLM server on http://0.0.0.0:20025
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:186] Available routes are:
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /docs, Methods: GET, HEAD
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /load, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /version, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /health, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /metrics, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /tokenize, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /detokenize, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/models, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/systemone, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /ping, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /ping, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /invocations, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/responses, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/completions, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/messages, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /generative_scoring, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/messages/render, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/responses/render, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1116726) INFO 10-26 14:58:38 [launcher.py:195] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [1116726]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:36564 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36580 - "GET /health HTTP/1.1" 200 OK

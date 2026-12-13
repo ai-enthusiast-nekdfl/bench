@@ -1,0 +1,31 @@
+{
+ "prompt_tokens": 511831,
+ "completion_tokens": 49,
+ "ttft_ms": 246097.7,
+ "prompt_ms_engine": 245664.7,
+ "prefill_tok_s": 2083.5,
+ "prefill_tok_s_by_ttft": 2079.8,
+ "decode_tok_s": 145.7,
+ "decode_window_ms": 329.4,
+ "stream_chunks": 21,
+ "e2e_ms": 246428.0,
+ "answer_chars": 20,
+ "reasoning_chars": 98,
+ "reasoning_share": 0.831,
+ "finish_reason": "stop",
+ "engine_timings": {
+  "cache_n": 0,
+  "draft_n": 36,
+  "draft_n_accepted": 29,
+  "predicted_ms": 329.439594,
+  "predicted_n": 49,
+  "predicted_per_second": 145.70197655112457,
+  "predicted_per_token_ms": 6.863324875,
+  "prompt_ms": 245664.691927,
+  "prompt_n": 511831,
+  "prompt_per_second": 2083.4536537798117,
+  "prompt_per_token_ms": 0.4799722797700804
+ },
+ "content": "SEPPIA-2026-DELTA-42",
+ "needle_found": false
+}

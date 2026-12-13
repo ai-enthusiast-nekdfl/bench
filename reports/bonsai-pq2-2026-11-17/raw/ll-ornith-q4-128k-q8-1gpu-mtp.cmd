@@ -1,0 +1,1 @@
+/opt/eva/llm-engine/llama.cpp/cuda/llama-server -m /data/eva-brain/llm-launcher/models/huggingface/ornith-ai/Ornith-1.5-35B-A3B-GGUF/Ornith-1.5-35B-Q4_K_M.gguf -c 131072 -np 4 -kvu -ub 256 --spec-type draft-mtp --spec-draft-n-max 3 -ctk q8_0 -ctv q8_0 -ngl 99 -fa on --jinja -a ll-ornith-q4-128k-q8-1gpu-mtp --host 127.0.0.1 --port 25210

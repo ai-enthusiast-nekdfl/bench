@@ -1,0 +1,42 @@
+[2026-10-22 08:05:02] тестов в очереди: 41
+[2026-10-22 08:05:02] [1/41] q35-4b-q4-parallel-4 (GPU [1])
+[2026-10-22 08:05:02] запуск q35-4b-q4-parallel-4: llamacpp, GPU [1], порт 25200
+[2026-10-22 08:05:19] q35-4b-q4-parallel-4: ok, decode 179.2 tok/s, префилл 6315.2 tok/s, загрузка 3.01 с
+написано: /home/nek/projects/bench/bench.md (5/45 замеров)
+написано: /home/nek/projects/bench/task.md (5/45 измерено)
+[2026-10-22 08:05:19] [2/41] flash-next-iq3xxs-vulkan (GPU [0, 1, 2, 3])
+[2026-10-22 08:05:19] запуск flash-next-iq3xxs-vulkan: llamacpp-vulkan, GPU [0, 1, 2, 3], порт 25200
+[2026-10-22 08:18:49] flash-next-iq3xxs-vulkan: ok, decode 25.9 tok/s, префилл 605.5 tok/s, загрузка 532.22 с
+написано: /home/nek/projects/bench/bench.md (6/45 замеров)
+написано: /home/nek/projects/bench/task.md (6/45 измерено)
+[2026-10-22 08:18:49] [3/41] flash-next-iq3xxs-4gpu (GPU [1, 2, 0, 3])
+[2026-10-22 08:18:49] запуск flash-next-iq3xxs-4gpu: llamacpp, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 08:28:03] flash-next-iq3xxs-4gpu: ok, decode 56.0 tok/s, префилл 646.2 tok/s, загрузка 473.05 с
+написано: /home/nek/projects/bench/bench.md (7/45 замеров)
+написано: /home/nek/projects/bench/task.md (7/45 измерено)
+[2026-10-22 08:28:03] [4/41] gemma4-31b-q4-2gpu (GPU [1, 2])
+[2026-10-22 08:28:03] запуск gemma4-31b-q4-2gpu: llamacpp, GPU [1, 2], порт 25200
+[2026-10-22 08:30:23] gemma4-31b-q4-2gpu: ok, decode 40.8 tok/s, префилл 1989.1 tok/s, загрузка 75.11 с
+написано: /home/nek/projects/bench/bench.md (8/45 замеров)
+написано: /home/nek/projects/bench/task.md (8/45 измерено)
+[2026-10-22 08:30:23] [5/41] q35-4b-q4-cpu (GPU CPU)
+[2026-10-22 08:30:23] запуск q35-4b-q4-cpu: llamacpp-cpu, GPU CPU, порт 25200
+[2026-10-22 08:42:27] q35-4b-q4-cpu: ok, decode 8.9 tok/s, префилл 61.4 tok/s, загрузка 14.04 с
+написано: /home/nek/projects/bench/bench.md (9/45 замеров)
+написано: /home/nek/projects/bench/task.md (9/45 измерено)
+[2026-10-22 08:42:27] [6/41] vllm-gemma4-31b-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 08:42:27] запуск vllm-gemma4-31b-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 08:57:32] vllm-gemma4-31b-3gpu: ПРОПУЩЕН (measure_failed): measure.py вышел с кодом 1, см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.measure.log
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (9/45 измерено)
+[2026-10-22 08:57:32] [7/41] vllm-gemma4-31b-fp8-2gpu (GPU [1, 2])
+[2026-10-22 08:57:32] запуск vllm-gemma4-31b-fp8-2gpu: vllm, GPU [1, 2], порт 25200

@@ -1,0 +1,145 @@
+[gpu1] ==> chunk8192: --max-concurrency 1 --prefill-chunk 8192 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+[gpu2] ==> chunk16384: --max-concurrency 1 --prefill-chunk 16384 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+[gpu3] ==> chunk2048: --max-concurrency 1 --prefill-chunk 2048 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    status=warming (+5s)
+    start lost? retry 1 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    still warming (+61s)
+    still warming (+61s)
+    status=running (+92s)
+    status=running (+92s)
+    still warming (+61s)
+[gpu1] chunk8192: essay 77.6 (ttft 337ms, acc 267/1687)  code 109.0 (ttft 350ms)  pp4k 3043.3 (ttft 1411ms)  pp16k 3074.4 (ttft 5040ms)
+[gpu1] ==> host32768: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 32768 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+[gpu3] chunk2048: essay 77.2 (ttft 340ms, acc 267/1687)  code 110.1 (ttft 462ms)  pp4k 2805.9 (ttft 1522ms)  pp16k 2718.5 (ttft 5701ms)
+[gpu3] ==> host8192: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 8192 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20099 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20097 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    status=running (+82s)
+[gpu2] chunk16384: essay 76.4 (ttft 332ms, acc 267/1687)  code 107.8 (ttft 347ms)  pp4k 3032.6 (ttft 1417ms)  pp16k 3118.5 (ttft 4963ms)
+[gpu2] ==> host16384: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 16384 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20099 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20097 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    status=warming (+5s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    still warming (+61s)
+    still warming (+61s)
+    still warming (+61s)
+    status=running (+97s)
+    status=running (+117s)
+[gpu3] host8192: essay 77.5 (ttft 349ms, acc 267/1687)  code 108.1 (ttft 353ms)  pp4k 3027.6 (ttft 1432ms)  pp16k 2938.9 (ttft 5260ms)
+[gpu3] ==> int8: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype int8 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20099 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    status=running (+99s)
+[gpu1] host32768: essay 76.7 (ttft 343ms, acc 267/1687)  code 106.9 (ttft 367ms)  pp4k 2999.9 (ttft 1435ms)  pp16k 2903.7 (ttft 5321ms)
+[gpu1] ==> a8decode: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4 --mlp-a8-decode
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20097 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+[gpu2] host16384: essay 77.1 (ttft 344ms, acc 267/1687)  code 108.5 (ttft 360ms)  pp4k 3024.1 (ttft 1429ms)  pp16k 2928.8 (ttft 5282ms)
+[gpu2] ==> draft14: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 14 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20099 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20097 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    still warming (+61s)
+    still warming (+61s)
+    status=running (+86s)
+    still warming (+61s)
+[gpu3] int8: essay 75.1 (ttft 357ms, acc 259/1760)  code 120.0 (ttft 356ms)  pp4k 3039.6 (ttft 1420ms)  pp16k 2969.5 (ttft 5211ms)
+[gpu3] DONE 3/3
+    status=running (+92s)
+    status=running (+92s)
+[gpu1] a8decode: essay 76.5 (ttft 331ms, acc 267/1687)  code 111.9 (ttft 369ms)  pp4k 2993.2 (ttft 1442ms)  pp16k 2904.8 (ttft 5327ms)
+[gpu1] ==> emb-bf16: --max-concurrency 1 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20097 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+[gpu2] draft14: essay 62.0 (ttft 337ms, acc 267/3354)  code 97.8 (ttft 358ms)  pp4k 3023.1 (ttft 1813ms)  pp16k 2919.7 (ttft 5437ms)
+[gpu2] ==> conc4: --max-concurrency 4 --prefill-chunk 4096 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20097 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 1 (+40s)
+    start resp: {'detail': 'порт 20098 занят посторонним процессом: [Errno 98] Address already in use'}
+    status=stopped (+0s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    start lost? retry 2 (+40s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    still warming (+61s)
+    still warming (+61s)
+    status=running (+71s)
+    status=running (+76s)
+[gpu1] emb-bf16: essay 77.0 (ttft 352ms, acc 267/1687)  code 107.4 (ttft 362ms)  pp4k 3005.2 (ttft 1432ms)  pp16k 2908.3 (ttft 5442ms)
+[gpu1] DONE 4/4
+[gpu2] conc4: essay 77.4 (ttft 323ms, acc 267/1687)  code 108.4 (ttft 329ms)  pp4k 3054.7 (ttft 1396ms)  pp16k 2927.3 (ttft 5274ms)
+[gpu2]     conc2: agg 121.6 ttft_med 417ms
+[gpu2]     conc4: agg 160.4 ttft_med 713ms
+[gpu2] DONE 4/4
+ALL DONE

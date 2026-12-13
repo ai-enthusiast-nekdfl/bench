@@ -1,0 +1,145 @@
+
+===== 2026-10-23 18:55:54 q38-exl3-tabbyapi-2gpu: /opt/eva/llm-engine/tabbyapi/venv/bin/python3 /opt/eva/llm-engine/tabbyapi/server/main.py --host 127.0.0.1 --port 25200 --model-name /home/nek/projects/bench/models/Qwen3.8-27B-pi-EXL3-3.85bpw-embed-bf16 --disable-auth true --tensor-parallel true --max-seq-len 262144 --cache-mode FP16
+18:55:55.514 INFO:     The 'config.yml' file cannot be found
+18:55:58.806 WARNING:  No sampler overrides are configured
+                       (sampling.override_preset or inline overrides in the
+                       sampling section), so sampling parameters have no
+                       fallback values. Requests that omit them run untruncated:
+                       temperature 1.0, top_k 0, top_p 1.0, min_p 0. Set
+                       override_preset to safe_defaults unless this is
+                       intentional.
+18:55:58.810 INFO:     exllamav3 version: 1.6.4
+18:56:00.118 INFO:     The provided model has vision capabilities, vision is
+                       disabled in config.
+18:56:00.119 WARNING:  Draft model is disabled because a model name wasn't
+                       provided. Please check your config.yml!
+18:56:00.120 WARNING:  cache_size is undefined. Defaulting to 262144 tokens. You
+                       should ideally configure cache_size explicitly.
+18:56:00.120 INFO:     Context: max_seq_len 262,144 tokens (configured),
+                       cache_size 262,144 tokens
+18:56:00.121 INFO:     Recurrent state storage: fp16
+18:56:00.946 INFO:     Using template "chat_template" for chat completions.
+18:56:00.947 INFO:     Response parsing: tool format qwen3_coder (template,
+                       tokenizer, architecture), reasoning tags <think> </think>
+                       (template)
+18:56:00.949 INFO:     Loading model
+                       /home/nek/projects/bench/models/Qwen3.8-27B-pi-EXL3-3.85b
+                       pw-embed-bf16 (tensor parallel)
+Loading model modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 67/67 0:00:00
+18:57:23.927 INFO:     Model loaded in 83.0 s
+
+18:57:23.934 WARNING:  Disabling authentication makes your instance vulnerable.
+                       Set the `disable_auth` flag to False in config.yml if you
+                       want to share this instance with others.
+18:57:23.936 WARNING:  With authentication disabled and `allowed_origins` left
+                       at ["*"], any website open in a browser on this machine
+                       can send requests to this instance and read the
+                       responses, including admin endpoints. Set
+                       `network.allowed_origins` to your own frontends (or [])
+                       unless you use a browser-based frontend that needs it.
+18:57:23.941 INFO:     Serving OAI API on http://127.0.0.1:25200 (docs at
+                       http://127.0.0.1:25200/redoc)
+18:57:23.943 INFO:     Chat client at http://127.0.0.1:25200/ui/
+18:57:24.499 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:57:24.800 INFO:     #2 chat/completions (stream): 532 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+18:58:25.233 INFO:     #2 chat/completions (stream): 16 tokens generated at 2.4
+                       T/s · prompt 532 tokens, none cached, 532 new in 53.6 s
+                       (10 T/s) · first token 53.7 s, total 60.4 s · max_tokens
+                       reached
+18:58:25.235 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:25.241 INFO:     #3 chat/completions (stream): 534 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:58:27.903 INFO:     #3 chat/completions (stream): 128 tokens generated at
+                       57.4 T/s · prompt 534 tokens, none cached, 534 new in
+                       0.42 s (1,271 T/s) · first token 0.42 s, total 2.65 s ·
+                       max_tokens reached
+18:58:27.905 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:27.920 INFO:     #4 chat/completions (stream): 3,786 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:58:36.512 INFO:     #4 chat/completions (stream): 128 tokens generated at
+                       57.0 T/s · prompt 3,786 tokens, none cached, 3,786 new in
+                       6.34 s (597 T/s) · first token 6.34 s, total 8.59 s ·
+                       max_tokens reached
+18:58:36.518 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:36.609 INFO:     #5 chat/completions (stream): 14,930 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:58:55.191 INFO:     #5 chat/completions (stream): 128 tokens generated at
+                       56.0 T/s · prompt 14,930 tokens, none cached, 14,930 new
+                       in 16.3 s (917 T/s) · first token 16.3 s, total 18.6 s ·
+                       max_tokens reached
+18:58:55.198 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:55.213 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:55.216 INFO:     #6 chat/completions (stream): 3,783 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:58:55.217 INFO:     #7 chat/completions (stream): 3,783 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:58:55.219 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:55.221 WARNING:  Unable to switch model to q38-exl3-tabbyapi-2gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:58:57.621 INFO:     #8 chat/completions (stream): 3,783 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:58:59.920 INFO:     #9 chat/completions (stream): 3,783 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:59:08.141 INFO:     #6 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,783 tokens, none cached, 3,783 new in 5.89
+                       s (642 T/s) · first token 5.90 s, total 12.9 s ·
+                       max_tokens reached
+18:59:08.143 INFO:     #7 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,783 tokens, none cached, 3,783 new in 5.19
+                       s (729 T/s) · queued 0.72 s, first token 5.91 s, total
+                       12.9 s · max_tokens reached
+18:59:08.144 INFO:     #8 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,783 tokens, 54% cached, 1,735 new in 2.10
+                       s (826 T/s) · queued 1.40 s, first token 3.50 s, total
+                       10.5 s · max_tokens reached
+18:59:08.145 INFO:     #9 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,783 tokens, 95% cached, 199 new in 0.27 s
+                       · queued 0.93 s, first token 1.20 s, total 8.22 s ·
+                       max_tokens reached
+18:59:08.796 WARNING:  Shutdown signal called. Exiting gracefully.
+Traceback (most recent call last):
+  File "/opt/eva/llm-engine/tabbyapi/server/main.py", line 258, in <module>
+    entrypoint()
+    ~~~~~~~~~~^^
+  File "/opt/eva/llm-engine/tabbyapi/server/main.py", line 254, in entrypoint
+    asyncio.run(entrypoint_async())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eva/llm-engine/python/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/eva/llm-engine/python/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/opt/eva/llm-engine/tabbyapi/server/main.py", line 137, in entrypoint_async
+    await model.unload_model(skip_wait=True, shutdown=True)
+  File "/opt/eva/llm-engine/tabbyapi/server/common/model.py", line 174, in unload_model
+    await container.unload(skip_wait=skip_wait, shutdown=shutdown)
+  File "/opt/eva/llm-engine/tabbyapi/server/backends/exllamav3/model.py", line 1307, in unload
+    await self.generator.close()
+  File "/opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/exllamav3/generator/async_generator.py", line 138, in close
+    self.generator.close()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/exllamav3/generator/generator.py", line 803, in close
+    self.recurrent_cache.close()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/exllamav3/cache/recurrent.py", line 306, in close
+    self._release_tp(popped)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/exllamav3/cache/recurrent.py", line 326, in _release_tp
+    model.tp_dispatch_all(mp_cache_recurrent_del, (id(self), s["tp_handle"]))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/exllamav3/model/model_tp.py", line 332, in tp_dispatch_all
+    self.tp_worker_result(device)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/exllamav3/model/model_tp.py", line 231, in tp_worker_result
+    raise TimeoutError("Timed out waiting for worker")
+TimeoutError: Timed out waiting for worker

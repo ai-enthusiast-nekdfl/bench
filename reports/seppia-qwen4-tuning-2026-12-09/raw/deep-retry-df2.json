@@ -1,0 +1,25 @@
+{
+ "label": "deep-retry-df2",
+ "base_url": "http://127.0.0.1:20044",
+ "start_to_ready_s": 12.56,
+ "load_to_health_s": 0.0,
+ "single-471k": {
+  "prompt_tokens": 471669,
+  "completion_tokens": 128,
+  "ttft_ms": 84321.0,
+  "decode_tok_s": 181.3,
+  "e2e_ms": 85023.1,
+  "prefill_tok_s_by_ttft": 5593.7,
+  "finish_reason": "length",
+  "engine_timings": null
+ },
+ "needle-512k": {
+  "prompt_tokens": 511831,
+  "completion_tokens": 49,
+  "ttft_ms": 100555.1,
+  "decode_tok_s": 277.7,
+  "e2e_ms": 100728.3,
+  "needle_found": false
+ },
+ "needle_content": "SEPPIA-2026-DELTA-42"
+}

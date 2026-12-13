@@ -1,0 +1,67 @@
+[gpu1] stop
+[gpu2] stop
+[gpu3] stop
+    status=stopped (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    status=unresponsive (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=unresponsive (+107s)
+    status=stopped (+112s)
+    status=stopped (+112s)
+    status=stopped (+112s)
+    start lost? retry 1
+    start lost? retry 1
+    status=stopped (+0s)
+    status=stopped (+0s)
+    start lost? retry 1
+    status=stopped (+0s)
+    start lost? retry 2
+    start lost? retry 2
+    status=unresponsive (+0s)
+    status=unresponsive (+0s)
+    start lost? retry 2
+    status=unresponsive (+0s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=stopped (+107s)
+    status=unresponsive (+107s)
+    status=stopped (+112s)
+    status=stopped (+112s)
+    start lost? retry 3
+    status=stopped (+0s)
+    start lost? retry 3
+    status=stopped (+0s)
+    start lost? retry 3
+    status=stopped (+0s)
+    start lost? retry 4
+[gpu2] FAILED to start
+    start lost? retry 4
+[gpu3] FAILED to start
+    start lost? retry 4
+[gpu1] FAILED to start
+ALL DONE
+[gpu1] stop
+[gpu2] stop
+[gpu3] stop
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=running (+107s)
+[gpu2] OK (chunk 16384, conc 4)
+    status=running (+112s)
+[gpu3] OK (chunk 16384, conc 4)
+    status=running (+112s)
+[gpu1] OK (chunk 16384, conc 4)
+ALL DONE

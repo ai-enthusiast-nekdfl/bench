@@ -1,0 +1,182 @@
+{
+  "label": "mistral-nemo-12b-q4km-cpu",
+  "engine": "llamacpp-cpu",
+  "model_path": "/data/eva-brain/llm-launcher/models/huggingface/mradermacher/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC.Q4_K_M.gguf",
+  "params": {
+    "label": "mistral-nemo-12b-q4km-cpu",
+    "engine": "llamacpp-cpu",
+    "backend": "cpu",
+    "model": "/data/eva-brain/llm-launcher/models/huggingface/mradermacher/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC.Q4_K_M.gguf",
+    "gpu_count": 0,
+    "gpu_ids_authored": [],
+    "pin_gpus": null,
+    "family": "mistral-nemo-12b",
+    "family_name": "Mistral-Nemo-12B",
+    "params_b": 12.0,
+    "kind": "dense",
+    "quant": "Q4_K_M",
+    "size_gb": 7.0,
+    "group": "Кросс-движок",
+    "note": "Тот же класс модели на CPU: сколько именно даёт карта",
+    "stage": 2,
+    "uncensored": true,
+    "historical": false,
+    "multi_gpu": false,
+    "link": null,
+    "llama_args": [
+      [
+        "-c",
+        8192
+      ],
+      [
+        "-ngl",
+        0
+      ],
+      [
+        "-a",
+        "bench"
+      ]
+    ],
+    "vllm_args": null,
+    "gpu_ids": []
+  },
+  "log": "/home/nek/projects/bench/logs/mistral-nemo-12b-q4km-cpu.log",
+  "measure_log": "/home/nek/projects/bench/logs/mistral-nemo-12b-q4km-cpu.measure.log",
+  "base_url": "http://127.0.0.1:25200",
+  "model": "mistral-nemo-12b-q4km-cpu",
+  "load_to_health_s": 36.07,
+  "warmup": {
+    "prompt_tokens": 544,
+    "ttft_ms": 19197.1,
+    "prefill_tok_s": 28.5,
+    "decode_tok_s": 3.8
+  },
+  "prefill_runs": [
+    {
+      "prompt_tokens": 546,
+      "completion_tokens": 128,
+      "ttft_ms": 19679.2,
+      "prompt_ms_engine": 19613.2,
+      "prefill_tok_s": 27.8,
+      "prefill_tok_s_by_ttft": 27.7,
+      "decode_tok_s": 3.8,
+      "decode_window_ms": 33731.2,
+      "e2e_ms": 53410.5,
+      "answer_chars": 670,
+      "reasoning_chars": 0,
+      "reasoning_share": 0.0,
+      "finish_reason": "length",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 546,
+        "prompt_ms": 19613.17,
+        "prompt_per_token_ms": 35.92155677655677,
+        "prompt_per_second": 27.83843713178441,
+        "predicted_n": 128,
+        "predicted_ms": 33731.274,
+        "predicted_per_token_ms": 265.60058267716533,
+        "predicted_per_second": 3.765051981137742
+      },
+      "target_prompt_tokens": 512
+    },
+    {
+      "prompt_tokens": 4220,
+      "completion_tokens": 128,
+      "ttft_ms": 168260.9,
+      "prompt_ms_engine": 168164.0,
+      "prefill_tok_s": 25.1,
+      "prefill_tok_s_by_ttft": 25.1,
+      "decode_tok_s": 3.1,
+      "decode_window_ms": 40470.4,
+      "e2e_ms": 208731.5,
+      "answer_chars": 682,
+      "reasoning_chars": 0,
+      "reasoning_share": 0.0,
+      "finish_reason": "length",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 4220,
+        "prompt_ms": 168164.009,
+        "prompt_per_token_ms": 39.849291232227486,
+        "prompt_per_second": 25.094549214749037,
+        "predicted_n": 128,
+        "predicted_ms": 40470.387,
+        "predicted_per_token_ms": 318.66446456692915,
+        "predicted_per_second": 3.1380969991712706
+      },
+      "target_prompt_tokens": 4096
+    }
+  ],
+  "concurrency_run": {
+    "concurrency": 4,
+    "ok": 3,
+    "errors": [
+      "slot3: HTTP Error 500: Internal Server Error"
+    ],
+    "wall_ms": 344826.3,
+    "decode_tok_s_per_request_median": null,
+    "aggregate_decode_tok_s": 0.0,
+    "ttft_ms_median": 246521.8,
+    "per_request": [
+      {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "ttft_ms": null,
+        "prompt_ms_engine": null,
+        "prefill_tok_s": null,
+        "prefill_tok_s_by_ttft": null,
+        "decode_tok_s": null,
+        "decode_window_ms": 0,
+        "e2e_ms": 344825.6,
+        "answer_chars": 0,
+        "reasoning_chars": 0,
+        "reasoning_share": null,
+        "finish_reason": null,
+        "engine_timings": null
+      },
+      {
+        "prompt_tokens": 0,
+        "completion_tokens": 2,
+        "ttft_ms": 246521.8,
+        "prompt_ms_engine": null,
+        "prefill_tok_s": 0.0,
+        "prefill_tok_s_by_ttft": 0.0,
+        "decode_tok_s": 0.0,
+        "decode_window_ms": 98296.5,
+        "e2e_ms": 344823.7,
+        "answer_chars": 7,
+        "reasoning_chars": 0,
+        "reasoning_share": 0.0,
+        "finish_reason": null,
+        "engine_timings": null
+      },
+      {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "ttft_ms": null,
+        "prompt_ms_engine": null,
+        "prefill_tok_s": null,
+        "prefill_tok_s_by_ttft": null,
+        "decode_tok_s": null,
+        "decode_window_ms": 0,
+        "e2e_ms": 344821.6,
+        "answer_chars": 0,
+        "reasoning_chars": 0,
+        "reasoning_share": null,
+        "finish_reason": null,
+        "engine_timings": null
+      }
+    ]
+  },
+  "peak_vram_mib_total": 14210,
+  "peak_vram_mib_per_gpu": {
+    "0": 4,
+    "1": 14198,
+    "2": 4,
+    "3": 4
+  },
+  "peak_ram_mib_process": 14549,
+  "measure_status": 0,
+  "status": "ok",
+  "decode_basis": "tokens"
+}

@@ -1,0 +1,29 @@
+[gpu1] ==> final-chunk8192: --max-concurrency 1 --prefill-chunk 8192 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+[gpu2] ==> final-conc4-chunk8192: --max-concurrency 4 --prefill-chunk 8192 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+[gpu3] ==> final-chunk16384: --max-concurrency 1 --prefill-chunk 16384 --max-context 204800 --kv-capacity 204800 --fit-context 32768 --kv-dtype rk4v4 --gdn-state-fp16 --prefill-cublas --vision --vision-residency overlay --max-pending-requests 16 --pending-timeout-ms 600000 --host-context-mib 2560 --spec dflash2 --draft-tokens 7 --lm-head-draft --ngram-draft-tokens 15 --embedding-q4
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=stopped (+0s)
+    status=unresponsive (+0s)
+    still unresponsive (+0s)
+    status=warming (+5s)
+    status=warming (+5s)
+    status=warming (+5s)
+    still warming (+61s)
+    still warming (+61s)
+    still warming (+61s)
+    status=running (+112s)
+    status=running (+113s)
+    status=running (+112s)
+[gpu3] final-chunk16384: essay 76.7 ttft 331 acc 267/1687  code 107.3  5k 118.5  60k 181.5  pp4k 3027.4 ttft 1424  pp16k 3114.5 ttft 4977  ttft_short 470 ttft_long 4956
+[gpu2]     conc1: agg 75.2 ttft_med 226ms
+[gpu1] final-chunk8192: essay 77.0 ttft 341 acc 267/1687  code 107.4  5k 129.7  60k 139.5  pp4k 2971.6 ttft 1514  pp16k 2999.9 ttft 5219  ttft_short 481 ttft_long 5223
+[gpu2]     conc2: agg 117.3 ttft_med 446ms
+[gpu2]     conc4: agg 143.9 ttft_med 700ms
+[gpu2]     conc8: agg 143.2 ttft_med 7665ms
+[gpu2] final-conc4-chunk8192: essay 77.4 ttft 310 acc 267/1687  code 108.1  5k 137.8  60k 134.8  pp4k 3015.9 ttft 1430  pp16k 3038.9 ttft 5100  ttft_short 502 ttft_long 5004  conc 1:75.2 2:117.3 4:143.9 8:143.2
+ALL DONE

@@ -1,0 +1,44 @@
+{
+  "label": "vllm-gguf-gemma4-12b-q4km",
+  "engine": "vllm",
+  "model_path": "/data/eva-brain/llm-launcher/models/huggingface/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+  "params": {
+    "label": "vllm-gguf-gemma4-12b-q4km",
+    "engine": "vllm",
+    "backend": "cuda",
+    "model": "/data/eva-brain/llm-launcher/models/huggingface/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+    "gpu_count": 1,
+    "gpu_ids_authored": [
+      1
+    ],
+    "family": "gemma4-12b",
+    "family_name": "Gemma4-12B-QAT",
+    "params_b": 12.0,
+    "kind": "dense",
+    "quant": "Q4_K_M",
+    "size_gb": 6.9,
+    "group": "Кросс-движок",
+    "note": "GGUF Gemma4-12B через vLLM: вторая точка для сравнения движков на одном файле",
+    "stage": 2,
+    "uncensored": true,
+    "historical": false,
+    "multi_gpu": false,
+    "link": null,
+    "llama_args": null,
+    "vllm_args": {
+      "--gpu-memory-utilization": 0.85,
+      "--max-model-len": 131072,
+      "--load-format": "gguf",
+      "--enforce-eager": true,
+      "--tensor-parallel-size": 1
+    },
+    "variant": "GGUF через vLLM",
+    "cross": "gemma4-12b-q4km",
+    "gpu_ids": [
+      1
+    ]
+  },
+  "measure_status": 1,
+  "log": "/home/nek/projects/bench/logs/vllm-gguf-gemma4-12b-q4km.log",
+  "measure_log": "/home/nek/projects/bench/logs/vllm-gguf-gemma4-12b-q4km.measure.log"
+}

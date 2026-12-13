@@ -1,0 +1,12 @@
+haystack tokens: 367400
+  needle ЛИМОН-4821. at token ~17640
+  needle ФИАЛКА-7390. at token ~109650
+  needle КОМЕТА-1156. at token ~220250
+  needle ГРАНИТ-6043. at token ~336165
+{"q": "склад «Север»", "answer": "ЛИМОН-4821", "wall_s": 671.3, "cache_n": 0, "prompt_n": 367450, "pp_tok_s": 548.5, "tg_tok_s": 14.4}
+{"q": "склад «Восток»", "answer": "ФИАЛКА-7390", "wall_s": 4.3, "cache_n": 366934, "prompt_n": 517, "pp_tok_s": 184.4, "tg_tok_s": 14.7}
+{"q": "склад «Юг»", "answer": "КОМЕТА-1156", "wall_s": 4.1, "cache_n": 366935, "prompt_n": 515, "pp_tok_s": 185.0, "tg_tok_s": 14.8}
+{"q": "склад «Запад»", "answer": "ГРАНИТ-6043", "wall_s": 4.1, "cache_n": 366935, "prompt_n": 515, "pp_tok_s": 184.8, "tg_tok_s": 14.8}
+{"q": "все", "answer": "В предоставленных исходниках были найдены три секретных кода складов:\n\n1.  В файле `/usr/lib/python3.14/_collections_abc.py` (в классе `Generator`, метод `__next__`):\n    *   **Север: ЛИМОН-4821**\n2.  В файле `/usr/lib/python3.14/_pydecimal.py` (в классе `Decimal`, метод `_islogical`):\n    *   **Восток: ФИАЛКА-7390**\n3.  В файле `/usr/lib/python3.14/asyncio/base_events.py` (в классе `BaseEventLoop`, метод `close`):\n    *   **Запад: ГРАНИТ-6043**\n\n**Итоговый список:**\n*   Север: ЛИМОН-4821\n*   Восток: ФИА", "wall_s": 17.1, "cache_n": 366935, "prompt_n": 524, "pp_tok_s": 184.8, "tg_tok_s": 14.8}
+
+[exited with code 0]

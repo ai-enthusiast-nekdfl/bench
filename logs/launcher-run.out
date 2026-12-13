@@ -1,0 +1,34 @@
+[2026-10-26 14:36:51] профилей в очереди: 5 из 5
+[2026-10-26 14:36:51] [1/5] qwen38-vllm-ultrafast
+[2026-10-26 14:36:51] запуск qwen38-vllm-ultrafast: inference лаунчера qwen38-vllm-ultrafast, GPU 1,2, порт 20021
+[2026-10-26 14:41:35] qwen38-vllm-ultrafast: ok, decode 43.6 tok/s, префилл 2348.5 tok/s, загрузка 252.0 с
+[2026-10-26 14:41:35] пересобираю отчёты
+написано: /home/nek/projects/bench/bench.md (49/53 замеров)
+написано: /home/nek/projects/bench/task.md (49/53 измерено)
+[2026-10-26 14:41:35] [2/5] qwen38-sgl-superfast
+[2026-10-26 14:41:35] запуск qwen38-sgl-superfast: inference лаунчера qwen38-sgl-superfast, GPU 1,2, порт 20023
+[2026-10-26 14:45:58] qwen38-sgl-superfast: ok, decode 38.7 tok/s, префилл 1896.8 tok/s, загрузка 233.4 с
+[2026-10-26 14:45:58] пересобираю отчёты
+написано: /home/nek/projects/bench/bench.md (50/53 замеров)
+написано: /home/nek/projects/bench/task.md (50/53 измерено)
+[2026-10-26 14:45:58] [3/5] qwen38-vllm-fast
+[2026-10-26 14:45:58] запуск qwen38-vllm-fast: inference лаунчера qwen38-vllm-fast, GPU 1,2, порт 20020
+[2026-10-26 14:54:52] qwen38-vllm-fast: ok, decode 39.5 tok/s, префилл 2243.6 tok/s, загрузка 500.2 с
+[2026-10-26 14:54:52] пересобираю отчёты
+написано: /home/nek/projects/bench/bench.md (51/53 замеров)
+написано: /home/nek/projects/bench/task.md (51/53 измерено)
+[2026-10-26 14:54:52] [4/5] qwen38-vllm-ultramax
+[2026-10-26 14:54:52] запуск qwen38-vllm-ultramax: inference лаунчера qwen38-vllm-ultramax, GPU 1,2, порт 20025
+[2026-10-26 14:59:36] qwen38-vllm-ultramax: ok, decode 33.1 tok/s, префилл 1562.5 tok/s, загрузка 236.9 с
+[2026-10-26 14:59:36] пересобираю отчёты
+написано: /home/nek/projects/bench/bench.md (52/53 замеров)
+написано: /home/nek/projects/bench/task.md (52/53 измерено)
+[2026-10-26 14:59:36] [5/5] qwen38-sgl-fast
+[2026-10-26 14:59:36] запуск qwen38-sgl-fast: inference лаунчера qwen38-sgl-fast, GPU 1,2, порт 20022
+[2026-10-26 15:03:34] qwen38-sgl-fast: ok, decode 36.5 tok/s, префилл 1924.4 tok/s, загрузка 208.6 с
+[2026-10-26 15:03:34] пересобираю отчёты
+написано: /home/nek/projects/bench/bench.md (53/53 замеров)
+написано: /home/nek/projects/bench/task.md (53/53 измерено)
+написано: /home/nek/projects/bench/bench.md (53/53 замеров)
+написано: /home/nek/projects/bench/task.md (53/53 измерено)
+[2026-10-26 15:03:34] прогон завершён

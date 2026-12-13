@@ -1,0 +1,19 @@
+{
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "ttft_ms": null,
+ "prompt_ms_engine": null,
+ "prefill_tok_s": null,
+ "prefill_tok_s_by_ttft": null,
+ "decode_tok_s": null,
+ "decode_window_ms": 0,
+ "stream_chunks": 0,
+ "e2e_ms": 34218.9,
+ "answer_chars": 0,
+ "reasoning_chars": 0,
+ "reasoning_share": null,
+ "finish_reason": null,
+ "engine_timings": null,
+ "content": "",
+ "needle_found": false
+}

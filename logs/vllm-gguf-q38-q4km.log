@@ -1,0 +1,29 @@
+
+===== 2026-10-22 10:58:18 vllm-gguf-q38-q4km: /opt/eva/llm-engine/vllm/venv/bin/vllm serve --model /data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf --served-model-name vllm-gguf-q38-q4km --host 127.0.0.1 --port 25200 --gpu-memory-utilization 0.85 --max-model-len 131072 --load-format gguf --enforce-eager --tensor-parallel-size 2
+WARNING 10-22 10:58:34 [argparse_utils.py:276] With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:347] 
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:347] 
+(APIServer pid=350568) INFO 10-22 10:58:34 [api_utils.py:286] non-default args: {'model_tag': '/data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf', 'host': '127.0.0.1', 'port': 25200, 'model': '/data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf', 'max_model_len': 131072, 'enforce_eager': True, 'served_model_name': ['vllm-gguf-q38-q4km'], 'load_format': 'gguf', 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85}
+
+===== 2026-10-22 12:09:05 vllm-gguf-q38-q4km: /opt/eva/llm-engine/vllm/venv/bin/vllm serve --model /data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf --served-model-name vllm-gguf-q38-q4km --host 127.0.0.1 --port 25200 --gpu-memory-utilization 0.85 --max-model-len 131072 --load-format gguf --enforce-eager --tensor-parallel-size 2
+WARNING 10-22 12:09:32 [argparse_utils.py:276] With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:347] 
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:347] 
+(APIServer pid=397837) INFO 10-22 12:09:32 [api_utils.py:286] non-default args: {'model_tag': '/data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf', 'host': '127.0.0.1', 'port': 25200, 'model': '/data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf', 'max_model_len': 131072, 'enforce_eager': True, 'served_model_name': ['vllm-gguf-q38-q4km'], 'load_format': 'gguf', 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85}
+
+===== 2026-10-23 09:21:51 vllm-gguf-q38-q4km: /opt/eva/llm-engine/vllm/venv/bin/vllm serve /data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf --host 127.0.0.1 --port 25200 --gpu-memory-utilization 0.85 --max-model-len 131072 --load-format gguf --enforce-eager --tensor-parallel-size 2
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:347] 
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:347] 
+(APIServer pid=106249) INFO 10-23 09:22:23 [api_utils.py:286] non-default args: {'model_tag': '/data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf', 'host': '127.0.0.1', 'port': 25200, 'model': '/data/eva-brain/llm-launcher/models/huggingface/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/Qwen3.8-27B-Uncensored-Q4_K_M.gguf', 'max_model_len': 131072, 'enforce_eager': True, 'load_format': 'gguf', 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85}

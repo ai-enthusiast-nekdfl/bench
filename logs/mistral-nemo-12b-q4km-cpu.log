@@ -1,0 +1,134 @@
+
+===== 2026-10-22 10:49:56 mistral-nemo-12b-q4km-cpu: /opt/eva/llm-engine/llama.cpp/cpu/llama-server -m /data/eva-brain/llm-launcher/models/huggingface/mradermacher/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC.Q4_K_M.gguf --host 127.0.0.1 --port 25200 -c 8192 -ngl 0 -a bench
+0.00.053.514 I srv  llama_server: initializing ...
+0.00.053.533 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.056.857 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.061.382 I srv    load_model: loading model '/data/eva-brain/llm-launcher/models/huggingface/mradermacher/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC.Q4_K_M.gguf'
+0.34.338.811 I cmn          init: llama threadpool init, n_threads = 12
+0.35.138.001 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 8192, kv_unified = 'true'
+0.35.184.727 I srv  llama_server: model loaded
+0.35.184.736 I srv  llama_server: listening on http://127.0.0.1:25200
+0.36.081.076 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.36.081.111 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.59.242.792 I slot print_timing: id  3 | task 0 | prompt eval time =   19095.92 ms /   543 tokens (   35.17 ms per token,    28.44 tokens per second)
+0.59.242.799 I slot print_timing: id  3 | task 0 |        eval time =    4043.79 ms /    16 tokens (  269.59 ms per token,     3.71 tokens per second)
+0.59.242.800 I slot print_timing: id  3 | task 0 |       total time =   23139.71 ms /   559 tokens
+0.59.242.808 I slot print_timing: id  3 | task 0 |    graphs reused =         15
+0.59.242.920 I slot      release: id  3 | task 0 | stop processing: n_tokens = 558, truncated = 0
+0.59.248.996 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = -1
+0.59.249.024 I slot launch_slot_: id  2 | task 17 | processing task, is_child = 0
+1.44.854.728 I slot print_timing: id  2 | task 17 | n_gen =    100, tg =   3.80 t/s, tg_3s =   3.84 t/s
+1.48.001.090 I slot print_timing: id  2 | task 17 | n_gen =    112, tg =   3.80 t/s, tg_3s =   3.81 t/s
+1.51.178.611 I slot print_timing: id  2 | task 17 | n_gen =    124, tg =   3.80 t/s, tg_3s =   3.78 t/s
+1.52.235.897 I slot print_timing: id  2 | task 17 | prompt eval time =   19474.81 ms /   545 tokens (   35.73 ms per token,    27.98 tokens per second)
+1.52.235.904 I slot print_timing: id  2 | task 17 |        eval time =   33452.98 ms /   128 tokens (  263.41 ms per token,     3.80 tokens per second)
+1.52.235.905 I slot print_timing: id  2 | task 17 |       total time =   52927.79 ms /   673 tokens
+1.52.235.907 I slot print_timing: id  2 | task 17 |    graphs reused =        141
+1.52.235.976 I slot      release: id  2 | task 17 | stop processing: n_tokens = 672, truncated = 0
+1.52.258.445 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = -1
+1.52.258.473 I slot launch_slot_: id  1 | task 146 | processing task, is_child = 0
+3.08.507.531 I slot print_timing: id  1 | task 146 | prompt processing, n_tokens =   2048, progress = 0.49, t =  76.17 s / 26.89 tokens per second
+4.38.038.127 I slot print_timing: id  1 | task 146 | prompt processing, n_tokens =   4096, progress = 0.97, t = 165.70 s / 24.72 tokens per second
+5.17.315.965 I slot print_timing: id  1 | task 146 | n_gen =    100, tg =   3.02 t/s, tg_3s =   3.05 t/s
+5.20.507.817 I slot print_timing: id  1 | task 146 | n_gen =    110, tg =   3.03 t/s, tg_3s =   3.13 t/s
+5.23.740.785 I slot print_timing: id  1 | task 146 | n_gen =    120, tg =   3.04 t/s, tg_3s =   3.09 t/s
+5.26.411.296 I slot print_timing: id  1 | task 146 | prompt eval time =  172239.55 ms /  4219 tokens (   40.82 ms per token,    24.49 tokens per second)
+5.26.411.303 I slot print_timing: id  1 | task 146 |        eval time =   41836.89 ms /   128 tokens (  329.42 ms per token,     3.04 tokens per second)
+5.26.411.304 I slot print_timing: id  1 | task 146 |       total time =  214076.44 ms /  4347 tokens
+5.26.411.305 I slot print_timing: id  1 | task 146 |    graphs reused =        267
+5.26.411.571 I slot      release: id  1 | task 146 | stop processing: n_tokens = 4346, truncated = 0
+5.26.492.975 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+5.26.493.033 I slot launch_slot_: id  0 | task 277 | processing task, is_child = 0
+5.26.925.120 E srv    send_error: task id = 277, error: request (16806 tokens) exceeds the available context size (8192 tokens), try increasing it
+5.26.925.131 I slot      release: id  0 | task 277 | stop processing: n_tokens = 0, truncated = 0
+5.26.925.209 W srv          stop: cancel task, id_task = 277
+5.29.560.192 I srv    operator(): operator(): cleaning up before exit...
+
+===== 2026-10-22 11:50:17 mistral-nemo-12b-q4km-cpu: /opt/eva/llm-engine/llama.cpp/cpu/llama-server -m /data/eva-brain/llm-launcher/models/huggingface/mradermacher/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC.Q4_K_M.gguf --host 127.0.0.1 --port 25200 -c 8192 -ngl 0 -a bench
+0.00.056.594 I srv  llama_server: initializing ...
+0.00.056.616 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.059.712 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.064.677 I srv    load_model: loading model '/data/eva-brain/llm-launcher/models/huggingface/mradermacher/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC.Q4_K_M.gguf'
+0.34.556.392 I cmn          init: llama threadpool init, n_threads = 12
+0.35.399.684 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 8192, kv_unified = 'true'
+0.35.434.264 I srv  llama_server: model loaded
+0.35.434.279 I srv  llama_server: listening on http://127.0.0.1:25200
+0.36.143.792 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.36.143.832 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.59.305.707 I slot print_timing: id  3 | task 0 | prompt eval time =   19114.69 ms /   544 tokens (   35.14 ms per token,    28.46 tokens per second)
+0.59.305.714 I slot print_timing: id  3 | task 0 |        eval time =    4015.86 ms /    16 tokens (  267.72 ms per token,     3.74 tokens per second)
+0.59.305.715 I slot print_timing: id  3 | task 0 |       total time =   23130.56 ms /   560 tokens
+0.59.305.720 I slot print_timing: id  3 | task 0 |    graphs reused =         15
+0.59.305.816 I slot      release: id  3 | task 0 | stop processing: n_tokens = 559, truncated = 0
+0.59.311.893 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = -1
+0.59.311.912 I slot launch_slot_: id  2 | task 17 | processing task, is_child = 0
+1.45.371.835 I slot print_timing: id  2 | task 17 | n_gen =    100, tg =   3.75 t/s, tg_3s =   3.79 t/s
+1.48.506.952 I slot print_timing: id  2 | task 17 | n_gen =    112, tg =   3.76 t/s, tg_3s =   3.83 t/s
+1.51.665.569 I slot print_timing: id  2 | task 17 | n_gen =    124, tg =   3.76 t/s, tg_3s =   3.80 t/s
+1.52.716.424 I slot print_timing: id  2 | task 17 | prompt eval time =   19613.17 ms /   546 tokens (   35.92 ms per token,    27.84 tokens per second)
+1.52.716.429 I slot print_timing: id  2 | task 17 |        eval time =   33731.27 ms /   128 tokens (  265.60 ms per token,     3.77 tokens per second)
+1.52.716.431 I slot print_timing: id  2 | task 17 |       total time =   53344.44 ms /   674 tokens
+1.52.716.432 I slot print_timing: id  2 | task 17 |    graphs reused =        141
+1.52.716.497 I slot      release: id  2 | task 17 | stop processing: n_tokens = 673, truncated = 0
+1.52.738.841 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = -1
+1.52.738.877 I slot launch_slot_: id  1 | task 146 | processing task, is_child = 0
+3.06.575.318 I slot print_timing: id  1 | task 146 | prompt processing, n_tokens =   2048, progress = 0.49, t =  73.76 s / 27.77 tokens per second
+4.34.519.936 I slot print_timing: id  1 | task 146 | prompt processing, n_tokens =   4096, progress = 0.97, t = 161.71 s / 25.33 tokens per second
+5.12.377.856 I slot print_timing: id  1 | task 146 | n_gen =    100, tg =   3.15 t/s, tg_3s =   3.18 t/s
+5.15.567.086 I slot print_timing: id  1 | task 146 | n_gen =    110, tg =   3.15 t/s, tg_3s =   3.14 t/s
+5.18.808.962 I slot print_timing: id  1 | task 146 | n_gen =    120, tg =   3.15 t/s, tg_3s =   3.08 t/s
+5.21.448.269 I slot print_timing: id  1 | task 146 | prompt eval time =  168164.01 ms /  4220 tokens (   39.85 ms per token,    25.09 tokens per second)
+5.21.448.276 I slot print_timing: id  1 | task 146 |        eval time =   40470.39 ms /   128 tokens (  318.66 ms per token,     3.14 tokens per second)
+5.21.448.278 I slot print_timing: id  1 | task 146 |       total time =  208634.40 ms /  4348 tokens
+5.21.448.280 I slot print_timing: id  1 | task 146 |    graphs reused =        267
+5.21.448.554 I slot      release: id  1 | task 146 | stop processing: n_tokens = 4347, truncated = 0
+5.21.473.912 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+5.21.473.949 I slot launch_slot_: id  0 | task 277 | processing task, is_child = 0
+5.22.096.109 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 18198374404
+5.22.096.182 I slot launch_slot_: id  3 | task 278 | processing task, is_child = 0
+5.22.096.198 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 18251785084
+5.22.096.215 I slot launch_slot_: id  2 | task 279 | processing task, is_child = 0
+5.22.096.225 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 18460517142
+5.22.096.239 I slot launch_slot_: id  1 | task 280 | processing task, is_child = 0
+6.39.636.326 I slot print_timing: id  0 | task 277 | prompt processing, n_tokens =   2048, progress = 0.49, t =  77.54 s / 26.41 tokens per second
+8.07.824.352 I slot print_timing: id  0 | task 277 | prompt processing, n_tokens =   4096, progress = 0.97, t = 165.73 s / 24.72 tokens per second
+9.27.971.517 I slot print_timing: id  1 | task 280 | prompt processing, n_tokens =   1927, progress = 0.46, t =  80.15 s / 24.04 tokens per second
+11.06.268.035 I slot print_timing: id  1 | task 280 | prompt processing, n_tokens =   3974, progress = 0.94, t = 178.44 s / 22.27 tokens per second
+11.06.270.041 W decode: failed to find a memory slot for batch of size 2048
+11.06.270.228 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1
+11.06.270.803 W decode: failed to find a memory slot for batch of size 1024
+11.06.270.912 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 512, ret = 1
+11.06.271.287 W decode: failed to find a memory slot for batch of size 512
+11.06.271.364 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 256, ret = 1
+11.06.271.654 W decode: failed to find a memory slot for batch of size 256
+11.06.271.714 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 128, ret = 1
+11.06.271.955 W decode: failed to find a memory slot for batch of size 128
+11.06.271.989 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 64, ret = 1
+11.06.272.198 W decode: failed to find a memory slot for batch of size 64
+11.06.272.225 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 32, ret = 1
+11.06.272.427 W decode: failed to find a memory slot for batch of size 32
+11.06.272.455 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 16, ret = 1
+11.06.272.646 W decode: failed to find a memory slot for batch of size 16
+11.06.272.668 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 8, ret = 1
+11.06.272.853 W decode: failed to find a memory slot for batch of size 8
+11.06.272.875 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 4, ret = 1
+11.06.273.059 W decode: failed to find a memory slot for batch of size 4
+11.06.273.080 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 2, ret = 1
+11.06.273.264 W decode: failed to find a memory slot for batch of size 2
+11.06.273.284 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1, ret = 1
+11.06.273.474 W decode: failed to find a memory slot for batch of size 1
+11.06.273.507 E srv        decode: Context size has been exceeded. off = 0, n_batch = 1, ret = 1
+11.06.273.512 E srv    send_error: task id = 277, error: Context size has been exceeded.
+11.06.273.518 I slot      release: id  0 | task 277 | stop processing: n_tokens = 4219, truncated = 0
+11.06.273.552 W srv          stop: cancel task, id_task = 277
+11.06.274.119 E srv    send_error: task id = 280, error: Context size has been exceeded.
+11.06.274.123 I slot      release: id  1 | task 280 | stop processing: n_tokens = 4217, truncated = 0
+11.06.274.141 W srv          stop: cancel task, id_task = 280
+11.06.274.693 E srv    send_error: task id = 279, error: Context size has been exceeded.
+11.06.274.696 I slot      release: id  2 | task 279 | stop processing: n_tokens = 1804, truncated = 0
+11.06.274.707 E srv    send_error: task id = 278, error: Context size has been exceeded.
+11.06.274.709 I slot      release: id  3 | task 278 | stop processing: n_tokens = 0, truncated = 0
+11.06.274.720 W srv          stop: cancel task, id_task = 278
+11.06.274.735 W srv          stop: cancel task, id_task = 279
+11.06.282.810 E srv  update_slots: decode() failed: Context size has been exceeded.
+11.08.887.080 I srv    operator(): operator(): cleaning up before exit...

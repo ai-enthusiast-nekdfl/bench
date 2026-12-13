@@ -1,0 +1,33 @@
+== bonsai pair 1
+  tinycoder rc=0 -> tc-bonsai-1.txt
+  llama-bench rc=0 -> llb-bonsai-1.json
+== ornith-q4 pair 1
+  tinycoder rc=0 -> tc-ornith-q4-1.txt
+  llama-bench rc=0 -> llb-ornith-q4-1.json
+== ornith-q8 pair 1
+  llama-bench rc=0 -> llb-ornith-q8-1.json
+== qwen38-exl3 pair 1
+  tinycoder rc=0 -> tc-qwen38-exl3-1.txt
+  exllamav3 rc=0 -> exl3-qwen38-1.txt
+== bonsai pair 2
+  tinycoder rc=0 -> tc-bonsai-2.txt
+  llama-bench rc=0 -> llb-bonsai-2.json
+== ornith-q4 pair 2
+  tinycoder rc=0 -> tc-ornith-q4-2.txt
+  llama-bench rc=0 -> llb-ornith-q4-2.json
+== ornith-q8 pair 2
+  llama-bench rc=0 -> llb-ornith-q8-2.json
+== qwen38-exl3 pair 2
+  tinycoder rc=0 -> tc-qwen38-exl3-2.txt
+  exllamav3 rc=0 -> exl3-qwen38-2.txt
+== bonsai pair 3
+  tinycoder rc=0 -> tc-bonsai-3.txt
+  llama-bench rc=0 -> llb-bonsai-3.json
+== ornith-q4 pair 3
+  tinycoder rc=0 -> tc-ornith-q4-3.txt
+  llama-bench rc=0 -> llb-ornith-q4-3.json
+== ornith-q8 pair 3
+  llama-bench rc=0 -> llb-ornith-q8-3.json
+== qwen38-exl3 pair 3
+  tinycoder rc=0 -> tc-qwen38-exl3-3.txt
+  exllamav3 rc=0 -> exl3-qwen38-3.txt

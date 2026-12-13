@@ -1,0 +1,6 @@
+gemm run1 1794589342
+ultrafast run1 1794589342
+ninfer run1 1794589364
+ultrafast run2 1794589390
+ninfer run2 1794589412
+end x 1794589436

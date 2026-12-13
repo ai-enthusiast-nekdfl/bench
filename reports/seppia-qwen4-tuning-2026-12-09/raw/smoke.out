@@ -1,0 +1,45 @@
+[2026-12-09 07:43:46.026] [info] qwen4: kv-grow VMM 16384/262144 tokens mapped (180/2640 MiB)
+load+capture 64.9s, GPU 21.30 GB (NVIDIA GeForce RTX 3090, ctx=262144)
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=25 generated=8 accept=2.50/rnd prefill=1.166s decode=0.340s ttft=1.166s total=1.506s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=44 generated=128 accept=2.02/rnd prefill=0.484s decode=2.951s ttft=0.484s total=3.436s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=68 generated=128 accept=2.34/rnd prefill=0.407s decode=2.399s ttft=0.407s total=2.806s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=79 generated=128 accept=1.82/rnd prefill=0.350s decode=1.908s ttft=0.350s total=2.258s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=61 generated=128 accept=1.23/rnd prefill=0.369s decode=1.610s ttft=0.369s total=1.979s
+mt_bench             4 prompts  decode   57.3 tok/s  2.79 tok/verify  TTFT  388.1 ms
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=47 generated=128 accept=2.34/rnd prefill=0.205s decode=1.166s ttft=0.205s total=1.371s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=66 generated=128 accept=2.97/rnd prefill=0.140s decode=0.815s ttft=0.140s total=0.956s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=68 generated=103 accept=2.64/rnd prefill=0.118s decode=0.589s ttft=0.118s total=0.707s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=37 generated=90 accept=2.07/rnd prefill=0.056s decode=0.438s ttft=0.056s total=0.494s
+translation          4 prompts  decode  147.9 tok/s  3.50 tok/verify  TTFT  129.4 ms
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=699 generated=128 accept=1.65/rnd prefill=0.559s decode=0.609s ttft=0.559s total=1.167s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=654 generated=128 accept=1.95/rnd prefill=0.200s decode=0.436s ttft=0.200s total=0.636s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=605 generated=128 accept=1.54/rnd prefill=0.099s decode=0.509s ttft=0.099s total=0.608s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=882 generated=128 accept=2.17/rnd prefill=0.127s decode=0.432s ttft=0.127s total=0.559s
+summarization        4 prompts  decode  255.9 tok/s  2.81 tok/verify  TTFT  163.4 ms
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=32 generated=128 accept=1.15/rnd prefill=0.038s decode=0.526s ttft=0.038s total=0.563s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=36 generated=128 accept=1.76/rnd prefill=0.027s decode=0.451s ttft=0.027s total=0.478s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=33 generated=128 accept=1.44/rnd prefill=0.027s decode=0.490s ttft=0.027s total=0.517s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=32 generated=128 accept=1.49/rnd prefill=0.027s decode=0.475s ttft=0.027s total=0.502s
+qa                   4 prompts  decode  261.7 tok/s  2.44 tok/verify  TTFT   27.3 ms
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=77 generated=128 accept=2.85/rnd prefill=0.035s decode=0.343s ttft=0.035s total=0.377s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=73 generated=97 accept=3.36/rnd prefill=0.034s decode=0.266s ttft=0.034s total=0.301s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=63 generated=128 accept=3.23/rnd prefill=0.032s decode=0.323s ttft=0.032s total=0.355s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=119 generated=128 accept=2.97/rnd prefill=0.038s decode=0.337s ttft=0.038s total=0.375s
+math_reasoning       4 prompts  decode  375.7 tok/s  4.08 tok/verify  TTFT   34.5 ms
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=665 generated=128 accept=2.17/rnd prefill=0.098s decode=0.453s ttft=0.098s total=0.551s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=736 generated=128 accept=2.02/rnd prefill=0.113s decode=0.517s ttft=0.113s total=0.630s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=799 generated=128 accept=1.70/rnd prefill=0.120s decode=0.484s ttft=0.120s total=0.604s
+[seppia:perf] decode_graph=ON spec_graph=ON l2_hints=ON prefill_gemm_pin=OFF(heuristic cuBLASLt) sliding_l2_split=N/A moe_mma=OFF(bf16 dequant MMA) kv_format=fp8 reuse=none reused=0 prefilled=675 generated=128 accept=1.44/rnd prefill=0.109s decode=0.498s ttft=0.109s total=0.607s
+rag                  4 prompts  decode  260.2 tok/s  2.81 tok/verify  TTFT  110.7 ms
+
+llm-serving-bench v3.3  model=qwen4-35b-a3b  gpu=NVIDIA GeForce RTX 3090  ctx=262144
+
+| set | prompts | decode tok/s | tok/verify | TTFT ms (med / p90) |
+|---|---:|---:|---:|---:|
+| mt_bench | 4 | 57.3 | 2.79 | 388.1 / 484.5 |
+| translation | 4 | 147.9 | 3.50 | 129.4 / 205.1 |
+| summarization | 4 | 255.9 | 2.81 | 163.4 / 558.6 |
+| qa | 4 | 261.7 | 2.44 | 27.3 / 37.6 |
+| math_reasoning | 4 | 375.7 | 4.08 | 34.5 / 38.0 |
+| rag | 4 | 260.2 | 2.81 | 110.7 / 120.2 |
+| all short+code | 24 | 155.3 | 2.97 | 110.7 / 406.8 |

@@ -1,0 +1,58 @@
+[
+ {
+  "gpu": "gpu2",
+  "name": "chunk16384",
+  "essay_tok_s": 76.4,
+  "essay_ttft_ms": 332,
+  "essay_acc": "267/1687",
+  "code_tok_s": 107.8,
+  "code_ttft_ms": 347,
+  "pp4k_tok_s": 3032.6,
+  "pp4k_ttft_ms": 1417,
+  "pp16k_tok_s": 3118.5,
+  "pp16k_ttft_ms": 4963
+ },
+ {
+  "gpu": "gpu2",
+  "name": "host16384",
+  "essay_tok_s": 77.1,
+  "essay_ttft_ms": 344,
+  "essay_acc": "267/1687",
+  "code_tok_s": 108.5,
+  "code_ttft_ms": 360,
+  "pp4k_tok_s": 3024.1,
+  "pp4k_ttft_ms": 1429,
+  "pp16k_tok_s": 2928.8,
+  "pp16k_ttft_ms": 5282
+ },
+ {
+  "gpu": "gpu2",
+  "name": "draft14",
+  "essay_tok_s": 62.0,
+  "essay_ttft_ms": 337,
+  "essay_acc": "267/3354",
+  "code_tok_s": 97.8,
+  "code_ttft_ms": 358,
+  "pp4k_tok_s": 3023.1,
+  "pp4k_ttft_ms": 1813,
+  "pp16k_tok_s": 2919.7,
+  "pp16k_ttft_ms": 5437
+ },
+ {
+  "gpu": "gpu2",
+  "name": "conc4",
+  "essay_tok_s": 77.4,
+  "essay_ttft_ms": 323,
+  "essay_acc": "267/1687",
+  "code_tok_s": 108.4,
+  "code_ttft_ms": 329,
+  "pp4k_tok_s": 3054.7,
+  "pp4k_ttft_ms": 1396,
+  "pp16k_tok_s": 2927.3,
+  "pp16k_ttft_ms": 5274,
+  "conc2_agg": 121.6,
+  "conc2_ttft_med_ms": 417,
+  "conc4_agg": 160.4,
+  "conc4_ttft_med_ms": 713
+ }
+]

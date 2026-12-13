@@ -1,0 +1,88 @@
+{
+ "label": "seppia-qwen4-1m-df2",
+ "base_url": "http://127.0.0.1:20045",
+ "gpu": "1",
+ "ctx_requested": 1048576,
+ "cli_options": "--drafter dflash2 --drafter-path /data/eva-brain/llm-launcher/models/huggingface/RadixArk/Qwen4-35B-A3B-Dflash2 --quant kv=seal2 --ctx 1048576",
+ "start_to_running_s": 15.62,
+ "context_reported": 1048576,
+ "start_to_ready_s": 15.63,
+ "load_to_health_s": 0.0,
+ "singles": [
+  {
+   "prompt_tokens": 492,
+   "completion_tokens": 128,
+   "ttft_ms": 96.7,
+   "decode_tok_s": 282.9,
+   "e2e_ms": 545.8,
+   "prefill_tok_s_by_ttft": 5085.6,
+   "finish_reason": "length",
+   "reasoning_share": 0.887,
+   "target": 512
+  },
+  {
+   "prompt_tokens": 3744,
+   "completion_tokens": 128,
+   "ttft_ms": 436.1,
+   "decode_tok_s": 265.4,
+   "e2e_ms": 914.9,
+   "prefill_tok_s_by_ttft": 8584.8,
+   "finish_reason": "length",
+   "reasoning_share": 1.0,
+   "target": 4096
+  },
+  {
+   "prompt_tokens": 14888,
+   "completion_tokens": 128,
+   "ttft_ms": 1817.9,
+   "decode_tok_s": 268.9,
+   "e2e_ms": 2290.5,
+   "prefill_tok_s_by_ttft": 8189.7,
+   "finish_reason": "length",
+   "reasoning_share": 1.0,
+   "target": 16384
+  },
+  {
+   "prompt_tokens": 59472,
+   "completion_tokens": 128,
+   "ttft_ms": 8037.0,
+   "decode_tok_s": 240.3,
+   "e2e_ms": 8565.7,
+   "prefill_tok_s_by_ttft": 7399.8,
+   "finish_reason": "length",
+   "reasoning_share": 0.879,
+   "target": 65536
+  },
+  {
+   "prompt_tokens": 471675,
+   "completion_tokens": 128,
+   "ttft_ms": 84245.1,
+   "decode_tok_s": 164.8,
+   "e2e_ms": 85017.9,
+   "prefill_tok_s_by_ttft": 5598.8,
+   "finish_reason": "length",
+   "reasoning_share": 0.666,
+   "target": 519999
+  },
+  {
+   "prompt_tokens": 947387,
+   "completion_tokens": 128,
+   "ttft_ms": 229561.4,
+   "decode_tok_s": 165.9,
+   "e2e_ms": 230329.1,
+   "prefill_tok_s_by_ttft": 4126.9,
+   "finish_reason": "length",
+   "reasoning_share": 0.75,
+   "target": 1044480
+  }
+ ],
+ "needle-1m": {
+  "prompt_tokens": 1008871,
+  "completion_tokens": 64,
+  "ttft_ms": 255145.5,
+  "decode_tok_s": 239.7,
+  "e2e_ms": 255408.5
+ },
+ "needle_content": "SEPPIA-2026-DELTA-42",
+ "needle_found_loose": true
+}

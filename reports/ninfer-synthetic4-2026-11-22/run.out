@@ -1,0 +1,10 @@
+==> qwen38-ninfer-200k-synthetic4
+  essay/code 76.4/116.6  pp16k 2973.8  conc agg 1:74.7 2:168.3 4:212.2 8:211.1
+==> qwen38-ninfer-200k-gpu0
+  essay/code 75.7/115.9  pp16k 2939.3  conc agg 1:71.8 2:105.2 4:103.9 8:95.3
+==> qwen38-ninfer-200k-gpu1
+  essay/code 77.0/107.3  pp16k 2930.0  conc agg 1:71.9 2:108.2 4:82.3 8:98.1
+==> qwen38-ninfer-200k-gpu2
+  essay/code 77.9/108.4  pp16k 2956.6  conc agg 1:78.4 2:86.5 4:87.7 8:103.1
+==> qwen38-ninfer-200k-gpu3-copy
+  essay/code 77.3/107.9  pp16k 2793.0  conc agg 1:78.0 2:73.7 4:63.7 8:78.8

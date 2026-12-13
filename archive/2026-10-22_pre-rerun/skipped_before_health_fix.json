@@ -1,0 +1,27 @@
+[
+  {
+    "ts": "2026-10-22T08:57:32",
+    "label": "vllm-gemma4-31b-3gpu",
+    "reason": "measure.py вышел с кодом 1, см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.measure.log"
+  },
+  {
+    "ts": "2026-10-22T09:07:12",
+    "label": "vllm-gemma4-31b-3gpu",
+    "reason": "движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.log)"
+  },
+  {
+    "ts": "2026-10-22T09:11:27",
+    "label": "vllm-gemma4-31b-fp8-2gpu",
+    "reason": "движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-fp8-2gpu.log)"
+  },
+  {
+    "ts": "2026-10-22T09:26:39",
+    "label": "vllm-jev-27b-vl-3gpu",
+    "reason": "measure.py вышел с кодом 1, см. /home/nek/projects/bench/logs/vllm-jev-27b-vl-3gpu.measure.log"
+  },
+  {
+    "ts": "2026-10-22T09:36:44",
+    "label": "vllm-qwen3-4b",
+    "reason": "measure.py вышел с кодом -9, см. /home/nek/projects/bench/logs/vllm-qwen3-4b.measure.log"
+  }
+]

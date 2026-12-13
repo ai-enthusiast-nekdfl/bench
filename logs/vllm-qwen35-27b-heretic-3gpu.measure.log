@@ -1,0 +1,28 @@
+
+===== 2026-10-22 11:25:32 vllm-qwen35-27b-heretic-3gpu
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/measure.py", line 326, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 292, in main
+    run["load_to_health_s"] = wait_health(args.base_url, args.health_timeout, args.unit)
+                              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 260, in wait_health
+    raise RuntimeError(f"движок завершился на загрузке/запуске (юнит {unit} не active)")
+RuntimeError: движок завершился на загрузке/запуске (юнит bench-vllm-qwen35-27b-heretic-3gpu не active)
+
+===== 2026-10-23 09:32:05 vllm-qwen35-27b-heretic-3gpu
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/measure.py", line 326, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 292, in main
+    run["load_to_health_s"] = wait_health(args.base_url, args.health_timeout, args.unit)
+                              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 260, in wait_health
+    raise RuntimeError(f"движок завершился на загрузке/запуске (юнит {unit} не active)")
+RuntimeError: движок завершился на загрузке/запуске (юнит bench-vllm-qwen35-27b-heretic-3gpu не active)
+
+===== 2026-10-23 10:04:03 vllm-qwen35-27b-heretic-3gpu
+
+===== 2026-10-23 13:58:52 vllm-qwen35-27b-heretic-3gpu

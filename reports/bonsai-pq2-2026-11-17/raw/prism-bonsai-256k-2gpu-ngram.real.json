@@ -1,0 +1,58 @@
+{
+ "essay": {
+  "prompt_tokens": 90,
+  "completion_tokens": 512,
+  "ttft_ms": 872.1,
+  "prompt_ms_engine": 300.1,
+  "prefill_tok_s": 299.9,
+  "prefill_tok_s_by_ttft": 103.2,
+  "decode_tok_s": 75.9,
+  "decode_window_ms": 6730.5,
+  "stream_chunks": 512,
+  "e2e_ms": 7602.8,
+  "answer_chars": 0,
+  "reasoning_chars": 2106,
+  "reasoning_share": 1.0,
+  "finish_reason": "length",
+  "engine_timings": {
+   "cache_n": 42,
+   "prompt_n": 48,
+   "prompt_ms": 300.075,
+   "prompt_per_token_ms": 6.2515624999999995,
+   "prompt_per_second": 159.96000999750063,
+   "predicted_n": 512,
+   "predicted_ms": 6730.647,
+   "predicted_per_token_ms": 13.171520547945205,
+   "predicted_per_second": 75.92137873223777
+  }
+ },
+ "code": {
+  "prompt_tokens": 107,
+  "completion_tokens": 512,
+  "ttft_ms": 673.4,
+  "prompt_ms_engine": 302.8,
+  "prefill_tok_s": 353.4,
+  "prefill_tok_s_by_ttft": 158.9,
+  "decode_tok_s": 78.3,
+  "decode_window_ms": 6522.8,
+  "stream_chunks": 512,
+  "e2e_ms": 7196.9,
+  "answer_chars": 0,
+  "reasoning_chars": 2158,
+  "reasoning_share": 1.0,
+  "finish_reason": "length",
+  "engine_timings": {
+   "cache_n": 42,
+   "prompt_n": 65,
+   "prompt_ms": 302.78,
+   "prompt_per_token_ms": 4.658153846153846,
+   "prompt_per_second": 214.67732346918555,
+   "predicted_n": 512,
+   "predicted_ms": 6522.948,
+   "predicted_per_token_ms": 12.76506457925636,
+   "predicted_per_second": 78.3388124510574,
+   "draft_n": 64,
+   "draft_n_accepted": 30
+  }
+ }
+}

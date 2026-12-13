@@ -1,0 +1,49 @@
+
+===== 2026-10-22 09:07:13 vllm-gemma4-31b-fp8-2gpu
+
+===== 2026-10-22 09:39:06 vllm-gemma4-31b-fp8-2gpu
+
+===== 2026-10-22 10:04:26 vllm-gemma4-31b-fp8-2gpu
+
+===== 2026-10-22 11:46:04 vllm-gemma4-31b-fp8-2gpu
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/measure.py", line 326, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 292, in main
+    run["load_to_health_s"] = wait_health(args.base_url, args.health_timeout, args.unit)
+                              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 260, in wait_health
+    raise RuntimeError(f"движок завершился на загрузке/запуске (юнит {unit} не active)")
+RuntimeError: движок завершился на загрузке/запуске (юнит bench-vllm-gemma4-31b-fp8-2gpu не active)
+
+===== 2026-10-23 09:13:08 vllm-gemma4-31b-fp8-2gpu
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/measure.py", line 326, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/measure.py", line 298, in main
+    warmup = stream_request(args.base_url, args.model, build_prompt(512, salt + "-warm"), 16)
+  File "/home/nek/projects/bench/scripts/measure.py", line 128, in stream_request
+    with urllib.request.urlopen(request, timeout=1800) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+
+===== 2026-10-23 09:39:29 vllm-gemma4-31b-fp8-2gpu
+
+===== 2026-10-23 09:49:50 vllm-gemma4-31b-fp8-2gpu

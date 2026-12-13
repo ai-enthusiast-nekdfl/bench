@@ -1,0 +1,10 @@
+Running as unit: bench-pptg-exl3-2.service; invocation ID: 18d01644178e458783b49240cd21e428
+loaded: /data/eva-brain/llm-launcher/models/huggingface/turboderp/Qwen3.8-27B-exl3-SC_1.60bpw_H3
+SAMPLE: ' brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.'
+RESULT pp512 |   1370.6 tok/s (  373.6 ms)
+RESULT tg128 |    54.05 tok/s ( 2368.1 ms)
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 16.671s
+             CPU time consumed: 20.132s
+                   Memory peak: 4.2G (swap: 0B)

@@ -1,0 +1,528 @@
+[2026-10-22 10:02:42] тестов в очереди: 36
+[2026-10-22 10:02:42] [1/36] vllm-gemma4-31b-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 10:02:42] запуск vllm-gemma4-31b-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 10:04:23] vllm-gemma4-31b-3gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.log)
+[2026-10-22 10:04:26] vllm-gemma4-31b-3gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (9/45 измерено)
+[2026-10-22 10:04:26] [2/36] vllm-gemma4-31b-fp8-2gpu (GPU [1, 2])
+[2026-10-22 10:04:26] запуск vllm-gemma4-31b-fp8-2gpu: vllm, GPU [1, 2], порт 25200
+[2026-10-22 10:07:55] vllm-gemma4-31b-fp8-2gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-fp8-2gpu.log)
+[2026-10-22 10:07:58] vllm-gemma4-31b-fp8-2gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-fp8-2gpu.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (9/45 измерено)
+[2026-10-22 10:07:59] [3/36] vllm-jev-27b-vl-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 10:07:59] запуск vllm-jev-27b-vl-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 10:18:53] vllm-jev-27b-vl-3gpu: ok, decode 8.7 tok/s, префилл 138.4 tok/s, загрузка 406.26 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (10/45 измерено)
+[2026-10-22 10:18:53] [4/36] vllm-qwen3-4b (GPU [1])
+[2026-10-22 10:18:53] запуск vllm-qwen3-4b: vllm, GPU [1], порт 25200
+[2026-10-22 10:20:25] vllm-qwen3-4b: ok, decode 27.1 tok/s, префилл 7123.2 tok/s, загрузка 63.05 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (11/45 измерено)
+[2026-10-22 10:20:26] [5/36] vllm-qwen3-vl-8b (GPU [1, 2])
+[2026-10-22 10:20:26] запуск vllm-qwen3-vl-8b: vllm, GPU [1, 2], порт 25200
+[2026-10-22 10:23:21] vllm-qwen3-vl-8b: ok, decode 19.3 tok/s, префилл 4235.6 tok/s, загрузка 135.1 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (12/45 измерено)
+[2026-10-22 10:23:21] [6/36] vllm-qwen35-27b-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 10:23:21] запуск vllm-qwen35-27b-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 10:34:18] vllm-qwen35-27b-3gpu: ok, decode 8.5 tok/s, префилл 138.8 tok/s, загрузка 410.27 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (13/45 измерено)
+[2026-10-22 10:34:18] [7/36] vllm-qwen38-27b-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 10:34:18] запуск vllm-qwen38-27b-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 10:45:24] vllm-qwen38-27b-3gpu: ok, decode 8.6 tok/s, префилл 138.3 tok/s, загрузка 415.29 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (14/45 измерено)
+[2026-10-22 10:45:25] [8/36] vllm-reliquary-qwen3-4b (GPU [1])
+[2026-10-22 10:45:25] запуск vllm-reliquary-qwen3-4b: vllm, GPU [1], порт 25200
+[2026-10-22 10:47:05] vllm-reliquary-qwen3-4b: ok, decode 27.2 tok/s, префилл 6977.7 tok/s, загрузка 71.08 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (15/45 измерено)
+[2026-10-22 10:47:05] [9/36] vllm-sky06-qwen25-coder-15b (GPU [1])
+[2026-10-22 10:47:05] запуск vllm-sky06-qwen25-coder-15b: vllm, GPU [1], порт 25200
+[2026-10-22 10:48:05] vllm-sky06-qwen25-coder-15b: ok, decode 39.4 tok/s, префилл 16549.3 tok/s, загрузка 40.04 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (16/45 измерено)
+[2026-10-22 10:48:06] [10/36] gemma4-12b-q4km-vulkan (GPU [1])
+[2026-10-22 10:48:06] запуск gemma4-12b-q4km-vulkan: llamacpp-vulkan, GPU [1], порт 25200
+[2026-10-22 10:49:56] gemma4-12b-q4km-vulkan: ok, decode 67.3 tok/s, префилл 2213.0 tok/s, загрузка 42.06 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (17/45 измерено)
+[2026-10-22 10:49:56] [11/36] mistral-nemo-12b-q4km-cpu (GPU CPU)
+[2026-10-22 10:49:56] запуск mistral-nemo-12b-q4km-cpu: llamacpp-cpu, GPU CPU, порт 25200
+[2026-10-22 10:55:30] mistral-nemo-12b-q4km-cpu: ПРОПУЩЕН (measure_failed): measure.py вышел с кодом 1, см. /home/nek/projects/bench/logs/mistral-nemo-12b-q4km-cpu.measure.log
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (17/45 измерено)
+[2026-10-22 10:55:30] [12/36] q38-hau-iq3xs-vulkan (GPU [1])
+[2026-10-22 10:55:30] запуск q38-hau-iq3xs-vulkan: llamacpp-vulkan, GPU [1], порт 25200
+[2026-10-22 10:56:45] q38-hau-iq3xs-vulkan: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-hau-iq3xs-vulkan.log)
+[2026-10-22 10:56:48] q38-hau-iq3xs-vulkan: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-hau-iq3xs-vulkan.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (17/45 измерено)
+[2026-10-22 10:56:48] [13/36] vllm-gguf-gemma4-12b-q4km (GPU [1])
+[2026-10-22 10:56:48] запуск vllm-gguf-gemma4-12b-q4km: vllm, GPU [1], порт 25200
+[2026-10-22 10:58:15] vllm-gguf-gemma4-12b-q4km: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gguf-gemma4-12b-q4km.log)
+[2026-10-22 10:58:18] vllm-gguf-gemma4-12b-q4km: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gguf-gemma4-12b-q4km.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (17/45 измерено)
+[2026-10-22 10:58:18] [14/36] vllm-gguf-q38-q4km (GPU [1, 2])
+[2026-10-22 10:58:18] запуск vllm-gguf-q38-q4km: vllm, GPU [1, 2], порт 25200
+[2026-10-22 11:00:35] vllm-gguf-q38-q4km: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gguf-q38-q4km.log)
+[2026-10-22 11:00:38] vllm-gguf-q38-q4km: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gguf-q38-q4km.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (17/45 измерено)
+[2026-10-22 11:00:39] [15/36] q38-hau-iq3xs-1gpu (GPU [1])
+[2026-10-22 11:00:39] запуск q38-hau-iq3xs-1gpu: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:01:50] q38-hau-iq3xs-1gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-hau-iq3xs-1gpu.log)
+[2026-10-22 11:01:53] q38-hau-iq3xs-1gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-hau-iq3xs-1gpu.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (17/45 измерено)
+[2026-10-22 11:01:53] [16/36] q38-hau-q6kp-1gpu (GPU [1, 2, 0])
+[2026-10-22 11:01:53] запуск q38-hau-q6kp-1gpu: llamacpp, GPU [1, 2, 0], порт 25200
+[2026-10-22 11:04:55] q38-hau-q6kp-1gpu: ok, decode 27.1 tok/s, префилл 2144.5 tok/s, загрузка 120.22 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (18/45 измерено)
+[2026-10-22 11:04:56] [17/36] q38-jc-iq2m-1gpu (GPU [1])
+[2026-10-22 11:04:56] запуск q38-jc-iq2m-1gpu: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:06:17] q38-jc-iq2m-1gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-jc-iq2m-1gpu.log)
+[2026-10-22 11:06:20] q38-jc-iq2m-1gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-jc-iq2m-1gpu.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (18/45 измерено)
+[2026-10-22 11:06:20] [18/36] q38-jc-iq4xs-1gpu (GPU [1, 2])
+[2026-10-22 11:06:20] запуск q38-jc-iq4xs-1gpu: llamacpp, GPU [1, 2], порт 25200
+[2026-10-22 11:08:20] q38-jc-iq4xs-1gpu: ok, decode 47.2 tok/s, префилл 2265.1 tok/s, загрузка 81.11 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (19/45 измерено)
+[2026-10-22 11:08:21] [19/36] q38-jc-q4km-1gpu (GPU [1, 2])
+[2026-10-22 11:08:21] запуск q38-jc-q4km-1gpu: llamacpp, GPU [1, 2], порт 25200
+[2026-10-22 11:10:21] q38-jc-q4km-1gpu: ok, decode 43.5 tok/s, префилл 2116.3 tok/s, загрузка 78.12 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (20/45 измерено)
+[2026-10-22 11:10:22] [20/36] q38-jc-q5km-1gpu (GPU [1, 2])
+[2026-10-22 11:10:22] запуск q38-jc-q5km-1gpu: llamacpp, GPU [1, 2], порт 25200
+[2026-10-22 11:12:21] q38-jc-q5km-1gpu: ok, decode 38.7 tok/s, префилл 2066.7 tok/s, загрузка 77.11 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (21/45 измерено)
+[2026-10-22 11:12:22] [21/36] q38-jc-q6k-1gpu (GPU [1, 2, 0])
+[2026-10-22 11:12:22] запуск q38-jc-q6k-1gpu: llamacpp, GPU [1, 2, 0], порт 25200
+[2026-10-22 11:14:46] q38-jc-q6k-1gpu: ok, decode 32.6 tok/s, префилл 2247.2 tok/s, загрузка 95.13 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (22/45 измерено)
+[2026-10-22 11:14:46] [22/36] q38-jc-q8-2gpu (GPU [1, 2, 0])
+[2026-10-22 11:14:46] запуск q38-jc-q8-2gpu: llamacpp, GPU [1, 2, 0], порт 25200
+[2026-10-22 11:18:19] q38-jc-q8-2gpu: ok, decode 26.9 tok/s, префилл 2572.8 tok/s, загрузка 164.25 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (23/45 измерено)
+[2026-10-22 11:18:20] [23/36] q38-jc-q4km-2gpu (GPU [1, 2])
+[2026-10-22 11:18:20] запуск q38-jc-q4km-2gpu: llamacpp, GPU [1, 2], порт 25200
+[2026-10-22 11:20:10] q38-jc-q4km-2gpu: ok, decode 43.4 tok/s, префилл 2118.3 tok/s, загрузка 70.11 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (24/45 измерено)
+[2026-10-22 11:20:11] [24/36] q38-jc-q4km-4gpu (GPU [1, 2, 0, 3])
+[2026-10-22 11:20:11] запуск q38-jc-q4km-4gpu: llamacpp, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 11:21:15] q38-jc-q4km-4gpu: ok, decode 38.9 tok/s, префилл 2696.2 tok/s, загрузка 22.04 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (25/45 измерено)
+[2026-10-22 11:21:15] [25/36] q38-jc-q4km-gpu0-x1 (GPU [0])
+[2026-10-22 11:21:15] запуск q38-jc-q4km-gpu0-x1: llamacpp, GPU [0], порт 25200
+[2026-10-22 11:21:57] q38-jc-q4km-gpu0-x1: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-jc-q4km-gpu0-x1.log)
+[2026-10-22 11:22:00] q38-jc-q4km-gpu0-x1: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-jc-q4km-gpu0-x1.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (25/45 измерено)
+[2026-10-22 11:22:01] [26/36] gemma4-12b-q4km (GPU [1])
+[2026-10-22 11:22:01] запуск gemma4-12b-q4km: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:22:59] gemma4-12b-q4km: ok, decode 81.2 tok/s, префилл 2646.1 tok/s, загрузка 30.05 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (26/45 измерено)
+[2026-10-22 11:23:00] [27/36] mistral-nemo-12b-q8 (GPU [1])
+[2026-10-22 11:23:00] запуск mistral-nemo-12b-q8: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:24:10] mistral-nemo-12b-q8: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/mistral-nemo-12b-q8.log)
+[2026-10-22 11:24:13] mistral-nemo-12b-q8: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/mistral-nemo-12b-q8.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (26/45 измерено)
+[2026-10-22 11:24:14] [28/36] q38-jc-q4km-vulkan (GPU [1])
+[2026-10-22 11:24:14] запуск q38-jc-q4km-vulkan: llamacpp-vulkan, GPU [1], порт 25200
+[2026-10-22 11:25:28] q38-jc-q4km-vulkan: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-jc-q4km-vulkan.log)
+[2026-10-22 11:25:31] q38-jc-q4km-vulkan: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-jc-q4km-vulkan.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (26/45 измерено)
+[2026-10-22 11:25:31] [29/36] vllm-qwen35-27b-heretic-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 11:25:31] запуск vllm-qwen35-27b-heretic-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 11:27:12] vllm-qwen35-27b-heretic-3gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-qwen35-27b-heretic-3gpu.log)
+[2026-10-22 11:27:15] vllm-qwen35-27b-heretic-3gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-qwen35-27b-heretic-3gpu.log)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (26/45 измерено)
+[2026-10-22 11:27:15] [30/36] q38-hau-iq3xs-1gpu-ctx32k (GPU [1])
+[2026-10-22 11:27:15] запуск q38-hau-iq3xs-1gpu-ctx32k: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:28:52] q38-hau-iq3xs-1gpu-ctx32k: ok, decode 46.7 tok/s, префилл 1311.1 tok/s, загрузка 49.08 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (27/45 измерено)
+[2026-10-22 11:28:52] [31/36] q38-jc-iq2m-1gpu-ctx32k (GPU [1])
+[2026-10-22 11:28:52] запуск q38-jc-iq2m-1gpu-ctx32k: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:30:23] q38-jc-iq2m-1gpu-ctx32k: ok, decode 50.1 tok/s, префилл 1185.5 tok/s, загрузка 41.07 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (28/45 измерено)
+[2026-10-22 11:30:23] [32/36] q38-jc-iq4xs-1gpu-ctx32k (GPU [1])
+[2026-10-22 11:30:23] запуск q38-jc-iq4xs-1gpu-ctx32k: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:32:08] q38-jc-iq4xs-1gpu-ctx32k: ok, decode 46.6 tok/s, префилл 1394.2 tok/s, загрузка 58.09 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (29/45 измерено)
+[2026-10-22 11:32:08] [33/36] q38-jc-q4km-1gpu-ctx32k (GPU [1])
+[2026-10-22 11:32:08] запуск q38-jc-q4km-1gpu-ctx32k: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:34:05] q38-jc-q4km-1gpu-ctx32k: ok, decode 42.8 tok/s, префилл 1292.4 tok/s, загрузка 68.1 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (30/45 измерено)
+[2026-10-22 11:34:05] [34/36] q38-jc-q5km-1gpu-ctx32k (GPU [1])
+[2026-10-22 11:34:05] запуск q38-jc-q5km-1gpu-ctx32k: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:36:10] q38-jc-q5km-1gpu-ctx32k: ok, decode 38.2 tok/s, префилл 1260.4 tok/s, загрузка 74.12 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (31/45 измерено)
+[2026-10-22 11:36:10] [35/36] q38-jc-q6k-1gpu-ctx32k (GPU [1])
+[2026-10-22 11:36:10] запуск q38-jc-q6k-1gpu-ctx32k: llamacpp, GPU [1], порт 25200
+[2026-10-22 11:38:32] q38-jc-q6k-1gpu-ctx32k: ok, decode 33.3 tok/s, префилл 1175.3 tok/s, загрузка 84.12 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (32/45 измерено)
+[2026-10-22 11:38:33] [36/36] q38-jc-q8-2gpu-ctx32k (GPU [1, 2])
+[2026-10-22 11:38:33] запуск q38-jc-q8-2gpu-ctx32k: llamacpp, GPU [1, 2], порт 25200
+[2026-10-22 11:41:42] q38-jc-q8-2gpu-ctx32k: ok, decode 28.0 tok/s, префилл 2198.5 tok/s, загрузка 136.45 с
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (33/45 измерено)
+Traceback (most recent call last):
+  File "/home/nek/projects/bench/scripts/report.py", line 416, in <module>
+    main()
+    ~~~~^^
+  File "/home/nek/projects/bench/scripts/report.py", line 158, in main
+    results = load_results()
+  File "/home/nek/projects/bench/scripts/report.py", line 70, in load_results
+    results[data.get("label", path.stem)] = data
+            ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+написано: /home/nek/projects/bench/task.md (33/45 измерено)
+[2026-10-22 11:41:43] прогон завершён; пропущено тестов: 12 (см. results/skipped.json)

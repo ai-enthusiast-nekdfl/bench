@@ -1,0 +1,133 @@
+
+===== 2026-10-23 18:53:51 q38-exl3-tabbyapi-1gpu: /opt/eva/llm-engine/tabbyapi/venv/bin/python3 /opt/eva/llm-engine/tabbyapi/server/main.py --host 127.0.0.1 --port 25200 --model-name /home/nek/projects/bench/models/Qwen3.8-27B-pi-EXL3-3.85bpw-embed-bf16 --disable-auth true --max-seq-len 65536 --cache-mode FP16
+18:53:51.801 INFO:     The 'config.yml' file cannot be found
+18:53:54.890 WARNING:  No sampler overrides are configured
+                       (sampling.override_preset or inline overrides in the
+                       sampling section), so sampling parameters have no
+                       fallback values. Requests that omit them run untruncated:
+                       temperature 1.0, top_k 0, top_p 1.0, min_p 0. Set
+                       override_preset to safe_defaults unless this is
+                       intentional.
+18:53:54.894 INFO:     exllamav3 version: 1.6.4
+18:53:56.219 INFO:     The provided model has vision capabilities, vision is
+                       disabled in config.
+18:53:56.220 WARNING:  Draft model is disabled because a model name wasn't
+                       provided. Please check your config.yml!
+18:53:56.220 INFO:     Disabling GPU split because one GPU is in use.
+18:53:56.221 WARNING:  cache_size is undefined. Defaulting to 65536 tokens. You
+                       should ideally configure cache_size explicitly.
+18:53:56.221 INFO:     Context: max_seq_len 65,536 tokens (configured),
+                       cache_size 65,536 tokens
+18:53:56.222 INFO:     Recurrent state storage: fp16
+18:53:57.119 INFO:     Using template "chat_template" for chat completions.
+18:53:57.120 INFO:     Response parsing: tool format qwen3_coder (template,
+                       tokenizer, architecture), reasoning tags <think> </think>
+                       (template)
+18:53:57.121 INFO:     Loading model
+                       /home/nek/projects/bench/models/Qwen3.8-27B-pi-EXL3-3.85b
+                       pw-embed-bf16 (single GPU)
+Loading model modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 67/67 0:00:00
+18:54:46.636 INFO:     Model loaded in 49.5 s
+
+18:54:46.638 WARNING:  Disabling authentication makes your instance vulnerable.
+                       Set the `disable_auth` flag to False in config.yml if you
+                       want to share this instance with others.
+18:54:46.638 WARNING:  With authentication disabled and `allowed_origins` left
+                       at ["*"], any website open in a browser on this machine
+                       can send requests to this instance and read the
+                       responses, including admin endpoints. Set
+                       `network.allowed_origins` to your own frontends (or [])
+                       unless you use a browser-based frontend that needs it.
+18:54:46.640 INFO:     Serving OAI API on http://127.0.0.1:25200 (docs at
+                       http://127.0.0.1:25200/redoc)
+18:54:46.641 INFO:     Chat client at http://127.0.0.1:25200/ui/
+18:54:46.863 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:54:46.903 INFO:     #2 chat/completions (stream): 531 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+18:55:03.037 INFO:     #2 chat/completions (stream): 16 tokens generated at 32.9
+                       T/s · prompt 531 tokens, none cached, 531 new in 15.6 s
+                       (34 T/s) · first token 15.6 s, total 16.1 s · max_tokens
+                       reached
+18:55:03.040 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:03.043 INFO:     #3 chat/completions (stream): 533 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:55:06.460 INFO:     #3 chat/completions (stream): 128 tokens generated at
+                       44.6 T/s · prompt 533 tokens, none cached, 533 new in
+                       0.54 s (987 T/s) · first token 0.54 s, total 3.41 s ·
+                       max_tokens reached
+18:55:06.462 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:06.473 INFO:     #4 chat/completions (stream): 3,785 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:55:16.363 INFO:     #4 chat/completions (stream): 128 tokens generated at
+                       44.2 T/s · prompt 3,785 tokens, none cached, 3,785 new in
+                       6.99 s (541 T/s) · first token 6.99 s, total 9.89 s ·
+                       max_tokens reached
+18:55:16.369 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:16.411 INFO:     #5 chat/completions (stream): 14,929 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+In file included from /opt/eva/llm-engine/python/include/python3.14/Python.h:14,
+                 from /tmp/tmpmek7g24w/__triton_launcher.c:7:
+/opt/eva/llm-engine/python/include/python3.14/pyconfig.h:2031:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 2031 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpmek7g24w/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /opt/eva/llm-engine/python/include/python3.14/Python.h:14,
+                 from /tmp/tmplz32iscw/__triton_launcher.c:7:
+/opt/eva/llm-engine/python/include/python3.14/pyconfig.h:2031:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 2031 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /opt/eva/llm-engine/tabbyapi/venv/lib/python3.14/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmplz32iscw/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+18:55:34.343 INFO:     #5 chat/completions (stream): 128 tokens generated at
+                       42.7 T/s · prompt 14,929 tokens, none cached, 14,929 new
+                       in 14.9 s (1,000 T/s) · first token 14.9 s, total 17.9 s
+                       · max_tokens reached
+18:55:34.349 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:34.362 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:34.363 INFO:     #6 chat/completions (stream): 3,782 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:55:34.366 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:34.367 INFO:     #7 chat/completions (stream): 3,782 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:55:34.369 WARNING:  Unable to switch model to q38-exl3-tabbyapi-1gpu because
+                       "inline_model_loading" is not True in config.yml.
+18:55:37.433 INFO:     #8 chat/completions (stream): 3,782 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:55:40.440 INFO:     #9 chat/completions (stream): 3,782 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:55:49.149 INFO:     #6 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,782 tokens, none cached, 3,782 new in 7.77
+                       s (487 T/s) · first token 7.78 s, total 14.8 s ·
+                       max_tokens reached
+18:55:49.150 INFO:     #7 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,782 tokens, none cached, 3,782 new in 6.98
+                       s (542 T/s) · queued 0.80 s, first token 7.78 s, total
+                       14.8 s · max_tokens reached
+18:55:49.151 INFO:     #8 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,782 tokens, 54% cached, 1,734 new in 2.86
+                       s (606 T/s) · queued 1.84 s, first token 4.70 s, total
+                       11.7 s · max_tokens reached
+18:55:49.152 INFO:     #9 chat/completions (stream): 64 tokens generated at 9.1
+                       T/s · prompt 3,782 tokens, 95% cached, 198 new in 0.38 s
+                       · queued 1.32 s, first token 1.70 s, total 8.70 s ·
+                       max_tokens reached
+18:55:49.792 WARNING:  Shutdown signal called. Exiting gracefully.
+18:55:50.713 INFO:     Model unloaded.

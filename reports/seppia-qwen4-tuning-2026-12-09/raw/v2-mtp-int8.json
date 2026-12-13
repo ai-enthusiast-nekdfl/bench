@@ -1,0 +1,58 @@
+{
+  "bench": "llm-serving-bench v3.3",
+  "model_id": "qwen4-35b-a3b",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "max_ctx_tokens": 262144,
+  "bench_dir": "/home/nek/.cache/llm-serving-bench",
+  "short": {
+    "categories": {
+      "mt_bench": {
+        "prompt_count": 8,
+        "decode_tok_s": 252.5187252149137,
+        "ttft_median_ms": 30.655108,
+        "ttft_p90_ms": 39.395277,
+        "avg_tokens_per_verify": 2.390845070422535
+      },
+      "translation": {
+        "prompt_count": 8,
+        "decode_tok_s": 286.19224185634005,
+        "ttft_median_ms": 32.6124085,
+        "ttft_p90_ms": 41.075401,
+        "avg_tokens_per_verify": 3.440251572327044
+      },
+      "summarization": {
+        "prompt_count": 8,
+        "decode_tok_s": 297.2609880378427,
+        "ttft_median_ms": 119.599909,
+        "ttft_p90_ms": 156.031421,
+        "avg_tokens_per_verify": 3.0953125
+      },
+      "qa": {
+        "prompt_count": 8,
+        "decode_tok_s": 263.4987643456007,
+        "ttft_median_ms": 27.354059,
+        "ttft_p90_ms": 48.432281,
+        "avg_tokens_per_verify": 2.5154130702836004
+      },
+      "math_reasoning": {
+        "prompt_count": 8,
+        "decode_tok_s": 371.0753093731284,
+        "ttft_median_ms": 34.079416,
+        "ttft_p90_ms": 41.929779,
+        "avg_tokens_per_verify": 4.211538461538462
+      },
+      "rag": {
+        "prompt_count": 8,
+        "decode_tok_s": 266.12601125441523,
+        "ttft_median_ms": 122.2788615,
+        "ttft_p90_ms": 131.464634,
+        "avg_tokens_per_verify": 2.8137931034482757
+      }
+    },
+    "total_prompts": 48,
+    "decode_tok_s": 281.5532483043188,
+    "ttft_median_ms": 34.5992205,
+    "ttft_p90_ms": 124.128751,
+    "avg_tokens_per_verify": 2.8908355795148246
+  }
+}

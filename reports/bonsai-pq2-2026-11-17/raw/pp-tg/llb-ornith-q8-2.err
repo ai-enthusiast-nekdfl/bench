@@ -1,0 +1,12 @@
+Running as unit: bench-pptg-llb-ornith-q8-2.service; invocation ID: 1a3e16a9a70b43718653425e18b4eb1a
+ggml_cuda_init: found 2 CUDA devices (Total VRAM: 48252 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+  Device 1: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+load_backend: loaded CUDA backend from /opt/eva/llm-engine/llama.cpp/cuda/libggml-cuda.so
+load_backend: loaded RPC backend from /opt/eva/llm-engine/llama.cpp/cuda/libggml-rpc.so
+load_backend: loaded CPU backend from /opt/eva/llm-engine/llama.cpp/cuda/libggml-cpu-haswell.so
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4min 20.183s
+             CPU time consumed: 32.512s
+                   Memory peak: 26.2G (swap: 228.8M)

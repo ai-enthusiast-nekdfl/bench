@@ -1,0 +1,34 @@
+[2026-10-22 11:43:56] тестов в очереди: 12
+[2026-10-22 11:43:56] [1/12] vllm-gemma4-31b-3gpu (GPU [1, 2, 0, 3])
+[2026-10-22 11:43:56] запуск vllm-gemma4-31b-3gpu: vllm, GPU [1, 2, 0, 3], порт 25200
+[2026-10-22 11:46:01] vllm-gemma4-31b-3gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.log)
+[2026-10-22 11:46:04] vllm-gemma4-31b-3gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-3gpu.log)
+написано: /home/nek/projects/bench/bench.md (33/45 замеров)
+написано: /home/nek/projects/bench/task.md (33/45 измерено)
+[2026-10-22 11:46:04] [2/12] vllm-gemma4-31b-fp8-2gpu (GPU [1, 2])
+[2026-10-22 11:46:04] запуск vllm-gemma4-31b-fp8-2gpu: vllm, GPU [1, 2], порт 25200
+[2026-10-22 11:50:14] vllm-gemma4-31b-fp8-2gpu: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-fp8-2gpu.log)
+[2026-10-22 11:50:17] vllm-gemma4-31b-fp8-2gpu: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gemma4-31b-fp8-2gpu.log)
+написано: /home/nek/projects/bench/bench.md (33/45 замеров)
+написано: /home/nek/projects/bench/task.md (33/45 измерено)
+[2026-10-22 11:50:17] [3/12] mistral-nemo-12b-q4km-cpu (GPU CPU)
+[2026-10-22 11:50:17] запуск mistral-nemo-12b-q4km-cpu: llamacpp-cpu, GPU CPU, порт 25200
+[2026-10-22 12:01:30] mistral-nemo-12b-q4km-cpu: ok, decode 3.8 tok/s, префилл 27.8 tok/s, загрузка 36.07 с
+написано: /home/nek/projects/bench/bench.md (34/45 замеров)
+написано: /home/nek/projects/bench/task.md (34/45 измерено)
+[2026-10-22 12:01:30] [4/12] q38-hau-iq3xs-vulkan (GPU [1])
+[2026-10-22 12:03:31] карты всё ещё заняты: {1: 14198} — продолжаю, но замер может быть искажён
+[2026-10-22 12:03:31] запуск q38-hau-iq3xs-vulkan: llamacpp-vulkan, GPU [1], порт 25200
+[2026-10-22 12:04:42] q38-hau-iq3xs-vulkan: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-hau-iq3xs-vulkan.log)
+[2026-10-22 12:04:45] q38-hau-iq3xs-vulkan: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/q38-hau-iq3xs-vulkan.log)
+написано: /home/nek/projects/bench/bench.md (34/45 замеров)
+написано: /home/nek/projects/bench/task.md (34/45 измерено)
+[2026-10-22 12:04:45] [5/12] vllm-gguf-gemma4-12b-q4km (GPU [1])
+[2026-10-22 12:06:47] карты всё ещё заняты: {1: 14461} — продолжаю, но замер может быть искажён
+[2026-10-22 12:06:47] запуск vllm-gguf-gemma4-12b-q4km: vllm, GPU [1], порт 25200
+[2026-10-22 12:08:42] vllm-gguf-gemma4-12b-q4km: движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gguf-gemma4-12b-q4km.log)
+[2026-10-22 12:08:45] vllm-gguf-gemma4-12b-q4km: ПРОПУЩЕН (engine_died): движок завершился на загрузке/запуске, замер прерван (см. /home/nek/projects/bench/logs/vllm-gguf-gemma4-12b-q4km.log)
+написано: /home/nek/projects/bench/bench.md (34/45 замеров)
+написано: /home/nek/projects/bench/task.md (34/45 измерено)
+[2026-10-22 12:08:45] [6/12] vllm-gguf-q38-q4km (GPU [1, 2])
+[2026-10-22 12:09:05] запуск vllm-gguf-q38-q4km: vllm, GPU [1, 2], порт 25200

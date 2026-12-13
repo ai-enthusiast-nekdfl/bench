@@ -1,0 +1,130 @@
+18:33:12.916 INFO:     The 'config.yml' file cannot be found
+18:33:15.844 WARNING:  No sampler overrides are configured
+                       (sampling.override_preset or inline overrides in the
+                       sampling section), so sampling parameters have no
+                       fallback values. Requests that omit them run untruncated:
+                       temperature 1.0, top_k 0, top_p 1.0, min_p 0. Set
+                       override_preset to safe_defaults unless this is
+                       intentional.
+18:33:15.850 INFO:     exllamav3 version: 1.6.4
+18:33:17.033 INFO:     The provided model has vision capabilities, vision is
+                       disabled in config.
+18:33:17.034 WARNING:  Draft model is disabled because a model name wasn't
+                       provided. Please check your config.yml!
+18:33:17.034 INFO:     Disabling GPU split because one GPU is in use.
+18:33:17.035 WARNING:  cache_size is undefined. Defaulting to 262144 tokens. You
+                       should ideally configure cache_size explicitly.
+18:33:17.035 INFO:     Context: max_seq_len 262,144 tokens (configured),
+                       cache_size 262,144 tokens
+18:33:17.036 INFO:     Recurrent state storage: fp16
+18:33:17.774 INFO:     Using template "chat_template" for chat completions.
+18:33:17.774 INFO:     Response parsing: tool format qwen3_coder (template,
+                       tokenizer, architecture), reasoning tags <think> </think>
+                       (template)
+18:33:17.776 INFO:     Loading model
+                       /data/eva-brain/llm-launcher/models/huggingface/turboderp
+                       /Qwen3.8-27B-exl3-SC_1.60bpw_H3 (single GPU)
+Loading model modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 67/67 0:00:00
+18:33:23.525 INFO:     Model loaded in 5.7 s
+
+18:33:23.526 WARNING:  Disabling authentication makes your instance vulnerable.
+                       Set the `disable_auth` flag to False in config.yml if you
+                       want to share this instance with others.
+18:33:23.527 WARNING:  With authentication disabled and `allowed_origins` left
+                       at ["*"], any website open in a browser on this machine
+                       can send requests to this instance and read the
+                       responses, including admin endpoints. Set
+                       `network.allowed_origins` to your own frontends (or [])
+                       unless you use a browser-based frontend that needs it.
+18:33:23.528 INFO:     Serving OAI API on http://127.0.0.1:25210 (docs at
+                       http://127.0.0.1:25210/redoc)
+18:33:23.529 INFO:     Chat client at http://127.0.0.1:25210/ui/
+18:33:24.387 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:33:24.413 INFO:     #2 chat/completions (stream): 530 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+18:33:34.894 INFO:     #2 chat/completions (stream): 16 tokens generated at 9.2
+                       T/s · prompt 530 tokens, none cached, 530 new in 8.73 s
+                       (61 T/s) · first token 8.73 s, total 10.5 s · max_tokens
+                       reached
+18:33:34.896 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:33:34.900 INFO:     #3 chat/completions (stream): 532 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:33:37.674 INFO:     #3 chat/completions (stream): 128 tokens generated at
+                       55.3 T/s · prompt 532 tokens, none cached, 532 new in
+                       0.46 s (1,157 T/s) · first token 0.46 s, total 2.78 s ·
+                       max_tokens reached
+18:33:37.677 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:33:37.687 INFO:     #4 chat/completions (stream): 3,784 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:33:45.258 INFO:     #4 chat/completions (stream): 128 tokens generated at
+                       54.6 T/s · prompt 3,784 tokens, none cached, 3,784 new in
+                       5.22 s (725 T/s) · first token 5.22 s, total 7.57 s ·
+                       max_tokens reached
+18:33:45.262 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:33:45.306 INFO:     #5 chat/completions (stream): 14,928 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:34:01.328 INFO:     #5 chat/completions (stream): 128 tokens generated at
+                       52.0 T/s · prompt 14,928 tokens, none cached, 14,928 new
+                       in 13.6 s (1,102 T/s) · first token 13.6 s, total 16.0 s
+                       · max_tokens reached
+18:34:01.349 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:34:01.656 INFO:     #6 chat/completions (stream): 118,958 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 128 (req)
+18:35:56.012 INFO:     #6 chat/completions (stream): 128 tokens generated at
+                       36.6 T/s · prompt 118,958 tokens, none cached, 118,958
+                       new in 110.8 s (1,073 T/s) · first token 110.8 s, total
+                       114.3 s · max_tokens reached
+18:35:56.016 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:35:56.029 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:35:56.032 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:35:56.033 INFO:     #7 chat/completions (stream): 3,781 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:35:56.037 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:35:56.038 INFO:     #8 chat/completions (stream): 3,781 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:35:56.039 INFO:     #9 chat/completions (stream): 3,781 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:35:59.428 INFO:     #10 chat/completions (stream): 3,781 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 64 (req)
+18:36:07.675 INFO:     #7 chat/completions (stream): 64 tokens generated at 16.7
+                       T/s · prompt 3,781 tokens, none cached, 3,781 new in 7.78
+                       s (486 T/s) · first token 7.80 s, total 11.6 s ·
+                       max_tokens reached
+18:36:07.676 INFO:     #8 chat/completions (stream): 64 tokens generated at 16.7
+                       T/s · prompt 3,781 tokens, none cached, 3,781 new in 7.19
+                       s (526 T/s) · queued 0.60 s, first token 7.79 s, total
+                       11.6 s · max_tokens reached
+18:36:07.677 INFO:     #9 chat/completions (stream): 64 tokens generated at 16.7
+                       T/s · prompt 3,781 tokens, none cached, 3,781 new in 6.08
+                       s (622 T/s) · queued 1.71 s, first token 7.79 s, total
+                       11.6 s · max_tokens reached
+18:36:07.678 INFO:     #10 chat/completions (stream): 64 tokens generated at
+                       16.7 T/s · prompt 3,781 tokens, 54% cached, 1,733 new in
+                       2.18 s (795 T/s) · queued 2.22 s, first token 4.40 s,
+                       total 8.24 s · max_tokens reached
+18:36:08.192 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:36:08.196 INFO:     #11 chat/completions (stream): 90 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 512 (req)
+18:36:17.646 INFO:     #11 chat/completions (stream): 512 tokens generated at
+                       54.8 T/s · prompt 90 tokens, none cached, 90 new in 0.11
+                       s · first token 0.11 s, total 9.45 s · max_tokens reached
+18:36:17.648 WARNING:  Unable to switch model to tabby-qwen38-160-256k-q8-1gpu
+                       because "inline_model_loading" is not True in config.yml.
+18:36:17.651 INFO:     #12 chat/completions (stream): 107 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 512 (req)
+18:36:27.130 INFO:     #12 chat/completions (stream): 512 tokens generated at
+                       54.8 T/s · prompt 107 tokens, none cached, 107 new in
+                       0.13 s · first token 0.13 s, total 9.47 s · max_tokens
+                       reached
+18:36:27.331 WARNING:  Shutdown signal called. Exiting gracefully.
+18:36:28.210 INFO:     Model unloaded.
