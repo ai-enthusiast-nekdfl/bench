@@ -42,9 +42,8 @@ ENGINE_COLOR = {
     "vllm": "#38a169",
     "vllm-exl3": "#805ad5",
     "tabbyapi": "#d53f8c",
-    "vllm-club3090": "#2f855a",
     "sglang": "#c05621",
-    "hyperqwen": "#b7791f",
+    "external": "#718096",
 }
 ENGINE_LABEL = {
     "llamacpp": "llama.cpp CUDA",
@@ -53,9 +52,8 @@ ENGINE_LABEL = {
     "vllm": "vLLM",
     "vllm-exl3": "exl3-vLLM",
     "tabbyapi": "TabbyAPI (ExLlamaV3)",
-    "vllm-club3090": "vLLM + club-3090",
-    "sglang": "SGLang + club-3090",
-    "hyperqwen": "HyperQwen",
+    "sglang": "SGLang",
+    "external": "Внешний сервер",
 }
 
 

@@ -20,9 +20,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "report_data.json"
 OUT = ROOT / "report.md"
 
-LINK_LABEL = {0: "x1", 3: "x1"}
-
-
 def load() -> dict:
     return json.loads(DATA.read_text(encoding="utf-8"))
 
@@ -39,10 +36,6 @@ def fmt(value, digits: int = 1, unit: str = "", dash: str = "—") -> str:
     return f"{text} {unit}".strip()
 
 
-def links(gpus: list[int]) -> str:
-    return " × ".join(LINK_LABEL.get(g, "x16") for g in gpus) if gpus else "—"
-
-
 def context_label(row: dict) -> str:
     value = row.get("context")
     return f"{int(value) // 1024}k" if value else "—"
@@ -55,7 +48,7 @@ def header(data: dict) -> list[str]:
         for name, info in env["engines"].items()
     )
     return [
-        "# Полный отчёт: локальные LLM на 4 × RTX 3090",
+        "# Полный отчёт: бенчмарк локальных LLM",
         "",
         f"Собран: **{data['generated_at']}** · измерено профилей: "
         f"**{data['measured']} из {data['planned']}**.",
@@ -75,20 +68,13 @@ def header(data: dict) -> list[str]:
         f"| RAM | {env['ram_gb']} ГБ |",
         f"| GPU | {env['gpus']} |",
         f"| Драйвер NVIDIA / CUDA | {env['driver']} / {env['cuda']} |",
-        f"| Шины | {env['topology']} |",
+        f"| Топология | {env['topology']} |",
         "",
         "### Движки",
         "",
         "| Движок (engine) | Бинарник | Версия |",
         "|---|---|---|",
         engines,
-        "",
-        "**Архитектура стенда.** GPU1 и GPU2 подключены через PCIe x16, "
-        "GPU0 и GPU3 — через x1. NVLink нет: обмен между картами идёт через "
-        "host bridge. RAID нет, диски — SATA SSD (~286 МБ/с), поэтому загрузка "
-        "модели упирается в чтение файла весов, а не в VRAM. Эти три факта "
-        "(шина, отсутствие NVLink, диск) объясняют большую часть результатов "
-        "ниже.",
         "",
     ]
 
@@ -105,9 +91,8 @@ def methodology(data: dict) -> list[str]:
         "",
         "**Один профиль = один запуск движка с фиксированным набором "
         "параметров.** Профили описаны в `bench.config.json`; раскладку по "
-        "картам считает `bench_config.allocate_gpus()` "
-        "(политика x16-first: сначала быстрые GPU1/GPU2, затем медленные "
-        "GPU0/GPU3).",
+        "картам считает `bench_config.allocate_gpus()` по приоритету "
+        "`hardware.gpu_order` (сначала быстрые карты, затем остальные).",
         "",
         "**Запросы.** После готовности движка идёт один прогревающий запрос "
         "(промпт ~512 токенов, 16 токенов ответа, в метрики не попадает), затем "
@@ -147,9 +132,9 @@ def methodology(data: dict) -> list[str]:
         "промпта (`decode_max`). Префилл и TTFT вынесены отдельно: у них свои "
         "узкие места (шина, батчи), и они не коррелируют с decode.",
         "",
-        "**Замеры идут строго последовательно.** Железо общее (4 карты, 30 ГБ "
-        "RAM); параллельные прогоны исказили бы и скорость, и пики памяти. "
-        "Одновременно разрешён только один прогон (блокировка `.bench.lock`).",
+        "**Замеры идут строго последовательно.** Железо общее; параллельные "
+        "прогоны исказили бы и скорость, и пики памяти. Одновременно разрешён "
+        "только один прогон (блокировка `.bench.lock`).",
         "",
         "**Идемпотентность.** Готовым считается профиль, у которого в "
         "`results/<label>.json` есть замеры запросов и `measure_status == 0`. "
@@ -167,7 +152,7 @@ def methodology(data: dict) -> list[str]:
         f"| Параллельных запросов | {rt['concurrency']} |",
         f"| Промпт/генерация в параллельном тесте | {rt['concurrency_prompt_tokens']} / {rt['concurrency_max_tokens']} токенов |",
         f"| Таймаут ожидания готовности движка | {rt['health_timeout_s']} с |",
-        f"| Таймаут одного профиля | {rt['test_timeout_s']} с |",
+        f"| Таймаут одного профиля | {rt.get('test_timeout_s', '—')} |",
         f"| Пауза между профилями | {rt['settle_s']} с |",
         "",
         "### Переменные окружения",
@@ -176,10 +161,9 @@ def methodology(data: dict) -> list[str]:
         "Для движков семейства vLLM (и `vllm`, и `vllm-exl3`) дополнительно:",
         "",
         "```",
-        "VLLM_USE_FLASHINFER_SAMPLER=0      # системный nvcc 12.4 не знает --compress-mode=size, "
-        "JIT flashinfer падает",
-        "LD_LIBRARY_PATH=<vllm-venv>/lib/python3.14/site-packages/nvidia/cu13/lib   # libnvrtc-builtins для FP8-ядер на sm_86",
-        "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True    # пик памяти ниже (фрагментация, не арифметика)",
+        "VLLM_USE_FLASHINFER_SAMPLER=0      # системный nvcc может не поддерживать флаги JIT flashinfer",
+        "CUDA_HOME, PATH, LD_LIBRARY_PATH   # nvcc и libnvrtc-builtins из <vllm-venv>/lib/python*/site-packages/nvidia/cu*",
+        "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True    # меньше фрагментация VRAM",
         "LD_PRELOAD=<bench>/scripts/fix_rw_mmap.so    # снимает PROT_WRITE с приватного mmap safetensors "
         "(см. раздел 7)",
         "```",
@@ -213,22 +197,19 @@ def commands_section(data: dict) -> list[str]:
         "vllm": "vLLM",
         "vllm-exl3": "exl3-vLLM (vLLM + exllamav3)",
         "tabbyapi": "TabbyAPI (ExLlamaV3)",
-        "vllm-club3090": "vLLM + club-3090 (inference лаунчера)",
-        "sglang": "SGLang + club-3090 (inference лаунчера)",
-        "hyperqwen": "HyperQwen (inference лаунчера)",
+        "sglang": "SGLang",
+        "external": "Внешний сервер",
     }
-    for engine in ("llamacpp", "llamacpp-vulkan", "llamacpp-cpu", "vllm", "vllm-exl3", "tabbyapi",
-                   "vllm-club3090", "sglang", "hyperqwen"):
-        rows = by_engine.get(engine)
-        if not rows:
-            continue
+    slow_gpus = set(data["environment"].get("slow_gpus") or [])
+    for engine, rows in by_engine.items():
         lines += [f"### {engine_title.get(engine, engine)}", ""]
         for row in sorted(rows, key=lambda r: r["label"]):
             gpus = row["gpu_ids"]
             prefix = row["env_prefix"] if gpus else "CUDA_VISIBLE_DEVICES=(пусто — CPU)"
+            links = " × ".join("x1" if g in slow_gpus else "x16" for g in gpus) if gpus else "—"
             lines += [
                 f"**`{row['label']}`** — {row.get('family_name') or ''}, "
-                f"{row.get('quant') or ''}, {len(gpus) or '—'} карт [{links(gpus)}], "
+                f"{row.get('quant') or ''}, {len(gpus) or '—'} карт [{links}], "
                 f"контекст {context_label(row)}",
                 "",
                 "```",
@@ -260,7 +241,7 @@ def top20_section(data: dict) -> list[str]:
             f"| {index} | `{row['label']}` | {row.get('family_name') or '—'} "
             f"| {row.get('quant') or '—'} | {row['engine']} "
             f"| {len(row['gpu_ids']) or '—'} | {context_label(row)} "
-            f"| {row.get('size_gb'):.1f} ГБ "
+            f"| {fmt(row.get('size_gb'))} ГБ "
             f"| **{fmt(row['decode_max'])}** "
             f"| {fmt(row['decode_long'])} "
             f"| {fmt(row['prefill_long'])} "
@@ -289,18 +270,19 @@ def memory_section(data: dict) -> list[str]:
         "## 5. Параметры запуска, память и время загрузки",
         "",
         "Полные параметры каждой конфигурации: карты и шины, контекст, "
-        "загрузка, пики памяти. Значения контекста — максимальные для модели; "
-        "суффикс `ctx32k` — историческая точка, снятая до перехода на "
-        "максимальный контекст (база сравнения цены длинного контекста).",
+        "загрузка, пики памяти.",
         "",
         "| Конфигурация | Движок | Карты | Шины | Контекст | Загрузка, с | Пик VRAM, МиБ | Пик RAM, МиБ |",
         "|---|---|---|---|---|---|---|---|",
     ]
+    slow_gpus = set(data["environment"].get("slow_gpus") or [])
     for row in rows:
+        gpus = row["gpu_ids"]
+        links = " × ".join("x1" if g in slow_gpus else "x16" for g in gpus) if gpus else "—"
         lines.append(
             f"| `{row['label']}` | {row['engine']} "
-            f"| {', '.join(map(str, row['gpu_ids'])) or 'CPU'} "
-            f"| {links(row['gpu_ids'])} | {context_label(row)} "
+            f"| {', '.join(map(str, gpus)) or 'CPU'} "
+            f"| {links} | {context_label(row)} "
             f"| {fmt(row.get('load_s'))} "
             f"| {fmt(row.get('vram_mib'), 0)} "
             f"| {fmt(row.get('ram_mib'), 0)} |"
@@ -355,280 +337,143 @@ def all_metrics_section(data: dict) -> list[str]:
 
 
 def notes_section(data: dict) -> list[str]:
-    lines = [
+    return [
         "## 7. Замечания о запуске и обходы проблем",
         "",
-        "Часть профилей не поднялась с первого раза по причинам, которые "
-        "удалось устранить. Ниже — что именно пришлось поправить; это часть "
-        "методики, потому что без этих правок профили не измеряются.",
+        "Типовые проблемы, которые учитывает раннер и которые стоит проверить "
+        "при переносе на новый стенд.",
         "",
-        "**0. Новые движки на стенде.** Во время работы лаунчера добавились два "
-        "движка, читающие квант EXL3 (exllamav3): **exl3-vLLM** (vLLM 0.31 + "
-        "exllamav3 1.5.1) и **TabbyAPI** (exllamav3 1.6.4). Из-за их отсутствия "
-        "модель `Qwen3.8-27B-pi-EXL3` раньше стояла в неподдерживаемых — теперь "
-        "она измерена (профиль `q38-exl3-vllm-1gpu`). Подробности — в разделе 8.",
+        "**1. Большие shard'ы safetensors не маппятся в память.** Некоторые "
+        "версии `safetensors` маппят файл весов приватным **записываемым** mmap "
+        "(`PROT_READ|PROT_WRITE`), а ядро Linux при `vm.overcommit_memory=0` "
+        "отказывает, если файл больше свободной RAM и кеша: "
+        "`unable to mmap ... Cannot allocate memory (12)`. Без root-прав для "
+        "изменения `vm.overcommit_memory` лишний `PROT_WRITE` снимается на лету "
+        "LD_PRELOAD-шимом `scripts/fix_rw_mmap.c` (собирается "
+        "`scripts/build_fix_rw_mmap.sh`; `bench.py` подключает его для vLLM, "
+        "если файл `.so` собран).",
         "",
-        "**1. Большие shard'ы safetensors не маппились в память.** "
-        "`safetensors` 0.8.0 маппит файл весов приватным **записываемым** mmap "
-        "(`PROT_READ|PROT_WRITE`), а ядро при `vm.overcommit_memory=0` "
-        "отказывает, если файл больше свободной памяти и кеша: "
-        "`unable to mmap 49784788364 bytes ... Cannot allocate memory (12)`. "
-        "Мелкие шарды проходили, поэтому падали только Gemma4-31B и "
-        "Qwen3.5-27B-heretic (файлы по 49.8 ГБ). Root для `vm.overcommit_memory=1` "
-        "недоступен, поэтому лишний `PROT_WRITE` снимается на лету "
-        "LD_PRELOAD-шимом `scripts/fix_rw_mmap.c` (read-only файл всё равно "
-        "нельзя писать). Шим подключает сам `bench.py` для vLLM.",
+        "**2. NVRTC не находит builtins.** При JIT-компиляции FP8-ядер "
+        "`libnvrtc` из пакета `nvidia/cu*` ищет `libnvrtc-builtins.so` по пути "
+        "загрузчика. Раннер добавляет каталоги `nvidia/*/lib` из venv движка "
+        "в `LD_LIBRARY_PATH` и выставляет `CUDA_HOME` на `nvidia/cu*`.",
         "",
-        "**2. NVRTC не находил builtins.** FP8-ядра на sm_86 JIT-компилируются, "
-        "и `libnvrtc` из пакета `nvidia/cu13` искал "
-        "`libnvrtc-builtins.so.13.0` по пути загрузчика, не имея RPATH: "
-        "`nvrtc: error: failed to open libnvrtc-builtins.so.13.0`. Лечится "
-        "`LD_LIBRARY_PATH` на каталог с библиотекой.",
-        "",
-        "**3. vLLM отвечал 404 на запросы.** Без `--served-model-name` vLLM "
+        "**3. vLLM отвечает 404 на запросы.** Без `--served-model-name` vLLM "
         "регистрирует модель под путём каталога, а замер шлёт метку профиля — "
-        "раннер теперь всегда добавляет `--served-model-name <label>`.",
+        "поэтому `bench.py` всегда добавляет `--served-model-name <label>`.",
         "",
-        "**4. Профиль `vllm-gemma4-31b-3gpu` роняет GPU2.** Единственный "
-        "TP=4-профиль, которому vLLM навязывает бэкенд `TRITON_ATTN`: у "
-        "Gemma4-31B разнородные `head_dim` (sliding 256 / full 512), и "
-        "`Gemma4Config` принудительно ставит TRITON_ATTN, когда недоступен FA4 "
-        "(на RTX 3090, sm_86, его нет). Под нагрузкой это воспроизводимо "
-        "убивает GPU2 с `Xid 79: GPU has fallen off the bus`. Профили с "
-        "`FLASH_ATTN` на тех же четырёх картах проходят. Профиль вынесен в "
-        "неподдерживаемые (раздел 8).",
-        "",
-        "**5. GPU2 отвалилась с шины во время прогона.** После падения "
-        "драйвер помечает все карты `Node Reboot Required` (Xid 154), и после "
-        "этого не стартует ни один vLLM-процесс, даже на живых картах: "
-        "инициализация перебирает все устройства через "
-        "`nvmlDeviceGetHandleByIndex()` и спотыкается на мёртвом индексе "
-        "(`NVMLError_Unknown`). Лечится только перезагрузкой узла.",
+        "**4. Сбой одной GPU блокирует запуск остальных.** При аппаратной ошибке "
+        "(Xid, потеря карты на шине) инициализация NVML/CUDA может падать даже "
+        "для процессов на живых картах. Перед прогоном проверяйте состояние "
+        "карт через `nvidia-smi`.",
         "",
     ]
-    return lines
 
 
 def unsupported_section(data: dict) -> list[str]:
     lines = [
         "## 8. Что не измерено и почему",
         "",
-        "Это не забытые профили, а зафиксированные факты: запуск невозможен на "
-        "этом железе или этим набором движков. Запись нужна, чтобы вопрос не "
-        "поднимался заново без новых обстоятельств.",
+        "Зафиксированные ограничения: запуск невозможен на этом железе или "
+        "этим набором движков. Запись нужна, чтобы не возвращаться к невозможной "
+        "конфигурации без изменения условий.",
         "",
         "| Что | Размер | Почему не измерено | Что можно сделать |",
         "|---|---|---|---|",
     ]
+    if not data["not_supported"]:
+        lines.append("| — | — | записей нет | — |")
     for item in data["not_supported"]:
         reason = item["reason"].replace("\n", " ")
         what = item["what"]
         lines.append(f"| `{item['ref']}` | {item['size']} | {reason} | {what} |")
-    lines += [
-        "",
-        "Отдельно от таблицы: профиль `vllm-qwen35-27b-heretic-3gpu` "
-        "**запланирован, но не измерен** — ему нужен TP=4 (TP=3 запрещён "
-        "vision-башней: её `num_heads=16` не делится на 3, а TP=2 не влезает "
-        "по памяти: веса 51 ГБ больше 24 ГБ на карту). В момент генерации "
-        "отчёта GPU2 неработоспособна, поэтому TP=4 невозможен; профиль "
-        "остаётся в очереди до восстановления карты.",
-        "",
-        "### Новые движки, появившиеся во время прогона",
-        "",
-        "В `/opt/eva/llm-engine/` добавились два движка; оба читают квант EXL3 "
-        "(exllamav3) и оба зарегистрированы в оркестраторе стенда:",
-        "",
-        "| Движок | Состав | Читает EXL3-чекпоинт | Итог |",
-        "|---|---|---|---|",
-        "| `vllm-exl3` | vLLM 0.31 + exllamav3 1.5.1 | да — через плагин orcasaq2, "
-        "который понимает имена тензоров 1.5.1 | **измерен**: "
-        "`q38-exl3-vllm-1gpu` |",
-        "| `tabbyapi` | TabbyAPI + exllamav3 1.6.4 | нет — 1.6.4 ищет "
-        "`embed_tokens.weight`, а в чекпоинте `embed_tokens.qweight` | вынесен "
-        "в неподдерживаемые |",
-        "",
-        "Первый профиль на новом движке (`q38-exl3-vllm-1gpu`) показал "
-        "**7.5 tok/s** генерации и 1 060 tok/s префилла: это уровень bf16-27B "
-        "на четырёх картах, но всего на одной карте и с 14 ГБ весов — "
-        "3.85 бита на вес работают.",
-        "",
-    ]
+    lines.append("")
     return lines
 
 
 def totals_section(data: dict) -> list[str]:
     rows = data["rows"]
-    by_engine: dict[str, list[dict]] = {}
-    for row in rows:
-        by_engine.setdefault(row["engine"], []).append(row)
+    if not rows:
+        return [
+            "## 9. Итоги",
+            "",
+            "Пока нет ни одного успешного замера. Добавьте профили в "
+            "`bench.config.json` и запустите `python3 scripts/bench.py`.",
+            "",
+        ]
     fastest = rows[0]
     slowest = rows[-1]
-    qwen = [r for r in rows if r["family"] == "qwen3.8-27b" and r["label"].startswith("q38-jc-")
-            and "ctx32k" not in r["label"]]
-    qwen.sort(key=lambda r: r["size_gb"] or 0)
-    smallest = qwen[0] if qwen else None
-    biggest = qwen[-1] if qwen else None
-    vllm_rows = by_engine.get("vllm", [])
     best_conc = max((r for r in rows if r.get("conc_agg")), key=lambda r: r["conc_agg"] or 0, default=None)
+
+    by_family: dict[str, list[dict]] = {}
+    for row in rows:
+        if row.get("family") and row.get("size_gb"):
+            by_family.setdefault(row["family"], []).append(row)
+    quant_example = None
+    for family_rows in by_family.values():
+        by_cards: dict[int, list[dict]] = {}
+        for row in family_rows:
+            by_cards.setdefault(len(row["gpu_ids"]), []).append(row)
+        for same_cards in by_cards.values():
+            if len(same_cards) >= 2:
+                same_cards.sort(key=lambda r: r["size_gb"])
+                quant_example = (same_cards[0], same_cards[-1])
+                break
+        if quant_example:
+            break
 
     lines = [
         "## 9. Итоги",
         "",
-        f"Измерено **{data['measured']} из {data['planned']} конфигураций** "
-        "(остальные вынесены в раздел 8 с причинами).",
+        f"Измерено **{data['measured']} из {data['planned']} конфигураций**.",
         "",
         "### Что показали замеры",
         "",
         f"- **Самая быстрая конфигурация** — `{fastest['label']}` "
-        f"({fastest.get('family_name')}, {fastest.get('quant')}): "
+        f"({fastest.get('family_name') or fastest.get('family') or '—'}, {fastest.get('quant') or '—'}): "
         f"**{fmt(fastest['decode_max'])} tok/s** генерации, "
         f"{fmt(fastest['prefill_long'])} tok/s префилла, TTFT "
-        f"{fmt((fastest['ttft_long_ms'] or 0) / 1000, 1)} с на промпте ~16k.",
+        f"{fmt((fastest['ttft_long_ms'] or 0) / 1000, 1)} с на длинном промпте.",
         f"- **Самая медленная** — `{slowest['label']}`: "
         f"{fmt(slowest['decode_max'])} tok/s (разрыв с лидером — "
-        f"{fastest['decode_max'] / slowest['decode_max']:.0f}×).",
+        f"{fastest['decode_max'] / slowest['decode_max']:.1f}×)." if slowest.get("decode_max") else "",
     ]
-    if smallest and biggest:
+    if quant_example:
+        smallest, biggest = quant_example
         lines.append(
-            f"- **Цена кванта** (Qwen3.8-27B): от `{smallest['quant']}` "
-            f"({smallest['size_gb']:.1f} ГБ, {fmt(smallest['decode_long'])} tok/s) "
-            f"до `{biggest['quant']}` ({biggest['size_gb']:.1f} ГБ, "
-            f"{fmt(biggest['decode_long'])} tok/s) — "
-            f"крупнее квант, медленнее генерация при том же числе карт.")
+            f"- **Цена кванта** ({quant_example[0].get('family_name') or smallest.get('family')}): "
+            f"от `{smallest['quant']}` ({smallest['size_gb']:.1f} ГБ, {fmt(smallest['decode_max'])} tok/s) "
+            f"до `{biggest['quant']}` ({biggest['size_gb']:.1f} ГБ, {fmt(biggest['decode_max'])} tok/s) "
+            "при одинаковом числе карт.")
     if best_conc:
         lines.append(
             f"- **Лучший параллелизм** — `{best_conc['label']}`: "
-            f"{fmt(best_conc['conc_agg'])} "
-            f"tok/s суммарно на 4 запросах при {fmt(best_conc['conc_per_req'])} "
-            f"tok/s на запрос.")
-    exl3 = next((r for r in rows if r["engine"] == "vllm-exl3"), None)
-    if exl3:
-        lines.append(
-            f"- **Лучший результат на гигабайт VRAM** — `{exl3['label']}` "
-            f"(EXL3 3.85bpw, {exl3['size_gb']:.0f} ГБ весов): "
-            f"{fmt(exl3['decode_max'])} tok/s на **одной** карте — то же, что "
-            "bf16-модель даёт на четырёх.")
+            f"{fmt(best_conc['conc_agg'])} tok/s суммарно при "
+            f"{fmt(best_conc['conc_per_req'])} tok/s на запрос.")
     lines += [
         "",
-        "### Почему результаты такие",
+        "### Как интерпретировать результаты",
         "",
-        "**Размер решает больше, чем движок.** Скорость генерации обратно "
-        "пропорциональна размеру активных весов: 4B-модель выдаёт ~180 tok/s, "
-        "12B — 60–80, 27B — 25–55, а bf16-27B на четырёх картах через vLLM — "
-        "всего 8–9. Сплит по картам не спасает: на каждом шаге декодирования "
-        "карты обмениваются активациями через PCIe, и на x1-линках это "
-        "становится узким местом.",
+        "**Префилл и генерация ограничены разными ресурсами.** Префилл — "
+        "compute-bound обработка промпта; генерация — memory-bound чтение весов "
+        "на каждый токен. Поэтому квантование обычно сильнее ускоряет decode, "
+        "а ширина PCIe и размер батча сильнее влияют на TTFT.",
         "",
-        "**Префилл и генерация упираются в разное.** Префилл — это "
-        "compute-bound матричное умножение на длине промпта: 4B-модель даёт "
-        "6 000+ tok/s, а большие модели — 600–2 700. Генерация — "
-        "memory-bound: на каждый токен нужно прочитать все веса, поэтому "
-        "чем меньше квант, тем быстрее. Отсюда практическое следствие: "
-        "**квант ускоряет генерацию сильнее, чем сплит по картам**.",
+        "**Сплит по картам нужен для ёмкости, а не для линейного ускорения.** "
+        "Несколько GPU позволяют разместить веса и KV-кеш большой модели, но "
+        "обмен активациями между картами добавляет накладные расходы на каждом шаге.",
         "",
-        "**Шина PCIe x1 наказывает сплит.** Тот же Q4_K_M на одной карте даёт "
-        "больше, чем на четырёх: на x1-линках (GPU0, GPU3) обмен активациями "
-        "съедает выигрыш от распараллеливания. Разница между 2 и 4 картами "
-        "для этой модели практически нулевая, а на x1 — хуже, чем на одной "
-        "x16-карте.",
-        "",
-        "**llama.cpp и vLLM решают разные задачи.** llama.cpp быстрее на "
-        "одиночном потоке (лучшая реализация decode для GGUF) и даёт "
-        "гибкость квантов. vLLM выигрывает на параллельной нагрузке за счёт "
-        "непрерывного батчинга (continuous batching) — но только пока модель "
-        "мелкая и батч реально влезает. На 4B-моделях суммарная пропускная "
-        "способность vLLM в 3–4 раза выше одиночной (127 tok/s против 37.6 на "
-        "qwen2.5-coder-1.5b); на 27B bf16 батчинг уже не работает: суммарно "
-        "те же ~5 tok/s, что и на один запрос, — карты заняты весами, а не "
-        "полезной работой.",
-        "",
-        "**Vulkan отстаёт от CUDA.** На одном и том же файле Gemma4-12B: "
-        "CUDA 81 tok/s против Vulkan 67 tok/s (−17%), префилл "
-        "2 646 против 1 990 tok/s. Vulkan-бэкенд llama.cpp на этом стенде — "
-        "рабочий, но медленнее CUDA; как основной путь смысла не имеет.",
-        "",
-        "**CPU-режим — только для крайнего случая.** Qwen3.5-4B на CPU: "
-        "8.9 tok/s генерации при TTFT 296 с на 16k-промпте; Mistral-Nemo-12B "
-        "Q4_K_M: 3.8 tok/s и TTFT 168 с. Годится для тестов, не для работы.",
-        "",
-        "**Длинный контекст стоит TTFT, но не генерации.** Переход с 32k на "
-        "256k даёт тот же decode (иногда чуть выше — KV-кеш не влияет на "
-        "шаг декодирования), но TTFT растёт в 1.5–2 раза, потому что "
-        "обработка длинного промпта и аллокация KV ложатся на префилл. "
-        "Практический вывод: держать максимальный контекст стоит там, где "
-        "он реально нужен, и стоит понимать, что цену платишь на первом "
-        "токене.",
-        "",
-    ]
-
-    lines += [
-        "### Как улучшить результаты",
-        "",
-        "**1. Освободить GPU1 и GPU2 под модели, которые влезают в две карты.** "
-        "Сейчас правило x16-first заполняет быстрые карты первыми — это "
-        "правильно, но для моделей на сплите важнее не число карт, а "
-        "количество x16-линков. При равном числе карт (2) результат на "
-        "`[1, 2]` (x16 × x16) выше, чем на `[1, 0]` (x16 × x1). Проверять "
-        "раскладку стоит до запуска: `python3 scripts/manifest.py` "
-        "печатает линки для каждого профиля.",
-        "",
-        "**2. Квант вместо сплита.** IQ4_XS даёт 44.9 tok/s против 26.2 у "
-        "Q8_0 на той же модели — крупный квант почти вдвое медленнее при "
-        "заметно большем размере. Если качество допускает, IQ4_XS/Q4_K_M — "
-        "лучший баланс; Q8_0 имеет смысл только там, где точность критична.",
-        "",
-        "**3. Выбирать движок под нагрузку, а не по привычке.** Один "
-        "пользователь — llama.cpp CUDA; многопоточный сервис — vLLM "
-        "(continuous batching и prefix caching). Смешивать не стоит: у них "
-        "разный формат весов и разные настройки памяти.",
-        "",
-        "**4. Не ставить vLLM на GGUF.** vLLM 0.30 не умеет формат GGUF "
-        "(лоадера нет в `vllm/model_executor/model_loader`). Для vLLM нужны "
-        "safetensors-веса; GGUF — территория llama.cpp.",
-        "",
-        "**5. Снижать контекст там, где он не нужен.** 32k против 256k — это "
-        "та же скорость генерации при TTFT в 1.5–2 раза ниже и меньшем "
-        "KV-кеше, что освобождает VRAM под больший батч или квант.",
-        "",
-        "**6. Для мелких моделей использовать батчинг, а не пачку карт.** "
-        "4B-модель на одной карте уже даёт 180 tok/s; добавлять карты и "
-        "плодить копии выгоднее, чем сплитить одну модель.",
-        "",
-        "**7. Новый движок для EXL3: 3.85 бита дают скорость bf16 — но на одной карте.** "
-        "`q38-exl3-vllm-1gpu` (exl3-vLLM) — 7.5 tok/s при 14 ГБ весов вместо "
-        "51 ГБ у bf16-той же модели. Это лучший результат по «токенам на гигабайт "
-        "VRAM»: 27B-модель работает на одной карте, а не на четырёх. Ограничение — "
-        "контекст: 65k, потолок KV-кеша; на TP=2 движок падает, 128k не влезает. "
-        "Для моделей, которые в bf16 требуют всех четырёх карт, EXL3 — способ "
-        "уложиться в одну-две.",
-        "",
-        "**8. Проверять версию кванта против движка.** Чекпоинт EXL3 собран "
-        "exllamav3 1.5.1, и его читает только exl3-vLLM (через плагин orcasaq2); "
-        "TabbyAPI на 1.6.4 ту же модель не открывает вообще. Квант EXL3 — не "
-        "взаимозаменяемый формат: он привязан к версии сборки.",
-        "",
-        "**9. Топология — это предел.** Обмен между картами идёт через "
-        "PCIe host bridge, NVLink нет, две карты сидят на x1. Пока это так, "
-        "модели крупнее ~30 ГБ проигрывают сплиту по скорости; для них "
-        "выгоднее меньший квант на меньшем числе карт. Единственный способ "
-        "поднять потолок заметно — карты с NVLink или полностью на x16.",
-        "",
-        "### Что осталось",
-        "",
-        "- `vllm-qwen35-27b-heretic-3gpu` — ждёт восстановления GPU2 "
-        "(нужен TP=4).",
-        "- `q38-exl3-tabbyapi-1gpu` — тот же EXL3-файл на TabbyAPI не открывается "
-        "из-за несовпадения версий exllamav3 (см. раздел 8).",
-        "- Неподдерживаемые профили из раздела 8: "
-        f"{len(data['not_supported'])} записей, включая "
-        "`vllm-gemma4-31b-3gpu` (роняет GPU2) и два GGUF-через-vLLM.",
+        "**Движок выбирается под нагрузку.** Для одиночного потока важна "
+        "эффективность decode и поддержка нужных квантов; для параллельных "
+        "запросов — continuous batching и управление KV-кешем. Спекулятивное "
+        "декодирование на синтетических промптах даёт завышенную оценку по "
+        "сравнению с реальными текстами — сверяйте с эссе/кодом.",
         "",
         "### Как воспроизвести",
         "",
         "```bash",
-        "cd ~/projects/bench",
         "python3 scripts/bench.py                     # до-прогнать неизмеренные профили",
-        "python3 scripts/bench.py --status            # только пересобрать отчёты",
+        "python3 scripts/bench.py --status            # только пересобрать краткие отчёты",
         "",
         "# полный отчёт (этот файл):",
         "python3 scripts/export_report_data.py",
@@ -637,7 +482,7 @@ def totals_section(data: dict) -> list[str]:
         "```",
         "",
     ]
-    return lines
+    return [line for line in lines if line != ""]
 
 
 def main() -> None:

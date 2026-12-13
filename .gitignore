@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .bench.lock
 models/
+logs/
+results/
+reports/
+manifest.json
+bench.md
+task.md
+report.md
+report_data.json
+*.pdf

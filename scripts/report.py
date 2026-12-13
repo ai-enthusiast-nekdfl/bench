@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сборка ~/projects/bench/bench.md из манифеста и results/*.json.
+"""Сборка bench.md из манифеста и results/*.json.
 
 Запускается после каждого прогона (и в конце), поэтому файл всегда содержит
 актуальный рейтинг: недоделанные конфигурации помечены как ожидающие.
@@ -19,22 +19,6 @@ from bench_config import link_label, load_config  # noqa: E402
 RESULTS = ROOT / "results"
 OUT = ROOT / "bench.md"
 
-# Железо стенда — фиксированные факты, вписываются в отчёт (проверены на машине).
-HARDWARE = {
-    "gpus": "4 × NVIDIA GeForce RTX 3090, 24576 MiB каждая",
-    "gpu_links": {
-        0: "PCIe x1 (1 линия) — 2.5 GT/s, эффективно ~0.25 ГБ/с на чтение",
-        1: "PCIe x16 — 2.5 GT/s (Gen1 текущий), max Gen3 x16",
-        2: "PCIe x16 — 2.5 GT/s (Gen1 текущий), max Gen3 x16",
-        3: "PCIe x1 (1 линия) — 2.5 GT/s",
-    },
-    "nvlink": "нет — все карты связаны через PCIe host bridge (PHB)",
-    "cpu": "24 потока",
-    "ram": "30 GiB всего",
-    "disk": "2 × SATA SSD (~286 МБ/с), модели 1.5 ТБ на /data",
-    "engines": "llama.cpp 0.5.0-dev build 11228 (cuda/vulkan/cpu), vLLM 0.30.0",
-}
-
 
 def params_fingerprint(config: dict) -> dict:
     """Параметры, при изменении которых старый замер перестаёт быть действительным.
@@ -51,7 +35,7 @@ def params_fingerprint(config: dict) -> dict:
         "llama_args": config.get("llama_args"),
         "vllm_args": config.get("vllm_args"),
         "tabby_args": config.get("tabby_args"),
-        "launcher_cli_options": config.get("launcher_cli_options"),
+        "base_url": config.get("base_url"),
     }
 
 
@@ -140,26 +124,28 @@ def fmt(value, digits: int = 1) -> str:
     return str(value)
 
 
-def fit_verdict(config: dict, data: dict) -> str:
+def fit_verdict(config: dict, data: dict, gpu_mem_mib: int | None = None) -> str:
     """Поместилась ли модель в VRAM и что было узким местом."""
     size_gb = config.get("size_gb")
     gpus = config.get("gpu_ids") or []
-    vram_total = 24576 * max(1, len(gpus))
+    vram_total = gpu_mem_mib * len(gpus) if gpu_mem_mib else None
     measured = (data or {}).get("peak_vram_mib_total")
     if config.get("backend") == "cpu":
         return "CPU-прогон: веса в RAM хоста, VRAM не используется"
-    if not size_gb:
-        return "размер не определён"
-    if measured:
+    if measured and vram_total:
         headroom = vram_total - measured
         verdict = f"в VRAM занято {measured} MiB из {vram_total} MiB (запас {headroom} MiB)"
         if headroom < 1024:
             verdict += "; впритык — KV-кеш и батчи упираются в потолок"
         return verdict
+    if measured:
+        return f"в VRAM занято {measured} MiB"
+    if not size_gb:
+        return "размер не определён"
     needs = size_gb * 1024
-    if needs > vram_total:
+    if vram_total and needs > vram_total:
         return f"веса {size_gb} ГБ не влезают в {vram_total} MiB даже без KV — нужен сплит на больше карт"
-    return f"веса {size_gb} ГБ влезают в {vram_total} MiB"
+    return f"веса {size_gb} ГБ ({needs:.0f} MiB без KV-кеша)"
 
 
 def main() -> None:
@@ -177,8 +163,12 @@ def main() -> None:
     rated.sort(key=lambda row: row["stats"]["decode_max"], reverse=True)
     pending = [row for row in rows if not row["stats"].get("decode_max")]
 
+    cfg = load_config()
+    hardware = cfg.get("hardware") or {}
+    gpu_mem_mib = hardware.get("gpu_mem_mib")
+
     lines: list[str] = []
-    lines.append("# Бенчмарк локальных LLM: llama.cpp и vLLM на 4 × RTX 3090")
+    lines.append("# Бенчмарк локальных LLM: рейтинг и метрики")
     lines.append("")
     lines.append("Отчёт собирается скриптами из `scripts/`; каждая строка — отдельный ")
     lines.append("запуск движка с замером по фактическим токенам (SSE-поток, ")
@@ -248,20 +238,17 @@ def main() -> None:
         config, stats = row["config"], row["stats"]
         lines.append("| `{}` | {} MiB | {} MiB | {} ГБ | {} |".format(
             config["label"], fmt(stats.get("vram_mib")), fmt(stats.get("ram_mib")),
-            fmt(config.get("size_gb")), fit_verdict(config, row["data"]),
+            fmt(config.get("size_gb")), fit_verdict(config, row["data"], gpu_mem_mib),
         ))
     lines.append("")
 
     # --- ЖЕЛЕЗО И МЕТОДИКА ---
     lines.append("## Стенд и методика")
     lines.append("")
-    lines.append(f"- GPU: {HARDWARE['gpus']}")
-    for index, link in HARDWARE["gpu_links"].items():
-        lines.append(f"  - GPU{index}: {link}")
-    lines.append(f"- NVLink: {HARDWARE['nvlink']}")
-    lines.append(f"- CPU: {HARDWARE['cpu']}; RAM: {HARDWARE['ram']}")
-    lines.append(f"- Диски: {HARDWARE['disk']}")
-    lines.append(f"- Движки: {HARDWARE['engines']}")
+    lines.append(f"- GPU в конфигурации: {hardware.get('gpu_total', '—')}, порядок выбора: {hardware.get('gpu_order', [])}")
+    if hardware.get("note"):
+        lines.append(f"- Топология: {hardware['note']}")
+    lines.append(f"- Движки: {', '.join(f'{k} (`{v}`)' for k, v in (cfg.get('engines') or {}).items())}")
     lines.append("")
     lines.append("Каждый запуск: модель поднимается в транзиентном юните systemd с ")
     lines.append("`CUDA_VISIBLE_DEVICES` по манифесту, замер — 3 прогревающих и 3 измерительных ")
@@ -282,39 +269,42 @@ def main() -> None:
 
 
 def analysis(rows: list[dict]) -> str:
-    """Разбор «почему такая скорость»: сначала общие факторы стенда, потом по конфигурациям."""
+    """Разбор «почему такая скорость»: сравнения внутри семейств и по конфигурациям."""
     text: list[str] = []
-    by_label = {row["config"]["label"]: row for row in rows}
+    hardware = load_config().get("hardware") or {}
+    gpu_mem_mib = hardware.get("gpu_mem_mib")
 
-    def get(label: str):
-        row = by_label.get(label)
-        return row["stats"] if row and row["stats"].get("decode_max") else None
+    # Автоматические сравнения внутри одного семейства и движка.
+    by_family: dict[tuple, list[dict]] = {}
+    for row in rows:
+        if row["stats"].get("decode_max"):
+            cfg = row["config"]
+            by_family.setdefault((cfg.get("family"), cfg.get("engine")), []).append(row)
 
-    # Сквозные сравнения, которые считаются из фактических данных.
     facts: list[str] = []
-    quant_pairs = [("q38-jc-iq2m-1gpu", "q38-jc-q4km-1gpu"), ("q38-jc-q4km-1gpu", "q38-jc-q6k-1gpu"),
-                   ("q38-jc-q6k-1gpu", "q38-jc-q8-2gpu")]
-    for small, big in quant_pairs:
-        a, b = get(small), get(big)
-        if a and b and a["decode_max"] and b["decode_max"]:
+    for group in by_family.values():
+        if len(group) < 2:
+            continue
+        by_size = sorted(group, key=lambda r: r["config"].get("size_gb") or 0)
+        smallest, biggest = by_size[0], by_size[-1]
+        if smallest["config"].get("quant") != biggest["config"].get("quant") and smallest["config"].get("size_gb"):
+            a, b = smallest["stats"], biggest["stats"]
             facts.append(
-                f"`{small}` → `{big}`: квант крупнее, decode {a['decode_max']:.0f} → {b['decode_max']:.0f} tok/s "
-                f"({(b['decode_max'] / a['decode_max'] - 1) * 100:+.0f}%), префилл "
-                f"{a['prefill_long']:.0f} → {b['prefill_long']:.0f} tok/s "
-                f"({(b['prefill_long'] / a['prefill_long'] - 1) * 100:+.0f}%)."
+                f"Квант `{smallest['config']['label']}` ({smallest['config'].get('quant')}) → "
+                f"`{biggest['config']['label']}` ({biggest['config'].get('quant')}): decode "
+                f"{a['decode_max']:.1f} → {b['decode_max']:.1f} tok/s, префилл "
+                f"{a['prefill_long']:.0f} → {b['prefill_long']:.0f} tok/s."
             )
-    link_a, link_b = get("q38-jc-q4km-gpu0-x1"), get("q38-jc-q4km-1gpu")
-    if link_a and link_b:
-        facts.append(
-            f"PCIe x1 (`{link_a and 'q38-jc-q4km-gpu0-x1'}`) против x16 (`q38-jc-q4km-1gpu`): decode "
-            f"{link_a['decode_max']:.0f} → {link_b['decode_max']:.0f} tok/s, префилл "
-            f"{link_a['prefill_long']:.0f} → {link_b['prefill_long']:.0f} tok/s.")
-    one, two, four = get("q38-jc-q4km-1gpu"), get("q38-jc-q4km-2gpu"), get("q38-jc-q4km-4gpu")
-    if one and two and four:
-        facts.append(
-            f"Сплит по картам (та же модель): 1 карта {one['decode_max']:.0f} tok/s, 2 карты "
-            f"{two['decode_max']:.0f}, 4 карты {four['decode_max']:.0f} tok/s decode; префилл "
-            f"{one['prefill_long']:.0f} / {two['prefill_long']:.0f} / {four['prefill_long']:.0f} tok/s.")
+        by_cards = sorted(group, key=lambda r: len(r["config"].get("gpu_ids") or []))
+        one, many = by_cards[0], by_cards[-1]
+        if len(one["config"].get("gpu_ids") or []) == 1 and len(many["config"].get("gpu_ids") or []) > 1 \
+                and one["config"].get("quant") == many["config"].get("quant"):
+            a, b = one["stats"], many["stats"]
+            facts.append(
+                f"Сплит `{one['config']['label']}` (1 карта) → `{many['config']['label']}` "
+                f"({len(many['config']['gpu_ids'])} карты): decode {a['decode_max']:.1f} → {b['decode_max']:.1f} tok/s, "
+                f"префилл {a['prefill_long']:.0f} → {b['prefill_long']:.0f} tok/s."
+            )
     if facts:
         text.append("### Сквозные сравнения (из замеров)")
         text.append("")
@@ -346,30 +336,24 @@ def analysis(rows: list[dict]) -> str:
                     f"TTFT {fmt(short['stats'].get('ttft_long_ms'))} → {fmt(long['stats'].get('ttft_long_ms'))} мс.")
             text.append("")
 
-    text.append("### Общие факторы стенда")
+    text.append("### Общие факторы")
     text.append("")
     text.append(
-        "- **Ссылка PCIe решает для префилла, а не для генерации.** GPU0 и GPU3 сидят на "
-        "одной линии (x1), GPU1/GPU2 — на x16. Генерация читает только веса и KV, которые "
-        "уже в VRAM, поэтому x1 её почти не задевает; префилл гоняет промпт и батчи через "
-        "шину, и там разница видна напрямую.")
+        "- **Префилл и генерация упираются в разное.** Префилл ограничен вычислительной "
+        "мощностью и пропускной способностью PCIe при обработке промпта; генерация — "
+        "пропускной способностью видеопамяти, потому что на каждый токен читаются веса.")
     text.append(
-        "- **NVLink отсутствует.** Все обмены между картами идут через PCIe host bridge "
-        "(PHB), поэтому сплит модели на несколько карт добавляет синхронизацию на каждом "
-        "шаге и не даёт линейного ускорения.")
+        "- **Сплит по картам добавляет обмен активациями** на каждом шаге декодирования. "
+        "Без NVLink обмен идёт через PCIe host bridge, поэтому несколько карт нужны "
+        "прежде всего для размещения модели и KV-кеша, а не для линейного роста tok/s.")
     text.append(
-        "- **30 ГБ RAM — жёсткое ограничение.** Модель, не влезающая в сумму VRAM, читается "
-        "с SATA SSD (~286 МБ/с) при каждом обращении к выгруженному слою; это делает "
-        "decode на порядок медленнее, чем у модели, целиком лежащей в VRAM.")
-    text.append(
-        "- **Квант — прямой обмен скорости на память.** Меньше бит на вес → меньше трафика "
-        "памяти → быстрее decode, но и слабее качество; префилл при этом ограничен не "
-        "только памятью, но и вычислительной плотностью (чем ниже квант, тем больше "
-        "де-квантовки).")
+        "- **Квант — обмен памяти на скорость и точность.** Меньше бит на вес → меньше "
+        "трафика VRAM → быстрее decode, но больше операций деквантования на префилле.")
     text.append("")
 
     text.append("### По конфигурациям")
     text.append("")
+    slow_gpus = set(hardware.get("slow_gpus") or [])
     for row in rows:
         config, data, stats = row["config"], row["data"], row["stats"]
         label = config["label"]
@@ -377,17 +361,17 @@ def analysis(rows: list[dict]) -> str:
             reason = "не измерена"
             if data and data.get("measure_status") not in (0, None):
                 reason = f"запуск не удался (код {data['measure_status']}), лог `logs/{label}.log`"
-            text.append(f"- **`{label}`** ({config.get('family_name') or config['family']}, "
+            text.append(f"- **`{label}`** ({config.get('family_name') or config.get('family') or '—'}, "
                         f"{config.get('quant') or '—'}, {config['engine']}): {reason}.")
             continue
         gpus = config.get("gpu_ids") or []
         link = "CPU-бэкенд" if config.get("backend") == "cpu" else (
-            "карты " + ", ".join(f"GPU{index} (x1)" if index in (0, 3) else f"GPU{index} (x16)" for index in gpus))
+            "карты " + ", ".join(f"GPU{index} ({'x1' if index in slow_gpus else 'x16'})" for index in gpus))
         parts = [
-            f"**`{label}`** — {config.get('family_name') or config['family']}"
+            f"**`{label}`** — {config.get('family_name') or config.get('family') or '—'}"
             f"{', MoE' if config.get('kind') == 'MoE' else ''}, {config.get('quant') or '—'}, "
             f"{config['engine']}, {link}",
-            fit_verdict(config, data),
+            fit_verdict(config, data, gpu_mem_mib),
             f"загрузка {fmt(stats.get('load_s'))} с",
             f"decode {fmt(stats['decode_max'])} tok/s",
             f"префилл {fmt(stats.get('prefill_long'))} tok/s (промпт {fmt(stats.get('prompt_long'), 0)} токенов)",
@@ -404,20 +388,20 @@ def analysis(rows: list[dict]) -> str:
                 f"({'масштабируется' if aggregate and stats['decode_max'] and aggregate < stats['decode_max'] * 1.5 else 'суммарный потолок почти не растёт — узкое место в памяти карты'})")
         text.append("- " + "; ".join(parts) + ".")
     text.append("")
-    text.append("### Что из этого следует для стенда")
+    text.append("### Практические следствия")
     text.append("")
     text.append(
-        "- Ставить на **GPU1/GPU2 (x16)**, а не на GPU0/GPU3 (x1): та же модель на той же "
-        "карте, разница только в шине — и её видно в префилле.")
+        "- **Заполняйте быстрые карты первыми** (`hardware.gpu_order`): узкие PCIe-линии "
+        "особенно заметны на префилле и при сплите.")
     text.append(
-        "- **Сплит по картам только по необходимости** (модель не влезает в одну): суммарная "
-        "скорость растёт слабо, а часть времени уходит на обмен через PHB.")
+        "- **Используйте сплит по картам по необходимости** (модель или KV-кеш не влезают "
+        "в одну карту): часть времени уходит на межкарточный обмен.")
     text.append(
-        "- **Держать рабочий набор моделей в VRAM.** Всё, что читается с SATA SSD на каждом "
-        "токене, даёт непригодную скорость генерации независимо от движка.")
+        "- **Держите рабочий набор моделей в VRAM.** Выгрузка слоёв в RAM/на диск резко "
+        "снижает скорость генерации независимо от движка.")
     text.append(
-        "- **Параллельные запросы** на одной модели поднимают суммарный throughput, но "
-        "опускают скорость каждого запроса: планировать под нагрузку, а не по одному клиенту.")
+        "- **Параллельные запросы** поднимают суммарный throughput, но снижают скорость "
+        "каждого отдельного запроса: выбирайте конфигурацию под целевую нагрузку.")
     return "\n".join(text)
 
 

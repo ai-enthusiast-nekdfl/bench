@@ -1,9 +1,0 @@
-inference 2450f9db-9c67-4af8-a302-0f1148f8354e (port 20045)
-single 512: fact 492 ttft 96.7 dec 282.9
-single 4096: fact 3744 ttft 436.1 dec 265.4
-single 16384: fact 14888 ttft 1817.9 dec 268.9
-single 65536: fact 59472 ttft 8037.0 dec 240.3
-single 519999: fact 471675 ttft 84245.1 dec 164.8
-single 1044480: fact 947387 ttft 229561.4 dec 165.9
-needle-1m: fact 1008871 ttft 255145.5 dec 239.7 found True
-ok, 600 с

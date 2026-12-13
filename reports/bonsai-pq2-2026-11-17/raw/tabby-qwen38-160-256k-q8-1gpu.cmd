@@ -1,1 +1,0 @@
-/opt/eva/llm-engine/tabbyapi/venv/bin/python3 /opt/eva/llm-engine/tabbyapi/server/main.py --host 127.0.0.1 --port 25210 --model-name /data/eva-brain/llm-launcher/models/huggingface/turboderp/Qwen3.8-27B-exl3-SC_1.60bpw_H3 --disable-auth true --max-seq-len 262144 --cache-mode Q8
