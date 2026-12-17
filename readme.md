@@ -120,7 +120,13 @@ python3 scripts/report_full.py
 - `scripts/fix_rw_mmap.c`, `scripts/build_fix_rw_mmap.sh` — LD_PRELOAD-шим для
   больших shard'ов safetensors при `vm.overcommit_memory=0`;
 - `scripts/recompute_decode.py` — пересчёт decode из сохранённых результатов;
+- `scripts/io_rss_sampler.py` — посекундная съёмка `/proc/<pid>/io` и RSS
+  процесса инференса с фазами (load/warmup/bench);
+- `scripts/sweep_2026-12-16/` — скрипты пересборки отчёта свипа «окно × глубина»
+  (графики RAM и дискового I/O, страницы PDF, перенумерация футеров);
 - `metodic.md` — методика, формулы метрик и правила сравнения;
+- `model-context-sweep-test.md` — runbook свип-теста «окно контекста × глубина
+  промпта» и требования к отчёту;
 - `AGENTS.md` — инструкция для ИИ-агента.
 
 Методика замера и формулы подробно описаны в [metodic.md](metodic.md).
