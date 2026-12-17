@@ -1,0 +1,46 @@
+2026-12-16 19:38:57.412  INFO  capacity | KV 614,400 tokens, int8, explicit | pages 9,600/9,600 | runtime 19.9 GiB | free 453.1 MiB
+2026-12-16 19:38:57.412  INFO  engine ready | Qwen4-35B-A3B | total 1m 2.6s | weights 3.21 GiB | cuda sync spin
+2026-12-16 19:38:57.619  INFO  listening on http://0.0.0.0:20035 | model eva-ninfer-qwen4-sweep-w600k-gpu2 | auth disabled
+2026-12-16 19:38:57.619  WARN  listening on 0.0.0.0:20035 without --api-key | anyone who can reach this address can use the model | set --api-key, or --host 127.0.0.1 to stay local
+2026-12-16 20:20:28.558  INFO  capacity | KV 614,400 tokens, int8, explicit | pages 9,600/9,600 | runtime 19.9 GiB | free 453.1 MiB
+2026-12-16 20:20:28.558  INFO  engine ready | Qwen4-35B-A3B | total 1m 1.5s | weights 3.21 GiB | cuda sync spin
+2026-12-16 20:20:28.879  INFO  listening on http://0.0.0.0:20035 | model eva-ninfer-qwen4-sweep-w600k-gpu2 | auth disabled
+2026-12-16 20:20:28.879  WARN  listening on 0.0.0.0:20035 without --api-key | anyone who can reach this address can use the model | set --api-key, or --host 127.0.0.1 to stay local
+2026-12-16 20:22:37.881  INFO  capacity | KV 614,400 tokens, int8, explicit | pages 9,600/9,600 | runtime 19.9 GiB | free 453.1 MiB
+2026-12-16 20:22:37.881  INFO  engine ready | Qwen4-35B-A3B | total 33.6s | weights 3.21 GiB | cuda sync spin
+2026-12-16 20:22:38.109  INFO  listening on http://0.0.0.0:20035 | model eva-ninfer-qwen4-sweep-w600k-gpu2 | auth disabled
+2026-12-16 20:22:38.109  WARN  listening on 0.0.0.0:20035 without --api-key | anyone who can reach this address can use the model | set --api-key, or --host 127.0.0.1 to stay local
+[qwen4-35b-a3b] VRAM: 265 MiB in use before loading; model 3.21 GiB, KV 7.07 GiB (up to 7.07), workspace 1.40 GiB, expert cache 6741 experts (10.7 GiB); 453 MiB free after startup
+[qwen4-35b-a3b] context cache: 2.50 GiB pinned Host tier (3395 slabs of 772 KiB, ready in 1.6 s); a checkpoint is 63 MiB of state plus 0.75 MiB per 64 tokens of KV (a 32K-token one 449 MiB)
+[qwen4-35b-a3b] context cache: 2.50 GiB pinned Host tier (3395 slabs of 772 KiB, ready in 1.7 s); a checkpoint is 63 MiB of state plus 0.75 MiB per 64 tokens of KV (a 32K-token one 449 MiB)
+[qwen4-35b-a3b] context cache: captured 1944 tokens in 8.8 ms; Host tier 0.34 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 1944 tokens in 9.1 ms; Host tier 0.15 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 2461 tokens in 0.5 ms; Host tier 0.15 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 2461 tokens in 0.5 ms; Host tier 0.34 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 51 tokens in 0.3 ms; Host tier 0.12 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 51 tokens in 0.3 ms; Host tier 0.19 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 51 tokens in 0.4 ms; Host tier 0.19 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 51 tokens in 9.0 ms; Host tier 0.06 of 2.50 GiB
+[qwen4-35b-a3b] context cache: captured 51 tokens in 9.9 ms; Host tier 0.06 of 2.50 GiB
+[qwen4-35b-a3b] context cache: no Host room for this request's endpoint (7134 MiB); the next turn resumes from the prompt's checkpoint
+[qwen4-35b-a3b] context cache: resumed at 1944 of 599869 prompt tokens (85 MiB restored in 8.2 ms)
+[qwen4-35b-a3b] expert cache: 6741 frames (10.70 GiB, 65.8% of the 10240 routed experts); KV 614400 tokens INT8, 7240 MiB backed (grows to 7240 MiB from the frames)
+[qwen4-35b-a3b] int8 hyper-connection mixers off: with them the expert cache would hold 6529 of 10239 frames, under 95% (--hc-int8 makes them anyway)
+[qwen4-35b-a3b] partial RAM residency: 2380 experts held only in VRAM were written back to RAM
+[qwen4-35b-a3b] partial RAM residency: 2732 experts held only in VRAM were written back to RAM
+[qwen4-35b-a3b] partial RAM residency: 6256 experts read into VRAM frames (held only there), 6256 of 6741 frames; the other 3984 in 7.3 GiB of pinned RAM slots (18.57 s)
+[qwen4-35b-a3b] partial RAM residency: 6256 experts read into VRAM frames (held only there), 6256 of 6741 frames; the other 3984 in 7.3 GiB of pinned RAM slots (45.45 s)
+[qwen4-35b-a3b] partial RAM residency: 6256 experts read into VRAM frames (held only there), 6256 of 6741 frames; the other 3984 in 7.3 GiB of pinned RAM slots (45.62 s)
+[qwen4-35b-a3b] partial RAM residency: 6256 of 10240 experts held only in VRAM (6572 frames), the rest in 7514 MiB of RAM slots (the hottest by the saved expert state)
+[qwen4-35b-a3b] request: 1950 prompt + 512 generated tokens; prefill 1.06 s, decode 2.71 s (188.80 tok/s); expert cache 6741 frames, 95.3% of 148325 routed experts hit, 3159 promotions; decode 97.3% of 137541 hit, 3140 promotions; since start 94.3%; n-gram rows 41184 (0 cached, 41184 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB
+[qwen4-35b-a3b] request: 1950 prompt + 512 generated tokens; prefill 1.09 s, decode 2.72 s (187.99 tok/s); expert cache 6741 frames, 95.2% of 148325 routed experts hit, 3095 promotions; decode 97.4% of 137541 hit, 2928 promotions; since start 94.7%; n-gram rows 41184 (0 cached, 41184 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB
+[qwen4-35b-a3b] request: 23 prompt + 4 generated tokens; prefill 0.15 s, decode 0.03 s (85.94 tok/s); expert cache 6741 frames, 71.5% of 3009 routed experts hit, 122 promotions; decode 83.5% of 618 hit, 87 promotions; since start 71.5%; n-gram rows 416 (0 cached, 416 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 451 MiB
+[qwen4-35b-a3b] request: 23 prompt + 4 generated tokens; prefill 0.17 s, decode 0.04 s (73.05 tok/s); expert cache 6741 frames, 76.7% of 3009 routed experts hit, 84 promotions; decode 90.6% of 618 hit, 54 promotions; since start 76.7%; n-gram rows 416 (0 cached, 300 from RAM (74% of the blocks held), 111 block reads, 0.03 s; decode 12 block reads, 0.01 s); VRAM free 451 MiB
+[qwen4-35b-a3b] request: 23 prompt + 4 generated tokens; prefill 0.26 s, decode 0.04 s (79.36 tok/s); expert cache 6741 frames, 70.8% of 3009 routed experts hit, 121 promotions; decode 80.3% of 618 hit, 90 promotions; since start 70.8%; n-gram rows 416 (0 cached, 416 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 451 MiB
+[qwen4-35b-a3b] request: 30 prompt + 22 generated tokens; prefill 0.08 s, decode 0.08 s (251.43 tok/s); expert cache 6741 frames, 94.6% of 8324 routed experts hit, 6 promotions; decode 99.9% of 5443 hit, 6 promotions; since start 90.8%; n-gram rows 912 (179 cached, 733 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB
+[qwen4-35b-a3b] request: 30 prompt + 22 generated tokens; prefill 0.08 s, decode 0.09 s (242.13 tok/s); expert cache 6741 frames, 94.2% of 8324 routed experts hit, 24 promotions; decode 99.5% of 5443 hit, 21 promotions; since start 89.2%; n-gram rows 912 (179 cached, 733 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB
+[qwen4-35b-a3b] request: 30 prompt + 22 generated tokens; prefill 0.09 s, decode 0.08 s (249.45 tok/s); expert cache 6741 frames, 93.9% of 8324 routed experts hit, 15 promotions; decode 99.8% of 5443 hit, 4 promotions; since start 88.6%; n-gram rows 912 (0 cached, 912 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB
+[qwen4-35b-a3b] request: 30 prompt + 22 generated tokens; prefill 0.09 s, decode 0.09 s (228.64 tok/s); expert cache 6741 frames, 93.0% of 8324 routed experts hit, 42 promotions; decode 98.9% of 5443 hit, 39 promotions; since start 86.3%; n-gram rows 912 (0 cached, 912 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB
+[qwen4-35b-a3b] request: 30 prompt + 22 generated tokens; prefill 0.11 s, decode 0.20 s (102.71 tok/s); expert cache 6741 frames, 85.2% of 8324 routed experts hit, 322 promotions; decode 91.1% of 5443 hit, 306 promotions; since start 81.4%; n-gram rows 912 (0 cached, 912 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 423 MiB
+[qwen4-35b-a3b] request: 30 prompt + 22 generated tokens; prefill 0.13 s, decode 0.43 s (49.38 tok/s); expert cache 6741 frames, 88.7% of 8324 routed experts hit, 242 promotions; decode 94.4% of 5443 hit, 223 promotions; since start 85.5%; n-gram rows 912 (107 cached, 733 from RAM (87% of the blocks held), 72 block reads, 0.26 s; decode 50 block reads, 0.24 s); VRAM free 423 MiB
+[qwen4-35b-a3b] request: 599869 prompt + 512 generated tokens; prefill 296.71 s, decode 2.60 s (196.91 tok/s); expert cache 6741 frames, 69.2% of 1553581 routed experts hit, 2031 promotions; decode 98.2% of 130298 hit, 1932 promotions; since start 69.6%; n-gram rows 9607440 (95 cached, 9607345 from RAM (100% of the blocks held), 0 block reads, 0.00 s; decode 0 block reads, 0.00 s); VRAM free 421 MiB

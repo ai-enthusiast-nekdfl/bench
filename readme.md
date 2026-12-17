@@ -122,11 +122,17 @@ python3 scripts/report_full.py
 - `scripts/recompute_decode.py` — пересчёт decode из сохранённых результатов;
 - `scripts/io_rss_sampler.py` — посекундная съёмка `/proc/<pid>/io` и RSS
   процесса инференса с фазами (load/warmup/bench);
-- `scripts/sweep_2026-12-16/` — скрипты пересборки отчёта свипа «окно × глубина»
-  (графики RAM и дискового I/O, страницы PDF, перенумерация футеров);
+- `scripts/sweep_2026-12-16/` — скрипты свип-теста «окно контекста × глубина»:
+  прогон (`sweep_driver.py`), раскладка VRAM из логов (`vram_extract.py`),
+  генератор отчёта (`generate_report.py`), пересборка графиков/страниц PDF
+  (`rebuild_ram_chart.py`, `rebuild_report_full.py`, `reorder_tail.py`,
+  `diskio_extract.py`);
+- `testdata/` — корпус промптов свип-теста (дамп vLLM v1, вложенные префиксы
+  2K–996K) + артефакты эталонного прогона для сверки воспроизведения
+  (`reference/`); целостность — `SHA256SUMS`;
 - `metodic.md` — методика, формулы метрик и правила сравнения;
 - `model-context-sweep-test.md` — runbook свип-теста «окно контекста × глубина
-  промпта» и требования к отчёту;
+  промпта», требования к отчёту и чек-лист проверки воспроизведения;
 - `AGENTS.md` — инструкция для ИИ-агента.
 
 Методика замера и формулы подробно описаны в [metodic.md](metodic.md).

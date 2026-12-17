@@ -1,0 +1,222 @@
+19:10:46 === w200k (window 204800, port 20013) start ===
+19:12:23 w200k: ready in 97.0s, model eva-ninfer-qwen4-sweep-w200k-gpu2, ram_avail 57.7 GiB
+19:12:34 w200k/p2k: pt=1950 ct=512 ttft=0.876 prefill=2240.961577076135 decode_srv=246.61345552645574 decode_m=54.39 wall=10.42 ram=57.6 err=
+19:13:59 w200k/p200k: pt=199304 ct=512 ttft=75.943 prefill=2601.937778107081 decode_srv=240.9680481168695 decode_m=53.54 wall=85.64 ram=57.4 err=
+19:14:02 === w200k stopped, ram_avail 74.2 GiB ===
+19:14:02 === w400k (window 409600, port 20034) start ===
+19:15:31 w400k: ready in 88.8s, model eva-ninfer-qwen4-sweep-w400k-gpu2, ram_avail 57.7 GiB
+19:15:41 w400k/p2k: pt=1950 ct=512 ttft=1.114 prefill=2009.8606277298957 decode_srv=217.29174052539435 decode_m=55.5 wall=10.46 ram=57.4 err=
+19:17:28 gate: waiting for bench2.py to finish...
+19:19:53 gate: waiting for bench2.py to finish...
+19:30:24 gate: quiet=True, ram_avail 76.8 GiB, loadavg 2.0
+19:30:24 === w200k (window 204800, port 20013) start ===
+19:31:52 w200k: ready in 87.9s, model eva-ninfer-qwen4-sweep-w200k-gpu2, ram_avail 60.1 GiB
+19:32:03 w200k/p2k: pt=1950 ct=512 ttft=0.862 prefill=2270.2916651968467 decode_srv=246.9183981115866 decode_m=54.48 wall=10.39 ram=59.9 err=
+19:33:28 w200k/p200k: pt=199304 ct=512 ttft=75.651 prefill=2611.9178386129083 decode_srv=241.61555054856478 decode_m=51.96 wall=85.65 ram=59.9 err=
+19:33:31 === w200k stopped, ram_avail 76.7 GiB ===
+19:33:31 === w400k (window 409600, port 20034) start ===
+19:34:34 w400k: ready in 63.4s, model eva-ninfer-qwen4-sweep-w400k-gpu2, ram_avail 57.9 GiB
+19:34:45 w400k/p2k: pt=1950 ct=512 ttft=0.928 prefill=2110.8418925319993 decode_srv=245.39973076422365 decode_m=52.97 wall=10.72 ram=57.8 err=
+19:37:51 w400k/p400k: pt=399937 ct=512 ttft=173.612 prefill=2294.610332815749 decode_srv=181.65688892181672 decode_m=40.03 wall=186.53 ram=57.6 err=
+19:37:54 === w400k stopped, ram_avail 76.7 GiB ===
+19:37:54 === w600k (window 614400, port 20035) start ===
+19:39:00 w600k: ready in 66.5s, model eva-ninfer-qwen4-sweep-w600k-gpu2, ram_avail 55.6 GiB
+19:39:11 w600k/p2k: pt=1950 ct=512 ttft=1.099 prefill=1781.1858148835265 decode_srv=164.31123340963063 decode_m=54.96 wall=10.56 ram=55.5 err=
+19:42:18 gate: waiting for bench2.py to finish...
+19:42:48 gate: quiet=True, ram_avail 77.0 GiB, loadavg 3.35
+19:42:48 === w200k (window 204800, port 20013) start ===
+19:44:18 w200k/p2k: ready in 82.2s, ram_avail 61.5 GiB
+19:44:21 w200k/p2k: pt=1950 cached=0 ct=512 ttft=0.813 prefill=2413.7812949143195 decode_srv=253.97441152038905 decode_m=253.99 wall=2.83 ram=61.5 err=
+19:44:31 w200k/p200k: start failed 409 {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:44:39 === w200k done, 40 engine log lines, ram_avail 78.2 GiB ===
+19:44:39 === w400k (window 409600, port 20034) start ===
+19:47:02 gate: waiting for bench2.py to finish...
+19:47:32 gate: quiet=True, ram_avail 78.2 GiB, loadavg 2.78
+19:47:32 === w200k (window 204800, port 20013) start ===
+19:48:18 w200k/p2k: ready in 35.8s, ram_avail 64.8 GiB
+19:48:25 w200k/p2k: pt=1950 cached=0 ct=512 ttft=1.032 prefill=1897.9330517275007 decode_srv=82.23098051969008 decode_m=82.23 wall=7.25 ram=63.1 err=
+19:48:38 start attempt 1/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:48:58 start attempt 2/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:49:18 start attempt 3/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:49:58 w200k/p200k: ready in 20.5s, ram_avail 67.5 GiB
+19:51:18 w200k/p200k: pt=199304 cached=0 ct=512 ttft=78.144 prefill=2553.6727196340066 decode_srv=265.4990608890356 decode_m=265.51 wall=80.08 ram=61.4 err=
+19:51:31 === w200k done, 57 engine log lines, ram_avail 78.2 GiB ===
+19:51:31 === w400k (window 409600, port 20034) start ===
+19:53:51 gate: waiting for bench2.py to finish...
+19:54:21 gate: quiet=True, ram_avail 78.2 GiB, loadavg 3.03
+19:54:21 === w200k (window 204800, port 20013) start ===
+19:54:52 w200k/p2k: ready in 30.8s, ram_avail 67.4 GiB
+19:54:59 w200k/p2k: pt=1950 cached=0 ct=512 ttft=1.198 prefill=1635.9651998992802 decode_srv=80.34715018012228 decode_m=80.35 wall=7.56 ram=65.6 err=
+19:55:02 start attempt 1/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:55:22 start attempt 2/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:55:42 start attempt 3/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+19:56:22 w200k/p200k: ready in 20.5s, ram_avail 70.3 GiB
+19:57:43 w200k/p200k: pt=199304 cached=0 ct=512 ttft=78.755 prefill=2533.7779561659186 decode_srv=265.21092861970754 decode_m=265.21 wall=80.69 ram=61.2 err=
+19:57:45 === w200k done, 75 engine log lines, ram_avail 78.0 GiB ===
+19:57:45 === w400k (window 409600, port 20034) start ===
+19:58:07 w400k/p2k: ready in 21.9s, ram_avail 66.3 GiB
+19:58:13 w400k/p2k: pt=1950 cached=0 ct=512 ttft=1.434 prefill=1370.448599116408 decode_srv=138.88821181263125 decode_m=138.89 wall=5.11 ram=64.4 err=
+19:58:15 start attempt 1/8 failed 409: {'detail': 'порт 20034 занят посторонним процессом: [Errno 98] Address already in use'}
+19:58:35 start attempt 2/8 failed 409: {'detail': 'порт 20034 занят посторонним процессом: [Errno 98] Address already in use'}
+19:58:55 start attempt 3/8 failed 409: {'detail': 'порт 20034 занят посторонним процессом: [Errno 98] Address already in use'}
+20:00:12 w400k/p400k: ready in 56.3s, ram_avail 58.9 GiB
+20:04:55 gate: waiting for bench2.py to finish...
+20:05:25 gate: quiet=True, ram_avail 78.0 GiB, loadavg 3.17
+20:05:25 === w200k (window 204800, port 20013) start ===
+20:06:57 gate: waiting for bench2.py to finish...
+20:07:27 gate: quiet=True, ram_avail 61.4 GiB, loadavg 4.41
+20:07:27 === w200k (window 204800, port 20013) start ===
+20:07:30 start attempt 1/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:07:50 start attempt 2/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:08:10 start attempt 3/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:09:11 w200k/p2k: ready in 41.1s, ram_avail 65.1 GiB
+20:09:12 w200k/p2k: warmup 1: decode_srv=58
+20:09:24 w200k/p2k: warmup 2: decode_srv=251
+20:09:36 w200k/p2k: warmup 3: decode_srv=254
+20:09:39 w200k/p2k: pt=1950 cached=0 ct=512 ttft=0.791 prefill=2475.317985536717 decode_srv=257.75129153976815 decode_m=257.77 wall=2.77 ram=61.3 err=
+20:09:41 start attempt 1/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:10:01 start attempt 2/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:10:21 start attempt 3/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:10:41 start attempt 4/8 failed 409: {'detail': 'порт 20013 занят посторонним процессом: [Errno 98] Address already in use'}
+20:11:43 w200k/p200k: ready in 41.0s, ram_avail 65.4 GiB
+20:11:43 w200k/p200k: warmup 1: decode_srv=55
+20:11:55 w200k/p200k: warmup 2: decode_srv=248
+20:12:07 w200k/p200k: warmup 3: decode_srv=252
+20:13:27 w200k/p200k: pt=199304 cached=0 ct=512 ttft=77.772 prefill=2565.6495783897594 decode_srv=269.7796670918908 decode_m=269.79 wall=79.68 ram=61.4 err=
+20:13:29 === w200k done, 109 engine log lines, ram_avail 78.1 GiB ===
+20:13:29 === w400k (window 409600, port 20034) start ===
+20:13:55 w400k/p2k: ready in 25.8s, ram_avail 66.6 GiB
+20:13:56 w400k/p2k: warmup 1: decode_srv=61
+20:14:08 w400k/p2k: warmup 2: decode_srv=230
+20:14:20 w400k/p2k: warmup 3: decode_srv=251
+20:14:27 w400k/p2k: pt=1950 cached=0 ct=512 ttft=1.076 prefill=1818.6152726264193 decode_srv=87.99327406689225 decode_m=87.99 wall=6.88 ram=58.8 err=
+20:14:30 start attempt 1/8 failed 409: {'detail': 'порт 20034 занят посторонним процессом: [Errno 98] Address already in use'}
+20:14:50 start attempt 2/8 failed 409: {'detail': 'порт 20034 занят посторонним процессом: [Errno 98] Address already in use'}
+20:15:10 start attempt 3/8 failed 409: {'detail': 'порт 20034 занят посторонним процессом: [Errno 98] Address already in use'}
+20:15:57 w400k/p400k: ready in 26.7s, ram_avail 64.2 GiB
+20:15:57 w400k/p400k: warmup 1: decode_srv=92
+20:16:09 w400k/p400k: warmup 2: decode_srv=250
+20:16:22 w400k/p400k: warmup 3: decode_srv=251
+20:19:23 w400k/p400k: pt=399937 cached=0 ct=512 ttft=178.922 prefill=2237.560763635668 decode_srv=182.36947009389155 decode_m=182.38 wall=181.72 ram=58.8 err=
+20:19:26 === w400k done, 77 engine log lines, ram_avail 78.0 GiB ===
+20:19:26 === w600k (window 614400, port 20035) start ===
+20:20:31 w600k/p2k: ready in 64.5s, ram_avail 56.6 GiB
+20:20:31 w600k/p2k: warmup 1: decode_srv=102
+20:20:43 w600k/p2k: warmup 2: decode_srv=222
+20:20:56 w600k/p2k: warmup 3: decode_srv=242
+20:21:00 w600k/p2k: pt=1950 cached=0 ct=512 ttft=1.077 prefill=1818.1850866767807 decode_srv=164.99496805546792 decode_m=165.0 wall=4.18 ram=56.4 err=
+20:21:03 start attempt 1/8 failed 409: {'detail': 'порт 20035 занят посторонним процессом: [Errno 98] Address already in use'}
+20:21:23 start attempt 2/8 failed 409: {'detail': 'порт 20035 занят посторонним процессом: [Errno 98] Address already in use'}
+20:21:43 start attempt 3/8 failed 409: {'detail': 'порт 20035 занят посторонним процессом: [Errno 98] Address already in use'}
+20:22:42 w600k/p600k: ready in 38.6s, ram_avail 58.0 GiB
+20:22:43 w600k/p600k: warmup 1: decode_srv=49
+20:22:55 w600k/p600k: warmup 2: decode_srv=235
+20:23:07 w600k/p600k: warmup 3: decode_srv=249
+20:28:07 w600k/p600k: pt=599869 cached=0 ct=512 ttft=296.984 prefill=2021.665802955782 decode_srv=178.65372615706252 decode_m=178.66 wall=299.85 ram=56.9 err=
+20:28:10 === w600k done, 46 engine log lines, ram_avail 78.5 GiB ===
+20:28:10 === w800k (window 819200, port 20036) start ===
+20:28:50 w800k/p2k: ready in 39.7s, ram_avail 55.6 GiB
+20:28:51 w800k/p2k: warmup 1: decode_srv=47
+20:29:03 w800k/p2k: warmup 2: decode_srv=170
+20:29:15 w800k/p2k: warmup 3: decode_srv=227
+20:29:21 w800k/p2k: pt=1950 cached=0 ct=512 ttft=1.259 prefill=1556.9236608376227 decode_srv=126.99089547696548 decode_m=127.0 wall=5.28 ram=54.5 err=
+20:29:24 start attempt 1/8 failed 409: {'detail': 'порт 20036 занят посторонним процессом: [Errno 98] Address already in use'}
+20:29:44 start attempt 2/8 failed 409: {'detail': 'порт 20036 занят посторонним процессом: [Errno 98] Address already in use'}
+20:30:04 start attempt 3/8 failed 409: {'detail': 'порт 20036 занят посторонним процессом: [Errno 98] Address already in use'}
+20:31:19 w800k/p800k: ready in 54.9s, ram_avail 54.7 GiB
+20:31:20 w800k/p800k: warmup 1: decode_srv=98
+20:31:32 w800k/p800k: warmup 2: decode_srv=215
+20:31:44 w800k/p800k: warmup 3: decode_srv=236
+20:39:11 w800k/p800k: pt=799825 cached=0 ct=512 ttft=442.53 prefill=1808.8832416198918 decode_srv=124.46052324370149 decode_m=124.46 wall=446.64 ram=54.3 err=
+20:39:15 === w800k done, 34 engine log lines, ram_avail 78.3 GiB ===
+20:39:15 === w1m (window 1048576, port 20037) start ===
+20:40:22 w1m/p2k: ready in 66.9s, ram_avail 51.8 GiB
+20:40:22 w1m/p2k: warmup 1: decode_srv=36
+20:40:35 w1m/p2k: warmup 2: decode_srv=94
+20:40:47 w1m/p2k: warmup 3: decode_srv=193
+20:40:59 w1m/p2k: warmup 4: decode_srv=236
+20:41:07 w1m/p2k: pt=1950 cached=0 ct=512 ttft=1.514 prefill=1292.2776288832797 decode_srv=83.49883610130834 decode_m=83.5 wall=7.63 ram=51.8 err=
+20:41:11 start attempt 1/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:41:31 start attempt 2/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:41:51 start attempt 3/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:42:45 w1m/p200k: ready in 33.9s, ram_avail 55.5 GiB
+20:42:46 w1m/p200k: warmup 1: decode_srv=56
+20:42:58 w1m/p200k: warmup 2: decode_srv=173
+20:43:11 w1m/p200k: warmup 3: decode_srv=214
+20:45:10 w1m/p200k: pt=199304 cached=0 ct=512 ttft=113.429 prefill=1758.5232443781406 decode_srv=93.64966388641726 decode_m=93.65 wall=118.9 ram=51.8 err=
+20:45:14 start attempt 1/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:45:34 start attempt 2/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:45:54 start attempt 3/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:46:42 w1m/p400k: ready in 28.3s, ram_avail 59.9 GiB
+20:46:44 w1m/p400k: warmup 1: decode_srv=22
+20:46:56 w1m/p400k: warmup 2: decode_srv=106
+20:47:08 w1m/p400k: warmup 3: decode_srv=201
+20:47:21 w1m/p400k: warmup 4: decode_srv=246
+20:51:21 w1m/p400k: pt=399937 cached=0 ct=512 ttft=234.314 prefill=1708.1226780257502 decode_srv=91.9803622812133 decode_m=91.98 wall=239.87 ram=51.8 err=
+20:51:25 start attempt 1/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:51:45 start attempt 2/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:52:05 start attempt 3/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+20:53:25 w1m/p600k: ready in 59.7s, ram_avail 51.8 GiB
+20:53:26 w1m/p600k: warmup 1: decode_srv=39
+20:53:38 w1m/p600k: warmup 2: decode_srv=101
+20:53:50 w1m/p600k: warmup 3: decode_srv=198
+20:54:03 w1m/p600k: warmup 4: decode_srv=223
+21:00:06 w1m/p600k: pt=599869 cached=0 ct=512 ttft=357.501 prefill=1679.199216761039 decode_srv=96.10163499486957 decode_m=96.1 wall=362.82 ram=51.7 err=
+21:00:10 start attempt 1/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+21:00:30 start attempt 2/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+21:00:50 start attempt 3/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+21:02:15 w1m/p800k: ready in 64.7s, ram_avail 51.7 GiB
+21:02:16 w1m/p800k: warmup 1: decode_srv=45
+21:02:28 w1m/p800k: warmup 2: decode_srv=128
+21:02:40 w1m/p800k: warmup 3: decode_srv=197
+21:02:53 w1m/p800k: warmup 4: decode_srv=237
+21:11:03 w1m/p800k: pt=799825 cached=0 ct=512 ttft=484.727 prefill=1651.3412394485708 decode_srv=91.06583158446067 decode_m=91.07 wall=490.34 ram=51.4 err=
+21:11:07 start attempt 1/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+21:11:27 start attempt 2/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+21:11:47 start attempt 3/8 failed 409: {'detail': 'порт 20037 занят посторонним процессом: [Errno 98] Address already in use'}
+21:13:00 w1m/p996k: ready in 52.5s, ram_avail 51.5 GiB
+21:13:00 w1m/p996k: warmup 1: decode_srv=38
+21:13:13 w1m/p996k: warmup 2: decode_srv=103
+21:13:25 w1m/p996k: warmup 3: decode_srv=197
+21:13:37 w1m/p996k: warmup 4: decode_srv=240
+21:24:01 w1m/p996k: pt=996436 cached=0 ct=512 ttft=617.615 prefill=1614.531897615996 decode_srv=84.58085026695294 decode_m=84.58 wall=623.66 ram=51.5 err=
+21:24:05 === w1m done, 95 engine log lines, ram_avail 78.3 GiB ===
+21:24:05 ALL DONE
+21:31:08 gate: waiting for bench2.py to finish...
+21:31:38 gate: quiet=True, ram_avail 78.3 GiB, loadavg 1.84
+21:31:38 === w200k (window 204800, port 20013) start ===
+21:31:59 w200k/p2k: ready in 20.9s, ram_avail 67.0 GiB
+21:31:59 w200k/p2k: warmup 1: decode_srv=99
+21:32:11 w200k/p2k: warmup 2: decode_srv=252
+21:32:24 w200k/p2k: warmup 3: decode_srv=256
+21:32:26 w200k/p2k: pt=1950 cached=0 ct=512 ttft=0.786 prefill=2491.489999678521 decode_srv=257.98020309800967 decode_m=257.99 wall=2.77 ram=61.5 err=
+21:32:29 === w200k done, 121 engine log lines, ram_avail 78.2 GiB ===
+21:32:29 === w400k (window 409600, port 20034) start ===
+21:32:55 w400k/p2k: ready in 26.3s, ram_avail 63.9 GiB
+21:32:56 w400k/p2k: warmup 1: decode_srv=105
+21:33:08 w400k/p2k: warmup 2: decode_srv=245
+21:33:20 w400k/p2k: warmup 3: decode_srv=251
+21:33:23 w400k/p2k: pt=1950 cached=0 ct=512 ttft=0.899 prefill=2178.5019254225635 decode_srv=262.1028425192273 decode_m=262.11 wall=2.85 ram=59.1 err=
+21:33:26 === w400k done, 92 engine log lines, ram_avail 78.2 GiB ===
+21:33:26 === w600k (window 614400, port 20035) start ===
+21:33:49 w600k/p2k: ready in 22.9s, ram_avail 63.8 GiB
+21:33:49 w600k/p2k: warmup 1: decode_srv=89
+21:34:01 w600k/p2k: warmup 2: decode_srv=237
+21:34:13 w600k/p2k: warmup 3: decode_srv=250
+21:34:17 w600k/p2k: pt=1950 cached=0 ct=512 ttft=1.023 prefill=1912.41190731989 decode_srv=173.7792767579923 decode_m=173.78 wall=3.96 ram=56.7 err=
+21:34:21 === w600k done, 60 engine log lines, ram_avail 78.2 GiB ===
+21:34:21 === w800k (window 819200, port 20036) start ===
+21:34:55 w800k/p2k: ready in 34.4s, ram_avail 59.0 GiB
+21:34:56 w800k/p2k: warmup 1: decode_srv=71
+21:35:08 w800k/p2k: warmup 2: decode_srv=208
+21:35:20 w800k/p2k: warmup 3: decode_srv=234
+21:35:25 w800k/p2k: pt=1950 cached=0 ct=512 ttft=1.211 prefill=1616.1734558774835 decode_srv=131.0880863481278 decode_m=131.09 wall=5.11 ram=54.1 err=
+21:35:29 === w800k done, 49 engine log lines, ram_avail 78.1 GiB ===
+21:35:29 === w1m (window 1048576, port 20037) start ===
+21:35:56 w1m/p2k: ready in 27.1s, ram_avail 56.7 GiB
+21:35:57 w1m/p2k: warmup 1: decode_srv=55
+21:36:09 w1m/p2k: warmup 2: decode_srv=177
+21:36:21 w1m/p2k: warmup 3: decode_srv=216
+21:36:29 w1m/p2k: pt=1950 cached=0 ct=512 ttft=1.465 prefill=1335.8075366035157 decode_srv=88.05492114808983 decode_m=88.06 wall=7.27 ram=51.3 err=
+21:36:32 === w1m done, 110 engine log lines, ram_avail 78.0 GiB ===
+21:36:32 ALL DONE

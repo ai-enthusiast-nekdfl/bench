@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import random
+from pathlib import Path
 import statistics
 import string
 import subprocess
@@ -194,6 +195,7 @@ def stream_request(base_url: str, model: str, prompt: str, max_tokens: int) -> d
     return {
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
+        "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
         "ttft_ms": round(ttft_ms, 1) if ttft_ms is not None else None,
         "prompt_ms_engine": round(engine_prompt_ms, 1) if engine_prompt_ms else None,
         "prefill_tok_s": prefill_tok_s,
@@ -290,6 +292,10 @@ def main() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--label", required=True)
     parser.add_argument("--prompt-tokens", default="512,4096,16384")
+    parser.add_argument("--prompt-file", action="append", default=None,
+                        help="файл промпта (можно указать несколько): вместо "
+                             "синтетических промптов --prompt-tokens гоняется его "
+                             "содержимое (корпус testdata/); warmup остаётся синтетическим")
     parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--concurrency-prompt-tokens", type=int, default=4096)
@@ -316,10 +322,17 @@ def main() -> None:
         run["warmup"] = {key: warmup[key] for key in ("prompt_tokens", "ttft_ms", "prefill_tok_s", "decode_tok_s")}
 
         prefill_runs = []
-        for length in (int(part) for part in args.prompt_tokens.split(",") if part.strip()):
-            measured = stream_request(args.base_url, args.model, build_prompt(length, f"{salt}-{length}"), args.max_tokens)
-            measured["target_prompt_tokens"] = length
-            prefill_runs.append(measured)
+        if args.prompt_file:
+            for path in args.prompt_file:
+                content = Path(path).read_text(encoding="utf-8")
+                measured = stream_request(args.base_url, args.model, content, args.max_tokens)
+                measured["prompt_file"] = str(path)
+                prefill_runs.append(measured)
+        else:
+            for length in (int(part) for part in args.prompt_tokens.split(",") if part.strip()):
+                measured = stream_request(args.base_url, args.model, build_prompt(length, f"{salt}-{length}"), args.max_tokens)
+                measured["target_prompt_tokens"] = length
+                prefill_runs.append(measured)
         run["prefill_runs"] = prefill_runs
 
         if args.concurrency > 1:
