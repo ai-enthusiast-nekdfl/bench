@@ -15,6 +15,7 @@ import pathlib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -48,34 +49,68 @@ SETUPS = [
     ("seppia · unsloth", SETUP_C, {"color": "#2b6cb0"}),
 ]
 
+SHORT = {s[0]: s[1].split(" — ")[0] for s in SETUPS}
+LABEL_COLOR = "#1a202c"
+
+
+def fmt_duration(seconds: float) -> str:
+    total = int(round(seconds))
+    if total < 60:
+        return f"{total} с"
+    days, rem = divmod(total, 86400)
+    hours, rem = divmod(rem, 3600)
+    minutes, secs = divmod(rem, 60)
+    parts = []
+    if days:
+        parts.append(f"{days} д")
+    if hours:
+        parts.append(f"{hours} ч")
+    if minutes:
+        parts.append(f"{minutes} мин")
+    if secs or not parts:
+        parts.append(f"{secs} с")
+    return " ".join(parts)
+
 
 def load(path: pathlib.Path) -> list[dict]:
     return [json.loads(l) for l in open(path, encoding="utf-8")]
 
 
-def seppia_chart(rows: list[dict], out_dir: pathlib.Path, setup_name: str) -> None:
+def seppia_chart(rows: list[dict], out_dir: pathlib.Path, setup_id: str) -> None:
     out_dir.mkdir(exist_ok=True)
     rows = [r for r in rows if not r.get("cached_tokens")]
     labels = [{"p2k": "2K", "p200k": "199K", "p400k": "400K", "p600k": "600K",
                "p800k": "800K", "p996k": "996K"}[r["depth"]] for r in rows]
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
     panels = (
-        ("decode_tps_server", "Decode, ток/с"),
-        ("prefill_tps_server", "Prefill, ток/с"),
-        ("ttft_client_s", "TTFT, с"),
+        ("decode_tps_server", "Decode, ток/с", False),
+        ("prefill_tps_server", "Prefill, ток/с", False),
+        ("ttft_client_s", "TTFT", True),
     )
-    for ax, (key, ylabel) in zip(axes, panels):
+    for ax, (key, ylabel, is_time) in zip(axes, panels):
         y = [r[key] for r in rows]
         bars = ax.bar(labels, y, color="#2b6cb0", width=0.6)
         for bar, yi in zip(bars, y):
-            ax.text(bar.get_x() + bar.get_width() / 2, yi + max(y) * 0.02,
-                    f"{yi:.0f}", ha="center", fontsize=8)
+            text = fmt_duration(yi) if is_time else f"{yi:.0f}"
+            ax.text(bar.get_x() + bar.get_width() / 2, yi + max(y) * 0.025,
+                    text, ha="center", fontsize=8.5, color=LABEL_COLOR)
         ax.set_ylabel(ylabel)
         ax.set_title(ylabel, fontsize=11.5)
-        ax.set_ylim(0, max(y) * 1.14)
+        ax.set_ylim(0, max(y) * 1.18)
+        if is_time:
+            ax.yaxis.set_major_formatter(
+                mticker.FuncFormatter(lambda v, _p: fmt_duration(v)))
         ax.tick_params(axis="x", labelsize=9)
-    fig.suptitle(f"Скорости по глубине промпта (чистый кэш)\nСетап: {setup_name}",
+    fig.suptitle(f"Скорости по глубине промпта (чистый кэш) — {setup_id}",
                  fontsize=12.5)
+    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    sup = fig._suptitle.get_window_extent(renderer)
+    for ax in axes:
+        if sup.overlaps(ax.title.get_window_extent(renderer)):
+            raise RuntimeError(
+                f"charts-speed.png ({setup_id}): suptitle перекрывает заголовок панели")
     fig.savefig(out_dir / "charts-speed.png")
     plt.close(fig)
     print(f"  {out_dir.name}/charts-speed.png")
@@ -106,37 +141,57 @@ def comparison_histograms(series: dict[str, dict[str, dict]]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     labels = list(series)
     colors = {s[0]: s[2]["color"] for s in SETUPS}
-    full_names = {s[0]: s[1] for s in SETUPS}
     width = 0.26
     panels = (
         ("decode_tps_server", "Decode, ток/с", "decode.png",
-         "Скорость генерации (decode) по глубине промпта"),
+         "Скорость генерации (decode) по глубине промпта", False),
         ("prefill_tps_server", "Prefill, ток/с", "prefill.png",
-         "Скорость чтения контекста (prefill) по глубине промпта"),
-        ("ttft_client_s", "TTFT, с", "ttft.png",
-         "Время до первого токена (TTFT) по глубине промпта"),
+         "Скорость чтения контекста (prefill) по глубине промпта", False),
+        ("ttft_client_s", "TTFT", "ttft.png",
+         "Время до первого токена (TTFT) по глубине промпта", True),
     )
     x = np.arange(len(DEPTH_ORDER))
-    for key, ylabel, name, title in panels:
+    for key, ylabel, name, title, is_time in panels:
         fig, ax = plt.subplots(figsize=(10.5, 6.2))
+        rot90 = is_time or len(labels) >= 4
         ymax = 0
         for i, label in enumerate(labels):
             y = [series[label][d][key] for d in DEPTH_ORDER]
             bars = ax.bar(x + (i - 1) * width, y, width,
-                          color=colors[label], label=full_names[label])
+                          color=colors[label], label=SHORT[label])
             for bar, yi in zip(bars, y):
+                text = fmt_duration(yi) if is_time else f"{yi:.0f}"
                 ax.text(bar.get_x() + bar.get_width() / 2, yi + ymax_hint(y),
-                        f"{yi:.0f}", ha="center", fontsize=8)
+                        text, ha="center", va="bottom",
+                        rotation=90 if rot90 else 0,
+                        fontsize=8.5, color=LABEL_COLOR)
             ymax = max(ymax, max(y))
         ax.set_xticks(x, [DEPTH_LABEL[d] for d in DEPTH_ORDER])
         ax.set_xlabel("Глубина промпта и окно контекста (--ctx) сетапа")
         ax.set_ylabel(ylabel)
+        if is_time:
+            ax.yaxis.set_major_formatter(
+                mticker.FuncFormatter(lambda v, _p: fmt_duration(v)))
         # Легенда — над координатным полем, текст не заходит на столбцы.
-        ax.legend(frameon=False, fontsize=9, loc="lower left", mode="expand",
-                  bbox_to_anchor=(0.0, 1.0, 1.0, 0.30), borderaxespad=0.0,
-                  handlelength=1.6, handletextpad=0.8)
-        ax.set_title(title, fontsize=12.5, pad=78)
-        ax.set_ylim(0, ymax * 1.16)
+        legend = ax.legend(frameon=False, fontsize=9, loc="lower left", mode="expand",
+                           bbox_to_anchor=(0.0, 1.0, 1.0, 0.30), borderaxespad=0.0,
+                           handlelength=1.6, handletextpad=0.8)
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        legend_h_pt = legend.get_window_extent(renderer).height * 72.0 / fig.dpi
+        title_lines = title.count("\n") + 1
+        ax.set_title(title, fontsize=12.5, pad=legend_h_pt + 30.0)
+        fig.canvas.draw()
+        if ax.title.get_window_extent(renderer).y0 < legend.get_window_extent(renderer).y1:
+            raise RuntimeError(f"charts/{name}: заголовок перекрывает легенду "
+                               f"(строк заголовка={title_lines}, легенда={legend_h_pt:.1f}pt)")
+        ax.set_ylim(0, ymax * (1.30 if is_time else (1.22 if rot90 else 1.16)))
+        fig.canvas.draw()
+        boxes = [t.get_window_extent(renderer) for t in ax.texts]
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                if boxes[i].overlaps(boxes[j]):
+                    raise RuntimeError(f"charts/{name}: подписи значений перекрываются")
         fig.savefig(out / name)
         plt.close(fig)
         print(f"  charts/{name}")
@@ -154,11 +209,12 @@ def comparison_histograms(series: dict[str, dict[str, dict]]) -> None:
                       color=[colors[label] for label in order], width=0.55)
         for bar, label in zip(bars, order):
             ax.text(bar.get_x() + bar.get_width() / 2, means[label] + max(means.values()) * 0.02,
-                    f"{means[label]:.0f}", ha="center", fontsize=10)
+                    f"{means[label]:.0f}", ha="center", fontsize=10, color=LABEL_COLOR)
         ax.set_title(title, fontsize=12)
         ax.set_ylim(0, max(means.values()) * 1.15)
         ax.tick_params(axis="x", labelsize=8.2)
-        ax.set_xticklabels([full_names[label] for label in order], rotation=8)
+        ax.set_xticks(range(len(order)))
+        ax.set_xticklabels([SHORT[label] for label in order], rotation=8)
     fig.tight_layout()
     fig.savefig(out / "averages.png")
     plt.close(fig)
@@ -170,8 +226,8 @@ def ymax_hint(values: list[float]) -> float:
 
 
 def main() -> None:
-    seppia_chart(load(UNSLORTH / "results.jsonl"), UNSLORTH, SETUP_C)
-    seppia_chart(load(SWIFT / "results.jsonl"), SWIFT, SETUP_B)
+    seppia_chart(load(UNSLORTH / "results.jsonl"), UNSLORTH, SHORT["seppia · unsloth"])
+    seppia_chart(load(SWIFT / "results.jsonl"), SWIFT, SHORT["seppia · Swift"])
 
     series = {
         "NInfer": native_rows(load(NINFER / "results.jsonl"), NATIVE),

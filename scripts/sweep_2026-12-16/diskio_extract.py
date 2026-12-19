@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from chart_guard import assert_no_text_overlap
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -79,6 +81,9 @@ def make_chart(data):
     b1 = a1.bar(xs, [max(r, 1) for r in reads], color="#4C78A8", width=0.6)
     a1.set_yscale("log")
     a1.set_ylim(1, 3e6)
+    # Явные тики в диапазоне оси: иначе локатор рисует 10^-1 и 10^7 сверх
+    # рамки, и их подписи висят над осью / упираются в заголовок.
+    a1.set_yticks([1, 10, 100, 1000, 10000, 100000, 1000000])
     a1.set_xticks(list(xs))
     a1.set_xticklabels(tags)
     a1.set_ylabel("block reads (n-gram volume, лог. шкала)")
@@ -92,6 +97,8 @@ def make_chart(data):
 
     b2 = a2.bar(xs, held, color="#E45756" if held[0] < 90 else "#4C78A8", width=0.6)
     a2.set_ylim(0, 112)
+    # Тик 120 сверх ylim рисовал подпись поверх заголовка панели — тики явно.
+    a2.set_yticks([0, 20, 40, 60, 80, 100])
     a2.set_xticks(list(xs))
     a2.set_xticklabels(tags)
     a2.set_ylabel("доля n-gram, удержанная в RAM, %")
@@ -102,9 +109,10 @@ def make_chart(data):
     a2.grid(axis="y", alpha=0.3)
     a2.set_axisbelow(True)
 
-    fig.suptitle("Дисковый I/O при инференсе: чтения n-gram volume (11.7 ГиБ, NVMe, блок 4 КиБ)",
+    fig.suptitle("Дисковый I/O при инференсе: чтения n-gram volume (11.7 Гб, NVMe, блок 4 КиБ)",
                  fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
+    assert_no_text_overlap(fig, "chart_disk.png")
     out = R / "charts" / "chart_disk.png"
     fig.savefig(out)
     plt.close(fig)

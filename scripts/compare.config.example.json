@@ -3,7 +3,7 @@
   "x_label": "Глубина промпта и окно контекста (--ctx) сетапа",
   "setups": [
     {
-      "name": "Сетап 1 — NInfer v0.26.0-rtx3090 — WarlaxZ/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-3090",
+      "name": "Сетап 1",
       "color": "#e53e3e",
       "results": "../reports/ninfer-qwen4-window-depth-sweep-2026-12-16/results.jsonl",
       "rows": [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "Сетап 2 — seppia v0.8.0 (cu134) — ukisai/Swift-Qwen4-35B-A3B-GGUF IQ4_XS",
+      "name": "Сетап 2",
       "color": "#dd6b20",
       "results": "../reports/seppia-0.8.0-swift-qwen4-window-depth-sweep-2026-12-19/results.jsonl",
       "rows": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "name": "Сетап 3 — seppia v0.8.0 (cu134) — unsloth/Qwen4-35B-A3B-GGUF UD-IQ4_XS",
+      "name": "Сетап 3",
       "color": "#2b6cb0",
       "results": "../reports/seppia-0.8.0-qwen4-window-depth-sweep-2026-12-19/results.jsonl",
       "rows": [
