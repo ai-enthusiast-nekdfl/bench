@@ -37,6 +37,8 @@ import json
 import re
 from pathlib import Path
 
+from chart_guard import assert_no_text_overlap
+
 PARSERS = {
     "vram": re.compile(
         r"VRAM: (?P<before>\d+) MiB in use before loading; "
@@ -181,6 +183,7 @@ def render_chart(vram: dict, total_mib: int, out: Path) -> Path | None:
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=5, fontsize=9)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
+    assert_no_text_overlap(fig, out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150)
     plt.close(fig)

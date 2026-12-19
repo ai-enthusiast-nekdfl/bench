@@ -6,6 +6,8 @@
 MemAvailable 51.3/78.0, всего 121.5 ГиБ)."""
 from pathlib import Path
 
+from chart_guard import assert_no_text_overlap
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -99,6 +101,7 @@ for hh, ll in list(zip(h1, l1)) + list(zip(h2, l2)):
 fig.tight_layout(rect=(0, 0.12, 1, 1))
 fig.legend(H, L, loc="lower center", bbox_to_anchor=(0.5, 0.005), ncol=3,
            frameon=False, fontsize=9)
+assert_no_text_overlap(fig, "chart_ram.png")
 out = R / "charts" / "chart_ram.png"
 fig.savefig(out)
 plt.close(fig)

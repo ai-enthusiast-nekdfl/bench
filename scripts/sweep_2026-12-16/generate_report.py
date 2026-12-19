@@ -50,6 +50,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from vram_extract import (VRAM_HEADERS, render_chart as layout_chart,  # noqa: E402
                           vram_rows, window_sort_key)
+from chart_guard import assert_no_text_overlap  # noqa: E402
 
 FONT = Path("/usr/share/fonts/truetype/dejavu")
 GRAY = (110, 110, 110)
@@ -226,6 +227,7 @@ def chart_metric(rows: list[dict], metric: str, out: Path, title: str,
     fig.tight_layout(rect=(0, 0.10, 1, 1))
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.0),
                ncol=min(6, len(labels) or 1), frameon=False, fontsize=9)
+    assert_no_text_overlap(fig, out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150)
     plt.close(fig)
@@ -313,6 +315,7 @@ def chart_ram(ram: dict, out: Path) -> Path | None:
     fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.legend(handles, labels_, loc="lower center", bbox_to_anchor=(0.5, 0.005),
                ncol=3, frameon=False, fontsize=9)
+    assert_no_text_overlap(fig, out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150)
     plt.close(fig)
@@ -346,6 +349,7 @@ def chart_disk(diskio: list[dict], out: Path) -> Path | None:
     ax.grid(axis="y", alpha=0.3)
     ax.set_axisbelow(True)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
+    assert_no_text_overlap(fig, out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150)
     plt.close(fig)

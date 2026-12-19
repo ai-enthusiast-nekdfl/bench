@@ -45,6 +45,9 @@ tr { page-break-inside: avoid; }
 tr:nth-child(even) td { background: #f7fafc; }
 /* Числа и метрики не переносим: иначе "6 164.1" рвётся на две строки. */
 td code, th code { white-space: nowrap; }
+/* Длинные идентификаторы (хэши, коммиты, имена файлов) помечаются {.brk}
+   в markdown и переносятся внутри слова, чтобы не наезжать на соседние поля. */
+code.brk { white-space: normal; word-break: break-all; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.8pt;
        background: #edf2f7; padding: 1px 3px; border-radius: 3px; color: #1a202c; }
 pre { background: #f7fafc; border: 1px solid #e2e8f0; border-left: 3px solid #2b6cb0;
