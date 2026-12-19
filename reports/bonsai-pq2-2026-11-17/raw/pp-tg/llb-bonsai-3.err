@@ -1,8 +1,0 @@
-Running as unit: bench-pptg-llb-bonsai-3.service; invocation ID: a3bca41375944c0783f2f73bc6435a4d
-ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
-  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
-          Finished with result: success
-Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 5.174s
-             CPU time consumed: 4.893s
-                   Memory peak: 436.5M (swap: 0B)

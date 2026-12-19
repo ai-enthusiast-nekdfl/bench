@@ -36,10 +36,9 @@ def sh(command: list[str]) -> str:
 
 
 def engine_version(binary: str, engine: str) -> str:
-    if engine in ("vllm", "vllm-exl3", "vllm-club3090"):
-        # `import vllm` требует живого NVML и падает, если хоть одна карта
-        # выведена из строя (см. agents.md). Версия берётся из метаданных пакета,
-        # а имя семейства (vllm/exllamav3) — из venv рядом с бинарём.
+    if engine.startswith("vllm"):
+        # `import vllm` инициализирует NVML и может падать при неисправной карте.
+        # Версия берётся из метаданных пакета в venv рядом с бинарём.
         venv = binary.rsplit("/bin/", 1)[0]
         py = f"{venv}/bin/python3"
         vllm_version = re.search(
@@ -55,9 +54,6 @@ def engine_version(binary: str, engine: str) -> str:
     if engine == "sglang":
         sgl = re.search(r"Version:\s*([^\s]+)", sh([binary, "-m", "pip", "show", "sglang"]))
         return f"SGLang {sgl.group(1)}" if sgl else "SGLang"
-    if engine == "hyperqwen":
-        version = pathlib.Path(binary, "HYPERQWEN_BUNDLE_VERSION")
-        return "HyperQwen " + (version.read_text(encoding="utf-8").strip().splitlines()[0] if version.exists() else "?")
     if engine == "tabbyapi":
         venv = binary.rsplit("/server/", 1)[0] + "/venv"
         exl = re.search(
@@ -70,25 +66,25 @@ def engine_version(binary: str, engine: str) -> str:
 
 def environment(cfg: dict) -> dict:
     engines = cfg["engines"]
-    gpu_total = int(cfg["hardware"].get("gpu_total") or 4)
+    gpu_total = int(cfg["hardware"].get("gpu_total") or 1)
     gpu_name = sh(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"]).splitlines()
-    gpu_name = gpu_name[0] if gpu_name else "NVIDIA GeForce RTX 3090"
+    gpu_name = gpu_name[0] if gpu_name else "не определён"
     gpu_mem = sh(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader"]).splitlines()
-    gpu_mem = gpu_mem[0] if gpu_mem else "24576 MiB"
+    gpu_mem = gpu_mem[0] if gpu_mem else "—"
     return {
         "os": sh(["bash", "-c", ". /etc/os-release 2>/dev/null; echo $PRETTY_NAME"]) or "—",
         "kernel": sh(["uname", "-r"]),
         "cpu": sh(["bash", "-c", "lscpu | grep -m1 'Model name' | cut -d: -f2- | xargs"]) or "—",
         "cpu_threads": sh(["bash", "-c", "nproc"]),
         "ram_gb": sh(["bash", "-c", "free -g | awk 'NR==2{print $2}'"]),
-        # Число карт берём из конфига стенда, а не из nvidia-smi: во время
-        # генерации отчёта часть карт может быть выведена из строя (см.
-        # agents.md про Xid 79), но описание стенда от этого не меняется.
+        # Число карт берём из конфига стенда, чтобы описание стенда не зависело
+        # от временно недоступных устройств во время генерации отчёта.
         "gpus": f"{gpu_total} × {gpu_name} ({gpu_mem})",
         "gpu_total": gpu_total,
         "driver": (sh(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"]).splitlines() or ["—"])[0],
         "cuda": (re.search(r"CUDA Version: ([0-9.]+)", sh(["nvidia-smi"])) or [None, "—"])[1],
         "topology": cfg["hardware"].get("note", ""),
+        "slow_gpus": cfg["hardware"].get("slow_gpus") or [],
         "engines": {
             name: {"path": path, "version": engine_version(path, name)}
             for name, path in engines.items()
@@ -115,14 +111,12 @@ def collect_rows(cfg: dict) -> list[dict]:
 
         # Полная командная строка — через тот же engine_args(), что и в bench.py.
         engine_path = cfg["engines"].get(engine, "")
-        if params.get("launcher_inference_id"):
-            # Профиль — inference лаунчера: команда та, что фактически запустил
-            # оркестратор (ExecStart его юнита), а не собранная бенчем.
-            command = data.get("launcher_command") or "—"
+        if params.get("base_url"):
+            command = f"внешний сервер {params['base_url']}"
         else:
             command = f"{engine_path} " + " ".join(engine_args(params, cfg["runtime"]["port"]))
         env_prefix = "CUDA_VISIBLE_DEVICES=" + ",".join(str(i) for i in (params.get("gpu_ids") or []))
-        if engine == "vllm":
+        if engine.startswith("vllm"):
             env_prefix += " LD_PRELOAD=<bench>/scripts/fix_rw_mmap.so"
 
         def at(target: int, field: str):

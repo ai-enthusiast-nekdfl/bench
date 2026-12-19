@@ -1,0 +1,6 @@
+matplotlib
+numpy
+weasyprint
+markdown
+pypdf
+fpdf2

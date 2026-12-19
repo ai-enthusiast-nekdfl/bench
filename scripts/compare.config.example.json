@@ -1,0 +1,132 @@
+{
+  "out_dir": "../reports/engine-speed-comparison-2026-12-19/charts",
+  "x_label": "Глубина промпта и окно контекста (--ctx) сетапа",
+  "setups": [
+    {
+      "name": "Сетап 1 — NInfer v0.26.0-rtx3090 — WarlaxZ/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-3090",
+      "color": "#e53e3e",
+      "results": "../reports/ninfer-qwen4-window-depth-sweep-2026-12-16/results.jsonl",
+      "rows": [
+        {
+          "depth": "p200k",
+          "window": "w200k",
+          "label": "199K\n--ctx 200K",
+          "ctx": 204800,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p400k",
+          "window": "w400k",
+          "label": "400K\n--ctx 400K",
+          "ctx": 409600,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p600k",
+          "window": "w600k",
+          "label": "600K\n--ctx 600K",
+          "ctx": 614400,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p800k",
+          "window": "w800k",
+          "label": "800K\n--ctx 800K",
+          "ctx": 819200,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p996k",
+          "window": "w1m",
+          "label": "996K\n--ctx 1M",
+          "ctx": 1048576,
+          "max_cached": 2000
+        }
+      ]
+    },
+    {
+      "name": "Сетап 2 — seppia v0.8.0 (cu134) — ukisai/Swift-Qwen4-35B-A3B-GGUF IQ4_XS",
+      "color": "#dd6b20",
+      "results": "../reports/seppia-0.8.0-swift-qwen4-window-depth-sweep-2026-12-19/results.jsonl",
+      "rows": [
+        {
+          "depth": "p200k",
+          "window": "w200k",
+          "label": "199K\n--ctx 200K",
+          "ctx": 204800,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p400k",
+          "window": "w400k",
+          "label": "400K\n--ctx 400K",
+          "ctx": 409600,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p600k",
+          "window": "w600k",
+          "label": "600K\n--ctx 600K",
+          "ctx": 614400,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p800k",
+          "window": "w800k",
+          "label": "800K\n--ctx 800K",
+          "ctx": 819200,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p996k",
+          "window": "w1m",
+          "label": "996K\n--ctx 1M",
+          "ctx": 1048576,
+          "max_cached": 2000
+        }
+      ]
+    },
+    {
+      "name": "Сетап 3 — seppia v0.8.0 (cu134) — unsloth/Qwen4-35B-A3B-GGUF UD-IQ4_XS",
+      "color": "#2b6cb0",
+      "results": "../reports/seppia-0.8.0-qwen4-window-depth-sweep-2026-12-19/results.jsonl",
+      "rows": [
+        {
+          "depth": "p200k",
+          "window": "w200k",
+          "label": "199K\n--ctx 200K",
+          "ctx": 204800,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p400k",
+          "window": "w400k",
+          "label": "400K\n--ctx 400K",
+          "ctx": 409600,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p600k",
+          "window": "w600k",
+          "label": "600K\n--ctx 600K",
+          "ctx": 614400,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p800k",
+          "window": "w800k",
+          "label": "800K\n--ctx 800K",
+          "ctx": 819200,
+          "max_cached": 2000
+        },
+        {
+          "depth": "p996k",
+          "window": "w1m",
+          "label": "996K\n--ctx 1M",
+          "ctx": 1048576,
+          "max_cached": 2000
+        }
+      ]
+    }
+  ]
+}

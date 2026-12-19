@@ -1,2 +1,0 @@
-torch.float16 fp32acc 58.8 TFLOPS
-torch.bfloat16 fp32acc 60.2 TFLOPS

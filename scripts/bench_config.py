@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Общий доступ к bench.config.json: загрузка конфига и раскладка карт.
 
-Модуль один на раннер (scripts/run_bench.py) и генератор манифеста
-(scripts/manifest.py), поэтому раскладка карт в замерах и в отчётах не может
-разойтись: результат сверяется с манифестом по gpu_ids.
+Модуль один на раннер (scripts/bench.py), генератор манифеста
+(scripts/manifest.py) и отчёты, поэтому раскладка карт в замерах и в отчётах
+не может разойтись: результат сверяется с манифестом по gpu_ids.
 
-Политика карт: hardware.gpu_order = [1, 2, 0, 3] — сначала быстрые x16
-(GPU1, GPU2), затем медленные x1 (GPU0, GPU3). pin_gpus в тесте перебивает
-политику (нужен для проверки «одна линия PCIe против шестнадцати»).
-Vulkan-тесты получают authored-набор: --device VulkanN привязан к физическим
-индексам, карты переставлять нельзя.
+Политика карт: hardware.gpu_order задаёт приоритет карт (например, сначала
+PCIe x16, затем PCIe x1). pin_gpus в тесте перебивает политику (нужен для
+проверки «узкая линия PCIe против широкой»). Vulkan-тесты получают
+authored-набор: --device VulkanN привязан к физическим индексам, карты
+переставлять нельзя.
 """
 from __future__ import annotations
 
@@ -25,10 +25,12 @@ def load_config() -> dict:
 
 
 def allocate_gpus(test: dict, hardware: dict) -> list[int]:
-    """Карты под тест по политике x16-first (см. модульную документацию)."""
+    """Карты под тест по приоритету gpu_order (pin_gpus перебивает политику)."""
     pinned = test.get("pin_gpus")
     if pinned is not None:
         return list(pinned)
+    if test.get("base_url"):
+        return list(test.get("gpu_ids") or [])
     count = int(test.get("gpu_count") or 0)
     if count == 0:
         return []
@@ -40,7 +42,7 @@ def allocate_gpus(test: dict, hardware: dict) -> list[int]:
 
 
 def link_label(gpus: list[int], hardware: dict) -> str:
-    """Человекочитаемая подпись шины: x16 против x1."""
+    """Человекочитаемая подпись шины по списку slow_gpus из конфига."""
     if not gpus:
         return "CPU"
     slow = set(hardware.get("slow_gpus") or [])

@@ -51,7 +51,7 @@ def main() -> None:
     for profile in profiles:
         gpus = profile["gpu_ids"]
         link = "CPU" if not gpus else " × ".join(
-            "x1" if index in (config["hardware"]["slow_gpus"]) else "x16" for index in gpus
+            "x1" if index in (config["hardware"].get("slow_gpus") or []) else "x16" for index in gpus
         )
         mark = " [uncensored]" if profile.get("uncensored") else ""
         print(f"  {profile['label']:32s} {profile.get('engine', 'llamacpp'):17s} "
