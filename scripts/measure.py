@@ -64,7 +64,7 @@ class VramSampler(threading.Thread):
         self.interval = interval
         self.unit = unit
         self.gpus = gpus
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
         self.peak_mib = 0
         self.per_gpu_peak: dict[int, int] = {}
         self.peak_ram_mib = 0
@@ -84,7 +84,7 @@ class VramSampler(threading.Thread):
             pass
 
     def run(self) -> None:
-        while not self._stop.is_set():
+        while not self._stop_event.is_set():
             try:
                 out = subprocess.run(
                     ["nvidia-smi", "--query-gpu=index,memory.used", "--format=csv,noheader,nounits"],
@@ -102,10 +102,10 @@ class VramSampler(threading.Thread):
             except Exception:
                 pass
             self.sample_unit_ram()
-            self._stop.wait(self.interval)
+            self._stop_event.wait(self.interval)
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
 
 def stream_request(base_url: str, model: str, prompt: str, max_tokens: int) -> dict:
