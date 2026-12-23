@@ -148,12 +148,12 @@ class GpuSampler(threading.Thread):
         super().__init__(daemon=True)
         self.gpus = gpus
         self.interval = interval
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
         self.peak_used: dict[int, int] = {}
         self.max_util: dict[int, int] = {}
 
     def run(self):
-        while not self._stop.is_set():
+        while not self._stop_event.is_set():
             try:
                 out = subprocess.run(
                     ["nvidia-smi", "--query-gpu=index,memory.used,utilization.gpu",
@@ -169,10 +169,10 @@ class GpuSampler(threading.Thread):
                         self.max_util[idx] = max(self.max_util.get(idx, 0), util)
             except Exception:
                 pass
-            self._stop.wait(self.interval)
+            self._stop_event.wait(self.interval)
 
     def stop(self):
-        self._stop.set()
+        self._stop_event.set()
         self.join(timeout=3)
 
 
